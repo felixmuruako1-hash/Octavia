@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Domain\Courses\Models;
+
+use App\Domain\Learning\Models\CourseEnrollment;
+use App\Domain\Learning\Models\CourseProgress;
+use App\Models\User;
+use App\Support\Concerns\HasUlidIdentifier;
+use App\Support\Enums\CourseLevel;
+use App\Support\Enums\PublishStatus;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Course extends Model
+{
+    use HasFactory, HasUlidIdentifier;
+
+    protected $fillable = [
+        'learning_path_id', 'path_order', 'category_id', 'created_by', 'title', 'slug', 'subtitle',
+        'description', 'thumbnail_path', 'level', 'status', 'price_cents', 'currency', 'is_free',
+        'estimated_minutes', 'published_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'status' => PublishStatus::class,
+            'level' => CourseLevel::class,
+            'is_free' => 'boolean',
+            'published_at' => 'datetime',
+            'price_cents' => 'integer',
+        ];
+    }
+
+    public function learningPath(): BelongsTo
+    {
+        return $this->belongsTo(LearningPath::class);
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(CourseCategory::class, 'category_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function modules(): HasMany
+    {
+        return $this->hasMany(CourseModule::class)->orderBy('order');
+    }
+
+    public function lessons(): HasMany
+    {
+        return $this->hasMany(Lesson::class)->orderBy('order');
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(CourseTag::class, 'course_tag_course');
+    }
+
+    public function prerequisites(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'course_prerequisites', 'course_id', 'prerequisite_course_id');
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(CourseEnrollment::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(CourseReview::class);
+    }
+
+    public function progressRecords(): HasMany
+    {
+        return $this->hasMany(CourseProgress::class);
+    }
+
+    public function enrolledUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'course_enrollments')
+            ->withPivot(['status', 'enrolled_at', 'completed_at']);
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', PublishStatus::Published)
+            ->whereNotNull('published_at');
+    }
+
+    public function isEnrolledBy(User $user): bool
+    {
+        return $this->enrollments()->where('user_id', $user->id)->exists();
+    }
+
+    public function averageRating(): float
+    {
+        return round((float) $this->reviews()->avg('rating'), 1);
+    }
+}

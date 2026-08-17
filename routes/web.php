@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,9 +13,17 @@ Route::get('/', function () {
 Route::get('/health', [HealthController::class, 'health'])->name('health');
 Route::get('/ready', [HealthController::class, 'ready'])->name('ready');
 
+Route::get('/media/{media}', [MediaController::class, 'show'])
+    ->middleware('signed')
+    ->name('media.show');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+// Each domain phase owns its own route file, required here to keep this
+// index thin and to avoid one file growing to hundreds of routes.
+require __DIR__.'/courses.php';

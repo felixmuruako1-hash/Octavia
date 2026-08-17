@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 
 /**
  * Realistic development data per prompt.md §42. Grows alongside each
@@ -32,5 +33,12 @@ class DemoSeeder extends Seeder
             $mentors->count(),
             $learners->count(),
         ));
+
+        $this->call(CoursesSeeder::class);
+
+        // LessonCompleted -> UpdateCourseProgress is queued; drain it now so
+        // the seeded course_progress aggregates are correct immediately
+        // rather than only after a worker happens to run.
+        Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => 'default']);
     }
 }

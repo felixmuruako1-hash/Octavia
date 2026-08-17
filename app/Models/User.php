@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
+use App\Domain\Courses\Models\Course;
+use App\Domain\Learning\Models\CourseEnrollment;
+use App\Domain\Learning\Models\CourseProgress;
+use App\Domain\Learning\Models\LessonProgress;
 use App\Support\Concerns\HasUlidIdentifier;
 use App\Support\Enums\UserRole;
 use App\Support\Enums\UserStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -75,5 +81,26 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function touchLastActive(): void
     {
         $this->forceFill(['last_active_at' => now()])->saveQuietly();
+    }
+
+    public function courseEnrollments(): HasMany
+    {
+        return $this->hasMany(CourseEnrollment::class);
+    }
+
+    public function enrolledCourses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'course_enrollments')
+            ->withPivot(['status', 'enrolled_at', 'completed_at']);
+    }
+
+    public function lessonProgress(): HasMany
+    {
+        return $this->hasMany(LessonProgress::class);
+    }
+
+    public function courseProgress(): HasMany
+    {
+        return $this->hasMany(CourseProgress::class);
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Domain\Courses\Models\Course;
+use App\Domain\Courses\Policies\CoursePolicy;
 use App\Domain\Identity\Policies\UserPolicy;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -20,6 +22,7 @@ class DomainServiceProvider extends ServiceProvider
      */
     public array $policies = [
         User::class => UserPolicy::class,
+        Course::class => CoursePolicy::class,
     ];
 
     public function register(): void
