@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Domain\Assignments\Events;
+
+use App\Domain\Assignments\Models\AssignmentSubmission;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class AssignmentReviewed
+{
+    use Dispatchable, SerializesModels;
+
+    public function __construct(public AssignmentSubmission $submission) {}
+}

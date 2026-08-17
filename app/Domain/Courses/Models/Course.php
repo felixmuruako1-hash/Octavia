@@ -2,6 +2,8 @@
 
 namespace App\Domain\Courses\Models;
 
+use App\Domain\Assessments\Models\Quiz;
+use App\Domain\Assignments\Models\Assignment;
 use App\Domain\Learning\Models\CourseEnrollment;
 use App\Domain\Learning\Models\CourseProgress;
 use App\Models\User;
@@ -84,6 +86,16 @@ class Course extends Model
     public function progressRecords(): HasMany
     {
         return $this->hasMany(CourseProgress::class);
+    }
+
+    public function quizzes(): HasMany
+    {
+        return $this->hasMany(Quiz::class);
+    }
+
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
     }
 
     public function enrolledUsers(): BelongsToMany

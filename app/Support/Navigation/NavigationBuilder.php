@@ -54,7 +54,7 @@ class NavigationBuilder
             ['route' => 'dashboard', 'icon' => 'dashboard', 'label' => 'Dashboard'],
             ['route' => 'mentorship.index', 'icon' => 'psychology', 'label' => 'My Learners'],
             ['route' => 'mentorship.sessions.index', 'icon' => 'calendar_month', 'label' => 'Sessions'],
-            ['route' => 'assignments.review', 'icon' => 'fact_check', 'label' => 'Review Queue'],
+            ['route' => 'assignments.review-queue', 'icon' => 'fact_check', 'label' => 'Review Queue'],
             ['route' => 'messages.index', 'icon' => 'forum', 'label' => 'Messages'],
             ['route' => 'community.index', 'icon' => 'group', 'label' => 'Community'],
         ];

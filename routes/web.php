@@ -27,3 +27,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Each domain phase owns its own route file, required here to keep this
 // index thin and to avoid one file growing to hundreds of routes.
 require __DIR__.'/courses.php';
+require __DIR__.'/assessments.php';
+require __DIR__.'/assignments.php';

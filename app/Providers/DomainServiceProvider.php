@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Domain\Assignments\Models\AssignmentSubmission;
+use App\Domain\Assignments\Policies\AssignmentSubmissionPolicy;
 use App\Domain\Courses\Models\Course;
 use App\Domain\Courses\Policies\CoursePolicy;
 use App\Domain\Identity\Policies\UserPolicy;
@@ -23,6 +25,7 @@ class DomainServiceProvider extends ServiceProvider
     public array $policies = [
         User::class => UserPolicy::class,
         Course::class => CoursePolicy::class,
+        AssignmentSubmission::class => AssignmentSubmissionPolicy::class,
     ];
 
     public function register(): void

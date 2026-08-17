@@ -40,5 +40,7 @@ class DemoSeeder extends Seeder
         // the seeded course_progress aggregates are correct immediately
         // rather than only after a worker happens to run.
         Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => 'default']);
+
+        $this->call(AssessmentsSeeder::class);
     }
 }
