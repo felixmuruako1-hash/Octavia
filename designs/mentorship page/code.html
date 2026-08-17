@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Octavia - My Students</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#000f21",
+                        "inverse-surface": "#d3e4fe",
+                        "surface": "#031427",
+                        "surface-container-high": "#1b2b3f",
+                        "on-tertiary-container": "#e4e6e8",
+                        "on-primary": "#3f008e",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#dae2fd",
+                        "primary": "#d2bbff",
+                        "background": "#031427",
+                        "surface-tint": "#d2bbff",
+                        "surface-container-highest": "#26364a",
+                        "tertiary-fixed": "#e0e3e5",
+                        "primary-container": "#7c3aed",
+                        "on-tertiary": "#2d3133",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "outline": "#958da1",
+                        "primary-fixed": "#eaddff",
+                        "tertiary": "#c4c7c9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-variant": "#26364a",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container": "#102034",
+                        "on-secondary": "#283044",
+                        "secondary-container": "#3f465c",
+                        "on-surface": "#d3e4fe",
+                        "secondary": "#bec6e0",
+                        "inverse-primary": "#732ee4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-container": "#adb4ce",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#ede0ff",
+                        "on-background": "#d3e4fe",
+                        "primary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#646769",
+                        "inverse-on-surface": "#213145",
+                        "surface-dim": "#031427",
+                        "surface-container-low": "#0b1c30",
+                        "surface-bright": "#2a3a4f",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#25005a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for modern IDE feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26364a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden flex antialiased">
+<!-- NAVIGATION DRAWER (Sidebar) -->
+<aside class="hidden md:flex flex-col bg-surface-container border-r border-outline-variant shadow-none w-72 h-full flex-shrink-0 z-20">
+<!-- Profile Header -->
+<div class="flex items-center gap-4 p-gutter border-b border-outline-variant">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a seasoned software engineering mentor in a well-lit modern office space, featuring neutral tones, subtle tech elements in the background, and a sharp, focused expression indicating technical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEVE1sbUqvvJBpCGxmNLF0uIPINJpjnTpwABw_6U1d8mYjzaKu5ej0e3iWAhMuYe1WNNjuGlpKU1EYYhTEsHsFcr2BrHMXaWlTx6KtANFIUI5D2gZzKEzybCU-FMWl36ix8sdv4oFBDSb9STu4T1NRdusw8B04OtFTywOFURsHszCXOuM6B0Kpysh6MwTayjCoG7eFHFTF_ous7p7neZHqWUtgpbYzmYESfaNhnJbV8kQgsVZv0NDv"/>
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-bold text-on-surface">Octavia Student</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Full-Stack Path</span>
+<span class="text-label-caps font-label-caps text-primary mt-1">Level 12</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-unit p-gutter h-full overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-body-md font-body-md">My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-lg">code</span>
+<span class="text-body-md font-body-md">Coding Sandbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-lg">group</span>
+<span class="text-body-md font-body-md">Community</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container font-bold transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">psychology</span>
+<span class="text-body-md font-body-md">Mentorship</span>
+</a>
+<div class="mt-auto"></div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- MAIN CONTENT WRAPPER -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+<!-- TOP APP BAR -->
+<header class="flex justify-between items-center w-full px-gutter h-16 bg-background border-b border-outline-variant flex-shrink-0 z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-lg font-headline-lg font-bold tracking-tight text-primary">OCTAVIA</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:border-primary transition-colors">
+<img class="w-full h-full object-cover" data-alt="A small circular avatar portrait of an experienced developer looking confident, set against a dark gradient background, representing the user's active session profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8hyUotTHGoz0GmKN2G0szYiiPHEdRf6-GS6QfN6xt3s3Eo4ckOT1fhf42CTO52NAo_cxnUZzDS9PQObNNwl4rbEis-gN0Zsh_RRv6SLEjOWZK8ZGhBjfciqA_zCQNHx1gdM2C0Z-WotjYdb516hfd-ImgkOHAt82G6WZb5B7bNn0rzyPOYZJ-kgCpf85bOYiHvP0y7ShyJjRafepZ50QtnA_JcOVkpBuLHORWfg9s_LXxhqENbBFU"/>
+</button>
+</div>
+</header>
+<!-- SCROLLABLE CANVAS -->
+<main class="flex-1 overflow-y-auto w-full bg-background relative">
+<div class="max-w-container-max mx-auto p-gutter flex flex-col gap-8 min-h-full">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-surface-container pb-6">
+<div>
+<h2 class="text-headline-xl font-headline-xl text-on-surface mb-2">My Students</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage, review, and communicate with your mentees.</p>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<div class="relative flex-1 md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-[#020617] border border-outline-variant rounded-lg py-2 pl-9 pr-4 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-on-surface-variant" placeholder="Search students..." type="text"/>
+</div>
+<button class="flex items-center justify-center gap-2 px-4 py-2 bg-surface-container border border-outline-variant rounded-lg hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">filter_list</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Filter</span>
+</button>
+</div>
+</div>
+<!-- Student Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container rounded-xl border border-outline-variant p-6 flex flex-col gap-5 hover:border-surface-tint transition-colors relative overflow-hidden group">
+<!-- Active Indicator -->
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></div>
+<span class="text-[10px] font-label-caps tracking-widest text-on-surface-variant">ONLINE</span>
+</div>
+<!-- User Info -->
+<div class="flex items-center gap-4">
+<img class="w-14 h-14 rounded-full border border-outline-variant object-cover" data-alt="A clean, professional headshot of an aspiring software engineering student, bright-eyed and focused, against a minimalist dark grey studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRGZjWuFmy-0EnE4tJwf_clb6kuxoHtNA4lb0UxGWitYnAiO9i2hgYJvvcJuqX5L9ECPZ-K4NhnNg9Gw6UiUhdpxfWqLtmxSY8vCBmOBnxiyNyeAJNjJnBsiKSRhvKFAnf9HCg_gLk_Mfv7shsIGytMd2YFqttO1V2jcOJ50_R2m-jGFckvnJJMqdlBhKSzMOtge62TPAo4SyzPEC1nY4CGG7k_HNIWYyxKgEVrRDHQtLPe3_8rfjs"/>
+<div>
+<h3 class="text-body-md font-body-md font-bold text-on-surface">Alex Rivera</h3>
+<p class="text-body-sm font-body-sm text-primary mb-1">Frontend React Track</p>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary/20 text-label-caps font-label-caps text-primary">Level 8</span>
+</div>
+</div>
+<!-- Progress Stats -->
+<div class="flex flex-col gap-2 pt-4 border-t border-surface-container-highest">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Current Module: Hooks</span>
+<span class="text-on-surface font-code-md">75%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[75%]"></div>
+</div>
+</div>
+<!-- Activity -->
+<div class="flex flex-col gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">commit</span>
+<span>Pushed 3 commits to <span class="text-secondary font-code-md">use-effect-lab</span></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Last active: 10 mins ago</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3 mt-auto pt-4">
+<button class="flex-1 px-4 py-2 bg-primary text-white text-label-caps font-label-caps rounded border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors text-center">
+                                Review Work
+                            </button>
+<button class="flex-1 px-4 py-2 bg-transparent text-on-surface text-label-caps font-label-caps rounded border border-outline-variant hover:border-primary transition-colors text-center">
+                                Message
+                            </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container rounded-xl border border-outline-variant p-6 flex flex-col gap-5 hover:border-surface-tint transition-colors relative overflow-hidden group">
+<!-- User Info -->
+<div class="flex items-center gap-4">
+<img class="w-14 h-14 rounded-full border border-outline-variant object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="A portrait of an intensive bootcamp student in a dimly lit, tech-heavy environment, illuminated by screen glow, looking concentrated and determined." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATYCqsX3haxZCzplWEvBVWpGlIobzTLFKbOAzrSfsdGvAzZN1fpSgXaLhqxmGriS5UV86_JmsvkV3DQUIsSKch9DMt5j1oyPBkZrAsVQmnkq4GFcyT2-Zt76T7r0YIrIEhUXbzpcB6o8iHk1p6AeuEzqt1o1KFsz4_m31L2mctQMMJTl3q2MHnoywSFRQk67c9AZfAUGAIwf8TIHE5u6FIyLZZzId9EUgc2aiCei0aYePdmuTlXM9u"/>
+<div>
+<h3 class="text-body-md font-body-md font-bold text-on-surface">Sam Chen</h3>
+<p class="text-body-sm font-body-sm text-primary mb-1">Backend Python Track</p>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary/20 text-label-caps font-label-caps text-primary">Level 11</span>
+</div>
+</div>
+<!-- Progress Stats -->
+<div class="flex flex-col gap-2 pt-4 border-t border-surface-container-highest">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Current Module: FastAPI</span>
+<span class="text-on-surface font-code-md">42%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[42%]"></div>
+</div>
+</div>
+<!-- Activity -->
+<div class="flex flex-col gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>Stuck on Assignment 4</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Last active: 2 days ago</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3 mt-auto pt-4">
+<button class="flex-1 px-4 py-2 bg-transparent text-on-surface text-label-caps font-label-caps rounded border border-outline-variant hover:border-primary transition-colors text-center">
+                                View Logs
+                            </button>
+<button class="flex-1 px-4 py-2 bg-primary text-white text-label-caps font-label-caps rounded border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors text-center">
+                                Message
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer class="flex flex-col md:flex-row justify-between items-center py-8 px-gutter max-w-container-max mx-auto border-t border-outline-variant bg-surface-container-lowest mt-12 w-full">
+<span class="text-body-sm font-body-sm text-on-secondary-container">© 2024 OCTAVIA MENTORSHIP</span>
+<nav class="flex gap-6 mt-4 md:mt-0">
+<a class="text-label-caps font-label-caps text-on-secondary-container hover:text-primary transition-colors" href="#">Curriculum</a>
+<a class="text-label-caps font-label-caps text-on-secondary-container hover:text-primary transition-colors" href="#">Mentors</a>
+<a class="text-label-caps font-label-caps text-on-secondary-container hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-label-caps font-label-caps text-on-secondary-container hover:text-primary transition-colors" href="#">Terms</a>
+</nav>
+</footer>
+</main>
+</div>
+</body></html>

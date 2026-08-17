@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OCTAVIA - Mentor Session Schedule</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for a sleek IDE feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031427; /* background */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26364a; /* surface-variant */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455; /* outline-variant */
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#000f21",
+                        "inverse-surface": "#d3e4fe",
+                        "surface": "#031427",
+                        "surface-container-high": "#1b2b3f",
+                        "on-tertiary-container": "#e4e6e8",
+                        "on-primary": "#3f008e",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#dae2fd",
+                        "primary": "#d2bbff",
+                        "background": "#031427",
+                        "surface-tint": "#d2bbff",
+                        "surface-container-highest": "#26364a",
+                        "tertiary-fixed": "#e0e3e5",
+                        "primary-container": "#7c3aed",
+                        "on-tertiary": "#2d3133",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "outline": "#958da1",
+                        "primary-fixed": "#eaddff",
+                        "tertiary": "#c4c7c9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-variant": "#26364a",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container": "#102034",
+                        "on-secondary": "#283044",
+                        "secondary-container": "#3f465c",
+                        "on-surface": "#d3e4fe",
+                        "secondary": "#bec6e0",
+                        "inverse-primary": "#732ee4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-container": "#adb4ce",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#ede0ff",
+                        "on-background": "#d3e4fe",
+                        "primary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#646769",
+                        "inverse-on-surface": "#213145",
+                        "surface-dim": "#031427",
+                        "surface-container-low": "#0b1c30",
+                        "surface-bright": "#2a3a4f",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#25005a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Navigation Drawer (Left Sidebar) -->
+<nav class="hidden md:flex bg-surface-container text-primary w-72 border-r border-outline-variant shadow-none flex-col gap-unit p-gutter h-full flex-shrink-0 z-20 relative">
+<!-- Header: Profile Layout -->
+<div class="flex items-center gap-4 mb-8">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A hyper-realistic, dramatic studio portrait of a senior software engineering mentor. The lighting is moody with rim lights of electric violet against a dark background, highlighting an expression of focused mastery. They wear modern, minimalist dark clothing, fitting a high-tech corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSh6eeOB2qsCvsZUknO1DEj82QGLl9E1RU1SY_ZE6ScUBanOEOjsJTQ6xi6ZWzkH_5B2SmQpR5IYbHd27ET3xGYredfXoNGkmHzhZ6mWynGR0aquLJrcgWyNOSJ0VzD01GXX6CE3j5e1-NHjYlAUOX-eZUqdFC438KCqogBiKGelqwexRrf49rajWgGzIGdL6IRfJTeqDmEnGPqYsE0pGwk2knmCSqERqhNShDN4ViQH-4oTWj9S8x"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-[#10b981] border-2 border-surface-container rounded-full"></span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-lg font-headline-lg font-bold text-primary text-[18px] leading-tight">Octavia Student</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Full-Stack Path</span>
+<span class="text-label-caps font-label-caps text-tertiary mt-1">Level 12</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-2">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors opacity-100 hover:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-label-caps font-label-caps">Dashboard</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors opacity-100 hover:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="text-label-caps font-label-caps">My Courses</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors opacity-100 hover:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">code</span>
+<span class="text-label-caps font-label-caps">Coding Sandbox</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors opacity-100 hover:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-label-caps font-label-caps">Community</span>
+</a>
+<!-- Active (Mentorship -> Session Schedule Context) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold transition-colors opacity-100" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-label-caps font-label-caps">Mentorship</span>
+</a>
+</div>
+<div class="mt-auto">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors opacity-100 hover:opacity-80" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto relative">
+<!-- Subtle background gradient/noise overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] z-0"></div>
+<div class="flex-1 px-gutter py-margin-desktop max-w-container-max mx-auto w-full z-10">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h1 class="text-headline-xl font-headline-xl text-on-background mb-2 tracking-tight">Session Schedule</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage your upcoming mentorship sessions and availability.</p>
+</div>
+<!-- View Toggles / Date -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant p-1 rounded-lg">
+<button class="px-4 py-2 bg-surface-variant text-on-background rounded-md text-label-caps font-label-caps flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
+                        Upcoming
+                    </button>
+<button class="px-4 py-2 text-on-surface-variant hover:text-on-background rounded-md text-label-caps font-label-caps transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                        Past Sessions
+                    </button>
+</div>
+</header>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Session List (Span 8) -->
+<div class="lg:col-span-8 flex flex-col gap-4">
+<!-- Date Divider -->
+<div class="flex items-center gap-4 mt-2 mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">TODAY, OCT 24</span>
+<div class="flex-1 h-px bg-outline-variant/50"></div>
+</div>
+<!-- Session Card: Upcoming/Next -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden group hover:border-primary/50 transition-colors">
+<!-- Active Accent Line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+<!-- Student Info -->
+<div class="flex items-center gap-4">
+<img class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-alt="A cinematic, shallow depth-of-field close-up of a young adult software engineering student looking attentively at a monitor. The scene is lit by the cool blue and electric violet glow of the screen, emphasizing a tech-focused, intense learning atmosphere. Background is a blurred, dark workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAioaEi2Y6S9mqbmh2awbAE4Lpi--PbVpKdV-rI3Nsv0INh0r-KX5lWxHbUx6TNi30Yt4E9QeoFthOmReBKZLJAhVyVaR1OfgI5QAPKcbXacy7arDmTdBjVO0phExbGciFVyyMkeuuY1UmAeKwB6DYbtPMILcK6cw5f8xXgxlC7Cfb6F43Hr4q8K_wFeyZmHRLAhNSwZ1p_V45zzDXsL6c1o91liREKmCuqdLbKX7lHQUGLXnLNXqA"/>
+<div>
+<h3 class="text-body-md font-body-md font-bold text-on-background mb-1">Elias Thorne</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-label-caps font-label-caps rounded-full border border-primary/20">React Architecture</span>
+</div>
+</div>
+</div>
+<!-- Time & Details -->
+<div class="flex flex-col items-start sm:items-end gap-1">
+<div class="flex items-center gap-2 text-on-background font-bold text-body-md">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule</span>
+                                    10:00 AM - 11:00 AM
+                                </div>
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">videocam</span>
+                                    Remote · 60 min
+                                </span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-outline-variant/30 w-full my-4"></div>
+<!-- Goal & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div class="flex-1">
+<p class="text-body-sm font-body-sm text-on-surface-variant"><span class="font-bold text-on-background">Goal:</span> Reviewing custom hooks and performance optimization in the current sprint project.</p>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-2 border border-outline-variant text-on-surface-variant hover:text-on-background hover:bg-surface-variant rounded-lg text-label-caps font-label-caps transition-colors">
+                                    Message
+                                </button>
+<button class="flex-1 sm:flex-none px-6 py-2 bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary rounded-lg text-label-caps font-label-caps transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+                                    Join Session
+                                </button>
+</div>
+</div>
+</div>
+<!-- Session Card: Later Today -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden group hover:border-outline transition-colors">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+<!-- Student Info -->
+<div class="flex items-center gap-4">
+<img class="w-14 h-14 rounded-full object-cover border border-outline-variant opacity-80" data-alt="A professional headshot of a junior developer in a modern, dark-themed office setting. Soft, diffuse lighting highlights a calm and prepared expression. The color palette is composed of deep slates and subtle blue tints, matching the overall platform aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdBSTAjP7BJOyFnAhby4jSx5Y8pT8a1LV7-gWbvrIxiETfRS5ylBcMYEeyjL4GbdQzglTcQrmibZv_3mCJhvaU3QUUv0rL_x-ih8Qt7oFCVlwkju6sG88knhCbIGHUEYTv8HN41Yd44Y-UB-QPQOsgSwDpNR2r2CXfgwl0gXkuDDIj_qKgOfSQXQkX-qGUT5PnwuU-fpPQ1bi8EhrgM-TglyshlMsb2yoJpLSW7ERaYKc-vEWOoBbS"/>
+<div>
+<h3 class="text-body-md font-body-md font-bold text-on-background mb-1">Maya Patel</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant text-label-caps font-label-caps rounded-full border border-outline-variant">Backend Systems</span>
+</div>
+</div>
+</div>
+<!-- Time & Details -->
+<div class="flex flex-col items-start sm:items-end gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                                    2:30 PM - 3:00 PM
+                                </div>
+<span class="text-body-sm font-body-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">videocam</span>
+                                    Remote · 30 min
+                                </span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-outline-variant/30 w-full my-4"></div>
+<!-- Goal & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div class="flex-1">
+<p class="text-body-sm font-body-sm text-on-surface-variant"><span class="font-bold text-on-background">Goal:</span> Database schema design review for the new microservice architecture.</p>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-2 border border-outline-variant text-on-surface-variant hover:text-on-background hover:bg-surface-variant rounded-lg text-label-caps font-label-caps transition-colors">
+                                    Reschedule
+                                </button>
+<button class="flex-1 sm:flex-none px-6 py-2 border border-primary/50 text-primary hover:bg-primary/10 rounded-lg text-label-caps font-label-caps transition-colors flex items-center justify-center gap-2 opacity-70 cursor-not-allowed" disabled="">
+                                    Join Session
+                                </button>
+</div>
+</div>
+</div>
+<!-- Date Divider -->
+<div class="flex items-center gap-4 mt-6 mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">TOMORROW, OCT 25</span>
+<div class="flex-1 h-px bg-outline-variant/50"></div>
+</div>
+<!-- Session Card: Tomorrow -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-surface-variant border border-outline-variant flex items-center justify-center text-on-surface-variant font-headline-lg">
+                                    SJ
+                                </div>
+<div>
+<h3 class="text-body-md font-body-md font-bold text-on-background mb-1">Sam Jenkins</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-surface-variant text-on-surface-variant text-label-caps font-label-caps rounded-full border border-outline-variant">Career Prep</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start sm:items-end gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                                    11:00 AM - 12:00 PM
+                                </div>
+</div>
+</div>
+<div class="h-px bg-outline-variant/30 w-full my-4"></div>
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div class="flex-1">
+<p class="text-body-sm font-body-sm text-on-surface-variant"><span class="font-bold text-on-background">Goal:</span> Mock technical interview - System Design.</p>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-2 border border-outline-variant text-on-surface-variant hover:text-on-background hover:bg-surface-variant rounded-lg text-label-caps font-label-caps transition-colors">
+                                    Details
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Widgets (Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Manage Availability Widget -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-body-md font-body-md font-bold text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">event_available</span>
+                                Manage Availability
+                            </h2>
+<button class="text-primary hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between p-3 bg-surface-variant/50 border border-outline-variant/50 rounded-lg">
+<div>
+<span class="block text-body-sm font-body-sm text-on-background">Accepting New Requests</span>
+<span class="block text-label-caps font-label-caps text-on-surface-variant mt-0.5">Students can book open slots</span>
+</div>
+<!-- Custom Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-background after:border-outline-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Weekly Hours Info -->
+<div class="p-4 border border-outline-variant rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">WEEKLY CAPACITY</span>
+<span class="text-label-caps font-label-caps text-primary">8 / 10 HRS</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant rounded-full h-1.5 mb-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+<a class="text-label-caps font-label-caps text-primary hover:underline flex items-center gap-1 mt-3" href="#">
+                                    Edit Schedule Rules <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Session Metrics Widget -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<!-- Abstract bg element for style -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<h2 class="text-body-md font-body-md font-bold text-on-background flex items-center gap-2 mb-6 relative z-10">
+<span class="material-symbols-outlined text-primary text-[20px]">monitoring</span>
+                            Session Metrics
+                        </h2>
+<div class="grid grid-cols-2 gap-4 relative z-10">
+<!-- Metric Box -->
+<div class="bg-surface-container p-4 rounded-lg border border-outline-variant/50">
+<span class="block text-headline-lg font-headline-lg text-on-background mb-1">12</span>
+<span class="block text-label-caps font-label-caps text-on-surface-variant">SESSIONS THIS MONTH</span>
+</div>
+<!-- Metric Box -->
+<div class="bg-surface-container p-4 rounded-lg border border-outline-variant/50">
+<span class="block text-headline-lg font-headline-lg text-on-background mb-1">4.9</span>
+<span class="flex items-center gap-1 text-label-caps font-label-caps text-[#10b981]">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    RATING
+                                </span>
+</div>
+</div>
+<!-- Feedback snippet -->
+<div class="mt-4 p-4 bg-surface-variant/30 rounded-lg border border-outline-variant/30 relative z-10">
+<p class="text-body-sm font-body-sm text-on-surface-variant italic mb-2">"Incredible guidance on refactoring. Saved me hours of debugging."</p>
+<span class="text-label-caps font-label-caps text-tertiary">- Recent Student Feedback</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

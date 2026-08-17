@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coding Sandbox - OCTAVIA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#000f21",
+                    "inverse-surface": "#d3e4fe",
+                    "surface": "#031427",
+                    "surface-container-high": "#1b2b3f",
+                    "on-tertiary-container": "#e4e6e8",
+                    "on-primary": "#3f008e",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-error": "#690005",
+                    "secondary-fixed": "#dae2fd",
+                    "primary": "#d2bbff",
+                    "background": "#031427",
+                    "surface-tint": "#d2bbff",
+                    "surface-container-highest": "#26364a",
+                    "tertiary-fixed": "#e0e3e5",
+                    "primary-container": "#7c3aed",
+                    "on-tertiary": "#2d3133",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "outline": "#958da1",
+                    "primary-fixed": "#eaddff",
+                    "tertiary": "#c4c7c9",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-variant": "#26364a",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#ccc3d8",
+                    "surface-container": "#102034",
+                    "on-secondary": "#283044",
+                    "secondary-container": "#3f465c",
+                    "on-surface": "#d3e4fe",
+                    "secondary": "#bec6e0",
+                    "inverse-primary": "#732ee4",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#4a4455",
+                    "on-secondary-container": "#adb4ce",
+                    "error": "#ffb4ab",
+                    "on-primary-container": "#ede0ff",
+                    "on-background": "#d3e4fe",
+                    "primary-fixed-dim": "#d2bbff",
+                    "tertiary-container": "#646769",
+                    "inverse-on-surface": "#213145",
+                    "surface-dim": "#031427",
+                    "surface-container-low": "#0b1c30",
+                    "surface-bright": "#2a3a4f",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#25005a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "48px",
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-sm": [
+                            "Geist"
+                    ],
+                    "headline-lg": [
+                            "Geist"
+                    ],
+                    "body-md": [
+                            "Geist"
+                    ],
+                    "code-md": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-xl": [
+                            "Geist"
+                    ],
+                    "headline-lg-mobile": [
+                            "Geist"
+                    ],
+                    "label-caps": [
+                            "JetBrains Mono"
+                    ]
+            },
+            "fontSize": {
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "code-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "22px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #031427; /* background */
+            color: #d3e4fe; /* on-background */
+        }
+        
+        /* Custom scrollbar for IDE feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031427; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26364a; /* surface-variant */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455; /* outline-variant */
+        }
+
+        .line-numbers {
+            counter-reset: line;
+        }
+        .line-numbers > div::before {
+            counter-increment: line;
+            content: counter(line);
+            display: inline-block;
+            width: 2rem;
+            margin-right: 1rem;
+            text-align: right;
+            color: #4a4455; /* outline-variant */
+        }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex font-body-md text-body-md bg-background dark:bg-background text-on-background">
+<!-- Global App Sidebar (Far Left) - Hidden on mobile, visible on desktop -->
+<nav class="hidden md:flex bg-surface-container dark:bg-surface-container docked full-height left-0 w-72 border-r border-outline-variant dark:border-outline-variant shadow-xl dark:shadow-none flex-col gap-unit p-gutter h-full flex-shrink-0 z-20">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A detailed headshot portrait of a confident young developer with short hair, wearing a dark gray tech-wear hoodie. The background is a blurred server room with subtle cool blue lighting. Professional corporate tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfX_JJo4xMND1uGdv1-D6NdyYcOwU5kTOOcBE2Qb3xOFQ0DZx7y1qwg38ETU5j47wir4_IEiG5YoFGS3L5L-VxVZltOuisRaWhItdOigff5C5WyFHyHm62LHp05ukk9eZrewISt_sfCXqFY-LUAxkD4AtI_3B0zy1o5-IGwEBBfWtq0TFeLDMEBTFUuYG_eI4ASA-5a1It40r1VA9BBS9o_8UID31Mzo6S3kDmJx3PSlgtcR6p8EXR"/>
+</div>
+<div>
+<h2 class="text-body-md font-body-md font-bold text-primary dark:text-primary">Octavia Student</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Full-Stack Path</p>
+<span class="text-label-caps font-label-caps text-secondary">Level 12</span>
+</div>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100 text-label-caps font-label-caps" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100 text-label-caps font-label-caps" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                    My Courses
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-lg font-bold text-label-caps font-label-caps" href="#">
+<span class="material-symbols-outlined">code</span>
+                    Coding Sandbox
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100 text-label-caps font-label-caps" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Community
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100 text-label-caps font-label-caps" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                    Mentorship
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100 text-label-caps font-label-caps" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main IDE Area -->
+<main class="flex-grow flex flex-col h-full bg-background overflow-hidden relative z-10">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant flex justify-between items-center w-full px-gutter h-16 flex-shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-lg font-headline-lg font-bold tracking-tight text-primary dark:text-primary">OCTAVIA</h1>
+<div class="hidden lg:flex items-center gap-2 ml-8 px-3 py-1 bg-surface-container rounded border border-outline-variant text-label-caps font-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+<span>Algorithms_101</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-background">binary_search.py</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex items-center gap-2 px-4 py-2 border border-outline-variant rounded hover:bg-surface-container-highest transition-colors text-label-caps font-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">bug_report</span>
+                    Debug
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary-container text-on-primary-container rounded hover:bg-primary hover:text-on-primary transition-colors text-label-caps font-label-caps font-bold">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                    Run Code
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 border border-primary text-primary rounded hover:bg-primary/10 transition-colors text-label-caps font-label-caps font-bold">
+                    Submit
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden ml-2 flex items-center justify-center">
+<img alt="Mentor Profile Picture" class="w-full h-full object-cover" data-alt="A small circular avatar of a mentor, a middle-aged woman with glasses smiling subtly. Clean dark background. Professional technical vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4AdmGiDMBED44Sim7-09athj1UUCS_cMSCtZF0-_bTGpJxzlOaV30uFRyck5kWKkO4W7FFlnGDzy2QwnLiik8mwMSllhztVGkV5f_oMnS6IeQCcs-znatbn-rxFCROo6GI4jUENUUhfL_r4vrEwB3OrbX02svV1JFQ7LsScyEUUzXSgCyvCTbdMypyJM_gh6X6ydO3wIjjUkcuiQtgs-EyPjezeUKxvchzNXs9BjZxwvTwwCfigyd"/>
+</div>
+</div>
+</header>
+<!-- IDE Workspace (3 Panels) -->
+<div class="flex-grow flex h-[calc(100vh-4rem)] overflow-hidden">
+<!-- Left Panel: File Explorer (Collapsible) -->
+<aside class="w-64 border-r border-outline-variant bg-surface-container flex flex-col hidden lg:flex flex-shrink-0">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center">
+<span class="text-label-caps font-label-caps text-on-surface-variant font-bold">EXPLORER</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer hover:text-primary">note_add</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer hover:text-primary">create_new_folder</span>
+</div>
+</div>
+<div class="flex-grow overflow-y-auto p-2 text-body-sm font-body-sm">
+<!-- Folder structure -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-variant rounded cursor-pointer text-on-background">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+<span>Algorithms_101</span>
+</div>
+<div class="pl-6 flex flex-col gap-1">
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-variant rounded cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] opacity-70">description</span>
+<span>linear_search.py</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 bg-surface-variant text-primary rounded cursor-pointer font-bold border border-outline-variant">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>binary_search.py</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-variant rounded cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] opacity-70">description</span>
+<span>bubble_sort.py</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 mt-2 hover:bg-surface-variant rounded cursor-pointer text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span>
+<span class="material-symbols-outlined text-[18px]">folder</span>
+<span>Data_Structures</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Panel: Editor & Terminal -->
+<div class="flex-grow flex flex-col min-w-0 bg-[#020617]">
+<!-- Editor Tabs -->
+<div class="flex bg-surface-container border-b border-outline-variant h-10 flex-shrink-0">
+<div class="flex items-center gap-2 px-4 py-2 bg-[#020617] text-primary border-t-2 border-t-primary border-r border-r-outline-variant min-w-[150px] cursor-pointer text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="flex-grow">binary_search.py</span>
+<span class="material-symbols-outlined text-[14px] hover:bg-surface-variant rounded">close</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 text-on-surface-variant border-r border-r-outline-variant hover:bg-surface-variant min-w-[150px] cursor-pointer text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="flex-grow">test_cases.py</span>
+<span class="material-symbols-outlined text-[14px] hover:bg-surface-variant rounded">close</span>
+</div>
+</div>
+<!-- Breadcrumb -->
+<div class="px-4 py-1 text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1 border-b border-outline-variant/50 bg-[#020617]">
+<span>Algorithms_101</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>binary_search.py</span>
+</div>
+<!-- Code Editor Area -->
+<div class="flex-grow overflow-auto p-4 font-code-md text-code-md text-on-background line-numbers relative">
+<!-- Status Indicator (Live Collaboration) -->
+<div class="absolute top-4 right-4 flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant text-label-caps font-label-caps">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary">Mentor Viewing</span>
+</div>
+<div class="text-[#e4e6e8]">def binary_search(arr, target):</div>
+<div class="text-[#958da1]">    """</div>
+<div class="text-[#958da1]">    Performs binary search on a sorted array.</div>
+<div class="text-[#958da1]">    Returns index of target if found, else -1.</div>
+<div class="text-[#958da1]">    """</div>
+<div class="text-[#e4e6e8]">    left, right = 0, len(arr) - 1</div>
+<br/>
+<div class="text-[#e4e6e8]">    while left &lt;= right:</div>
+<div class="text-[#e4e6e8]">        mid = (left + right) // 2</div>
+<br/>
+<div class="text-[#e4e6e8]">        if arr[mid] == target:</div>
+<div class="text-[#e4e6e8]">            return mid</div>
+<div class="text-[#e4e6e8]">        elif arr[mid] &lt; target:</div>
+<div class="text-[#e4e6e8]">            left = mid + 1</div>
+<div class="text-[#e4e6e8]">        else:</div>
+<div class="text-[#e4e6e8]">            right = mid - 1</div>
+<br/>
+<div class="text-[#e4e6e8]">    return -1</div>
+<br/>
+<div class="text-[#958da1]"># Test the function</div>
+<div class="text-[#e4e6e8]">my_list = [1, 3, 5, 7, 9, 11, 13, 15]</div>
+<div class="text-[#e4e6e8]">result = binary_search(my_list, 7)</div>
+<div class="text-[#e4e6e8]">print(f"Target found at index: {result}")</div>
+<!-- Blinking cursor -->
+<span class="inline-block w-2 h-4 bg-primary animate-pulse align-middle ml-1"></span>
+</div>
+<!-- Bottom Panel: Terminal / Output -->
+<div class="h-64 border-t border-outline-variant bg-surface-container-low flex flex-col flex-shrink-0">
+<div class="flex items-center px-4 py-2 border-b border-outline-variant gap-4 bg-surface-container">
+<span class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary cursor-pointer pb-1">TERMINAL</span>
+<span class="text-label-caps font-label-caps text-primary border-b-2 border-primary font-bold cursor-pointer pb-1">OUTPUT</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary cursor-pointer pb-1">PROBLEMS</span>
+<div class="ml-auto flex gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer hover:text-primary">delete</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer hover:text-primary">close</span>
+</div>
+</div>
+<div class="flex-grow p-4 font-code-md text-code-md overflow-auto bg-[#020617]">
+<div class="text-secondary opacity-70 mb-2">&gt; python binary_search.py</div>
+<div class="text-[#d3e4fe]">Target found at index: 3</div>
+<div class="text-secondary opacity-70 mt-4">&gt; Process finished with exit code 0</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Instructions & Hints -->
+<aside class="w-80 border-l border-outline-variant bg-surface-container hidden xl:flex flex-col flex-shrink-0">
+<div class="p-4 border-b border-outline-variant">
+<h3 class="text-body-md font-body-md font-bold text-on-background">Task: Implement Binary Search</h3>
+</div>
+<div class="flex-grow overflow-y-auto p-4 flex flex-col gap-6">
+<!-- Instruction Block -->
+<div class="text-body-sm font-body-sm text-on-surface-variant">
+<p class="mb-2">Write a function that implements the binary search algorithm to find a target value within a sorted array.</p>
+<p>Your function should return the index of the target if found, or <code>-1</code> if the target is not in the array.</p>
+</div>
+<!-- Constraints/Requirements -->
+<div class="bg-surface-variant rounded-lg p-3 border border-outline-variant">
+<h4 class="text-label-caps font-label-caps text-on-background mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">rule</span>
+                            Constraints
+                        </h4>
+<ul class="list-disc list-inside text-body-sm font-body-sm text-on-surface-variant space-y-1">
+<li>Time Complexity must be O(log n)</li>
+<li>Space Complexity should be O(1)</li>
+<li>Input array is guaranteed to be sorted</li>
+</ul>
+</div>
+<!-- AI Mentor Hint -->
+<div class="bg-primary-container/10 border border-primary/30 rounded-lg p-4 mt-auto">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<span class="text-label-caps font-label-caps font-bold text-primary">AI MENTOR HINT</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-background">
+                            Remember to calculate the <code>mid</code> point carefully to avoid potential integer overflow in some languages, though Python handles arbitrarily large integers automatically. 
+                            <code>mid = left + (right - left) // 2</code> is a safe habit!
+                        </p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant dark:border-outline-variant bg-surface-container-low shadow-lg dark:shadow-none">
+<ul class="flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-low">
+<li>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-caps font-label-caps mt-1">Home</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-caps font-label-caps mt-1">Learn</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/10 dark:bg-primary-container/20 rounded-xl px-3 py-1 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-label-caps font-label-caps mt-1">Practice</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-label-caps font-label-caps mt-1">Messages</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps mt-1">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+</body></html>

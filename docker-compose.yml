@@ -1,0 +1,105 @@
+name: octavia
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    image: octavia-app:local
+    restart: unless-stopped
+    volumes:
+      - storage:/var/www/html/storage
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [octavia]
+
+  nginx:
+    build:
+      context: .
+      target: web
+    image: octavia-web:local
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:80"
+    volumes:
+      - storage:/var/www/html/storage:ro
+    depends_on: [app]
+    networks: [octavia]
+
+  horizon:
+    image: octavia-app:local
+    restart: unless-stopped
+    command: php artisan horizon
+    volumes:
+      - storage:/var/www/html/storage
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [octavia]
+
+  scheduler:
+    image: octavia-app:local
+    restart: unless-stopped
+    entrypoint: ["sh", "-c", "while true; do php artisan schedule:run --no-interaction; sleep 60; done"]
+    volumes:
+      - storage:/var/www/html/storage
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [octavia]
+
+  reverb:
+    image: octavia-app:local
+    restart: unless-stopped
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    ports:
+      - "${REVERB_PORT:-8080}:8080"
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [octavia]
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-octavia}
+      MYSQL_USER: ${DB_USERNAME:-octavia}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-octavia}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-octavia}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [octavia]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - redis-data:/data
+    networks: [octavia]
+
+networks:
+  octavia:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  redis-data:
+  storage:

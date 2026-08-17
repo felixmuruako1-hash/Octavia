@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Messages - OCTAVIA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#000f21",
+                        "inverse-surface": "#d3e4fe",
+                        "surface": "#031427",
+                        "surface-container-high": "#1b2b3f",
+                        "on-tertiary-container": "#e4e6e8",
+                        "on-primary": "#3f008e",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#dae2fd",
+                        "primary": "#d2bbff",
+                        "background": "#031427",
+                        "surface-tint": "#d2bbff",
+                        "surface-container-highest": "#26364a",
+                        "tertiary-fixed": "#e0e3e5",
+                        "primary-container": "#7c3aed",
+                        "on-tertiary": "#2d3133",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "outline": "#958da1",
+                        "primary-fixed": "#eaddff",
+                        "tertiary": "#c4c7c9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-variant": "#26364a",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container": "#102034",
+                        "on-secondary": "#283044",
+                        "secondary-container": "#3f465c",
+                        "on-surface": "#d3e4fe",
+                        "secondary": "#bec6e0",
+                        "inverse-primary": "#732ee4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-container": "#adb4ce",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#ede0ff",
+                        "on-background": "#d3e4fe",
+                        "primary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#646769",
+                        "inverse-on-surface": "#213145",
+                        "surface-dim": "#031427",
+                        "surface-container-low": "#0b1c30",
+                        "surface-bright": "#2a3a4f",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#25005a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for chat area */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26364a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- Navigation Drawer (Left Sidebar) -->
+<nav class="hidden md:flex flex-col gap-unit p-gutter h-full w-72 bg-surface-container dark:bg-surface-container border-r border-outline-variant dark:border-outline-variant shadow-xl dark:shadow-none flex-shrink-0 z-10">
+<!-- Profile Header -->
+<div class="flex items-center gap-3 mb-8">
+<img alt="User Avatar" class="w-12 h-12 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a technical student in a dark modern coding environment, soft purple rim lighting, high quality, corporate tech style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_NXa1EbhlbTkiDr4TLnXgw9MtF-DJQdD1G-puyLOQrgYsN3qAcaAHYmSQKo_Hi-juMClor7WffHg6_Ec-8VFVv_WjIIi-KuMVsegHvdZp_k7txxBNdGdH6sY-VwARfEy6tuIZDxbEmH9eh6fPwOdGQjyB_-RiFPcskNO2KeyApQ8LaKGQCjZZlSSTsuXFGNTDNAINGjNymB5w4tthrJIrkpIyMdDsiWZlYRJbj9Shk-gLdPhm6Vcc"/>
+<div>
+<h2 class="text-body-md font-body-md font-bold text-primary dark:text-primary">Octavia Student</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Full-Stack Path</p>
+<span class="text-label-caps font-label-caps text-secondary">Level 12</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-caps font-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-label-caps font-label-caps">My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+<span class="text-label-caps font-label-caps">Coding Sandbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-caps font-label-caps">Community</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-label-caps font-label-caps">Mentorship</span>
+</a>
+<!-- ACTIVE NAV ITEM -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container font-bold shadow-[0_0_15px_rgba(124,58,237,0.15)] opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-label-caps font-label-caps">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background">
+<!-- TopAppBar (Mobile Only - Usually, but included here for small desktop context if needed, hidden on md) -->
+<header class="flex md:hidden justify-between items-center w-full px-gutter h-16 bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant flex-shrink-0 z-10">
+<button class="text-primary dark:text-primary hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[24px]" data-icon="menu">menu</span>
+</button>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile font-bold tracking-tight text-primary dark:text-primary">OCTAVIA</h1>
+<img alt="Mentor Profile Picture" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular avatar of a professional mentor, clear lighting, dark tech background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWf4IQqVbE8XCk8x3pHuNGJqxiexMgj62o-Qc8RaW6PhcRrCbhIK4ZlCatIps5DbtcEiwsbPhtTXwzvqKv_4ekkLDP3WZoU3IbAqfuTkFjSxZNtvGFPEMLXN9fhZRy3gwD9vdhsQiGEmkW5fPLcttt7tQLRX_fx47xi5yOefcYNgLK3LTrHdDplCmA4Zek31v2ZntHtWPh6sStsU6WrNkwpx54VjUCtUCvTaOTsDullFuZmBtJhvK"/>
+</header>
+<!-- Messages Layout (Middle List + Right Chat) -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Conversation List (Middle Column) -->
+<aside class="w-full md:w-80 lg:w-96 border-r border-outline-variant flex flex-col bg-surface-container-lowest flex-shrink-0">
+<div class="p-4 border-b border-outline-variant bg-surface-container">
+<h2 class="text-headline-lg font-headline-lg text-on-background mb-4">Messages</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-[#020617] border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-sm font-body-sm text-on-background placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-shadow" placeholder="Search conversations..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Active Conversation Item -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-high border-l-4 border-l-primary cursor-pointer hover:bg-surface-container-highest transition-colors">
+<div class="flex items-start gap-3">
+<div class="relative">
+<img alt="Mentor Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A portrait of an experienced senior developer mentor, wearing glasses, dark blue ambient lighting, professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4NLu4InuESENjxnXQmXXkv_ZzShWcMkIPNjl8vWPQBjPD9Zo2G0e_F4ZT3jaD8GTHHNDx-uSr8K9xo-3MBzd6cfgnn220DWdk3BDQsgpyvMIfCBVIOz21J3VsgFav0ZeYaFkGirGRq3AFOtkkv1Sv1qh7Oine-iYlCTGhoMgCVy4luQTKFRH5y8HsFOfPjsiX5E6FryeifB_aFOGe8Rge2FRj-C1updBpK1yH-GxgkRv9wSidK9oX"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-surface-container-high rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="text-body-md font-body-md font-bold text-on-background truncate">Dr. Aris Vance</h3>
+<span class="text-label-caps font-label-caps text-on-surface-variant text-[10px]">Now</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Let's review the API architecture design you proposed.</p>
+</div>
+</div>
+</div>
+<!-- Inactive Conversation Items -->
+<div class="p-4 border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors">
+<div class="flex items-start gap-3">
+<img alt="Mentor Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a UI/UX design mentor, creative studio background, warm accent lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRwLEImUmreDE-B8nArWWHOTnmQudRgSnLL7rOKeda4yAJwXoh-zwMhMOjt-Hc5RBi_eendnoPG5Aed4a0VgIhxGoMD_JEZQSSwBF526J2RkRfMe-eKwRKHMOBDeSrsXRl6eljTRPrKSNCN-XqbctSvnauUmie6WAmt9pj2cKpGDIuaCbOJa_ePBatxZMHmdDnby_oR0azliaVNHGsxlRMDp35YpbzftdL3qZX_9JeBATowwpcStWI"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="text-body-md font-body-md font-bold text-on-background truncate">Elena Rostova</h3>
+<span class="text-label-caps font-label-caps text-on-surface-variant text-[10px]">2h ago</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">The new Figma prototypes look much better aligned with the grid.</p>
+</div>
+</div>
+</div>
+<div class="p-4 border-b border-outline-variant hover:bg-surface-container-highest cursor-pointer transition-colors opacity-70">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-outline-variant flex items-center justify-center text-primary font-bold">
+                                TM
+                            </div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="text-body-md font-body-md font-bold text-on-background truncate">Tech Mentors Group</h3>
+<span class="text-label-caps font-label-caps text-on-surface-variant text-[10px]">Yesterday</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Weekly AMA session starting in 10 minutes.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Chat Area (Right Column) -->
+<section class="hidden md:flex flex-1 flex-col bg-background relative">
+<!-- Chat Header -->
+<header class="h-16 border-b border-outline-variant bg-surface-container px-6 flex justify-between items-center z-10">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Dr. Aris Vance" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A portrait of an experienced senior developer mentor, wearing glasses, dark blue ambient lighting, professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHzGDFsliFRpeqbLfYA4YL5TsFpHv2gxuGMibYwh-5qiyfopE1O0KOYgZwRKnjCvbSOQRvS61RVMbwxTC8vtUeWrw4VABr9vwaLGcFMiOh22YD_P-pTDcmfxRqq8eAbOuT4P9kAFGlIhdHNkpdcqX95fxIb2ye_hUNMYXxONUSmXRtFYjih_UlOXnXJdUeKB03fs9XrpH4-uufUAWA6S9JtHvaHgtFHWqI--epqZSor1CAppbRkug8"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-surface-container rounded-full"></span>
+</div>
+<div>
+<h2 class="text-body-md font-body-md font-bold text-on-background">Dr. Aris Vance</h2>
+<p class="text-label-caps font-label-caps text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_#10b981]"></span>
+                                Online • Senior Systems Architect
+                            </p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+</button>
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+<!-- Date Divider -->
+<div class="flex items-center justify-center my-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-caps font-label-caps text-on-surface-variant border border-outline-variant">Today</span>
+</div>
+<!-- Mentor Message -->
+<div class="flex items-end gap-3 max-w-3xl">
+<img alt="Mentor" class="w-8 h-8 rounded-full object-cover border border-outline-variant self-end mb-1" data-alt="A portrait of an experienced senior developer mentor, wearing glasses, dark blue ambient lighting, professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8lLt3vXsn99Ev3cwIvs7biZ4uz-UiSj5n1o2EW41DaUk3aPp4I9BswQHIQzEN6hZP8nJkdj4QxlyTWPFAw1N3T1rmpnrdSZyn8z903AcoeacCP4sHhGb3-nqIYL59MYE6yLpcADUK112YLalPs4JKcNiEh3ANak98z7P_bwfCiXnF0EtxL52yCoXoK9U_73YlWDvv2U9_oSNAuYZF7Y24RJJoA9TQ5mx8Kh0iHgdgg3UMThFMzPcf"/>
+<div class="bg-surface-container-high border border-outline-variant rounded-2xl rounded-bl-sm p-4 text-body-sm text-on-background">
+<p class="mb-2">I reviewed the repository you pushed yesterday. The core logic is sound, but we need to optimize the database queries in the user service. The N+1 problem is quite evident here.</p>
+<p>Take a look at how you're fetching the related profile data. We should use eager loading instead.</p>
+<span class="text-[10px] text-on-surface-variant mt-2 block text-right">09:41 AM</span>
+</div>
+</div>
+<!-- User Message with Code Block -->
+<div class="flex items-end gap-3 max-w-3xl self-end flex-row-reverse">
+<div class="bg-primary-container/10 border border-primary/30 rounded-2xl rounded-br-sm p-4 text-body-sm text-on-background">
+<p class="mb-3">Ah, I see. I was mapping over the users and calling the profile relation inside the loop. Like this?</p>
+<!-- Code Block -->
+<div class="relative group bg-[#020617] rounded-lg border border-outline-variant overflow-hidden mb-2">
+<div class="flex justify-between items-center px-3 py-1 bg-surface-container-highest border-b border-outline-variant">
+<span class="text-[10px] font-label-caps text-on-surface-variant">typescript</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<pre class="p-3 text-code-md font-code-md text-on-background overflow-x-auto"><code class="language-typescript"><span class="text-pink-400">const</span> users = <span class="text-blue-400">await</span> User.find();
+<span class="text-blue-400">const</span> results = <span class="text-blue-400">await</span> Promise.all(
+  users.map(<span class="text-blue-400">async</span> (user) =&gt; {
+    <span class="text-pink-400">const</span> profile = <span class="text-blue-400">await</span> Profile.findOne({ userId: user.id });
+    <span class="text-pink-400">return</span> { ...user, profile };
+  })
+);</code></pre>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-2 block text-right">09:45 AM</span>
+</div>
+</div>
+<!-- Mentor Message with File Attachment -->
+<div class="flex items-end gap-3 max-w-3xl">
+<img alt="Mentor" class="w-8 h-8 rounded-full object-cover border border-outline-variant self-end mb-1" data-alt="A portrait of an experienced senior developer mentor, wearing glasses, dark blue ambient lighting, professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcjiCFtPHwIPSm8_7UyLCRLlrCPXZ30FQqmM0cr4laHB7KRdVdyEjOH_vuD-ceN5-SjkmgkresNwAFd_p4EVW-rYmz0eVOfr0A8fPQOIrtQf3H-7cDOkthNHdCPV4pQTd--jNkRvc0WVTUdzDrDpM6zvElUG6QhtBJLI_Wmrv_m9YZkQelIgoXVKL1Di3nYgQ22VbxoubPvfXkDC9PoR9rojF3_okVmFhLh8UklrSTCVjvbLNP5piO"/>
+<div class="bg-surface-container-high border border-outline-variant rounded-2xl rounded-bl-sm p-4 text-body-sm text-on-background">
+<p class="mb-3">Exactly. That's making a separate query for every single user. Instead, use an <code>$in</code> query or a <code>.populate()</code> depending on your ORM.</p>
+<!-- File Attachment Card -->
+<div class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant bg-surface-container hover:border-primary transition-colors cursor-pointer w-72">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-sm font-bold text-on-background truncate">ORM_Best_Practices.pdf</p>
+<p class="text-[10px] text-on-surface-variant">2.4 MB • Document</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-2 block text-right">09:48 AM</span>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant z-10">
+<div class="flex items-end gap-2 bg-[#020617] border border-outline-variant rounded-xl p-2 focus-within:ring-2 focus-within:ring-primary-container focus-within:border-transparent transition-all">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<textarea class="flex-1 max-h-32 bg-transparent border-none text-body-sm font-body-sm text-on-background placeholder:text-on-surface-variant focus:ring-0 resize-none py-2 px-1" placeholder="Type your message... Use Markdown for code." rows="1"></textarea>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+</button>
+<button class="p-2 bg-primary text-on-primary rounded-lg hover:bg-primary-fixed transition-colors font-bold shadow-[0_0_10px_rgba(210,187,255,0.3)]">
+<span class="material-symbols-outlined text-[20px] font-bold" data-icon="send">send</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-2 px-2">
+<p class="text-[10px] font-code-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="markdown">markdown</span> Supports Markdown
+                        </p>
+<p class="text-[10px] text-on-surface-variant">Enter to send, Shift+Enter for new line</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant shadow-lg dark:shadow-none z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all p-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all p-2" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-[10px] font-label-caps mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all p-2" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="text-[10px] font-label-caps mt-1">Practice</span>
+</a>
+<!-- ACTIVE BOTTOM NAV -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/10 dark:bg-primary-container/20 rounded-xl px-4 py-1 scale-90 transition-transform duration-150 shadow-[0_0_10px_rgba(124,58,237,0.1)]" href="#">
+<span class="material-symbols-outlined font-bold" data-icon="forum">forum</span>
+<span class="text-[10px] font-label-caps mt-1 font-bold">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-on-secondary-container opacity-70 hover:text-primary dark:hover:text-primary transition-all p-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Auto-resize textarea
+        const textarea = document.querySelector('textarea');
+        if(textarea) {
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+                if(this.scrollHeight > 128) { // max-h-32 roughly
+                    this.style.overflowY = 'auto';
+                } else {
+                    this.style.overflowY = 'hidden';
+                }
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Octavia - Course Learning Experience</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Import requested fonts assuming they are available or fallbacks */
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');
+        /* Geist font placeholder - using sans-serif as fallback if not locally installed */
+        body { font-family: 'Geist', sans-serif; }
+        .font-code-md, .font-label-caps { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Custom scrollbar for technical feel */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #4a4455; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #958da1; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#3f465c",
+                        "inverse-on-surface": "#213145",
+                        "background": "#031427",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "surface": "#031427",
+                        "inverse-primary": "#732ee4",
+                        "primary": "#d2bbff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#646769",
+                        "surface-container-lowest": "#000f21",
+                        "on-primary": "#3f008e",
+                        "surface-tint": "#d2bbff",
+                        "surface-dim": "#031427",
+                        "primary-container": "#7c3aed",
+                        "outline": "#958da1",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-container": "#adb4ce",
+                        "on-primary-fixed": "#25005a",
+                        "surface-container-low": "#0b1c30",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-bright": "#2a3a4f",
+                        "on-background": "#d3e4fe",
+                        "on-tertiary-container": "#e4e6e8",
+                        "surface-container-highest": "#26364a",
+                        "surface-container": "#102034",
+                        "on-secondary": "#283044",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-container-high": "#1b2b3f",
+                        "inverse-surface": "#d3e4fe",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#e0e3e5",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c4c7c9",
+                        "primary-fixed-dim": "#d2bbff",
+                        "secondary": "#bec6e0",
+                        "on-primary-container": "#ede0ff",
+                        "surface-variant": "#26364a",
+                        "primary-fixed": "#eaddff",
+                        "on-tertiary": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "body-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface w-full top-0 sticky z-50 border-b border-outline-variant dark:border-outline-variant flex-shrink-0">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary tracking-tight" href="#">
+                    Octavia
+                </a>
+<div class="hidden md:flex gap-6 items-center font-label-caps text-label-caps">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Explore</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Mentors</a>
+<a class="text-primary dark:text-primary border-b-2 border-primary pb-1 active:opacity-80 transition-opacity" href="#">Curriculum</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200 px-4 py-2">Sign In</button>
+<button class="font-label-caps text-label-caps bg-primary text-on-primary px-6 py-2 rounded hover:bg-primary-fixed transition-colors duration-200">Join Now</button>
+</div>
+</div>
+</nav>
+<!-- Main Workspace -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar: Curriculum Tree -->
+<aside class="w-[280px] bg-surface-container border-r border-outline-variant flex-shrink-0 flex flex-col overflow-hidden hidden lg:flex">
+<div class="p-4 border-b border-outline-variant">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Course Syllabus</h2>
+<div class="mt-2 font-body-md font-semibold">Advanced System Design</div>
+<div class="mt-1 flex items-center gap-2 text-primary font-body-sm">
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<span>45%</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<!-- Module 1 -->
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-caps mb-2 cursor-pointer hover:text-primary">
+<span>Module 1: Foundations</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<ul class="space-y-1">
+<li>
+<button class="w-full text-left flex items-start gap-3 p-2 rounded hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<div class="font-body-sm">Network Protocols Refresher</div>
+<div class="text-[12px] opacity-70">15 min</div>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-start gap-3 p-2 rounded hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<div class="font-body-sm">CAP Theorem Deep Dive</div>
+<div class="text-[12px] opacity-70">22 min</div>
+</div>
+</button>
+</li>
+</ul>
+</div>
+<!-- Module 2 -->
+<div>
+<div class="flex items-center justify-between text-primary font-label-caps mb-2">
+<span>Module 2: Scalability</span>
+<span class="material-symbols-outlined text-[16px]">expand_less</span>
+</div>
+<ul class="space-y-1">
+<li>
+<button class="w-full text-left flex items-start gap-3 p-2 rounded bg-secondary-container text-on-secondary-container border border-outline-variant">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5">play_circle</span>
+<div class="flex-1">
+<div class="font-body-sm font-semibold">Load Balancing Strategies</div>
+<div class="text-[12px] opacity-70">18 min • Current</div>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-start gap-3 p-2 rounded hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px] mt-0.5">radio_button_unchecked</span>
+<div class="flex-1">
+<div class="font-body-sm">Caching Topologies</div>
+<div class="text-[12px] opacity-70">25 min</div>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-start gap-3 p-2 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px] mt-0.5">lock</span>
+<div class="flex-1">
+<div class="font-body-sm">Database Sharding</div>
+<div class="text-[12px]">Requires previous lesson</div>
+</div>
+</button>
+</li>
+</ul>
+</div>
+</div>
+</aside>
+<!-- Center Main Area -->
+<main class="flex-1 bg-surface overflow-y-auto relative flex flex-col">
+<div class="max-w-4xl mx-auto w-full p-6 pb-24 space-y-8">
+<!-- Video Player Container -->
+<div class="w-full aspect-video bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden relative group shadow-lg">
+<div class="w-full h-full bg-cover bg-center absolute inset-0 opacity-60 mix-blend-luminosity" data-alt="A highly detailed cinematic render of a futuristic server room with glowing electric violet pathways and sleek dark slate hardware cabinets, representing advanced network infrastructure. The lighting is moody and dramatic, focusing on data flow. High contrast, technical aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZr4Ts4gvXqpX5crYmF8kTJ-MsXrLUXmFvpBpdJCbmaw_avNyrWVtrjDgFhwrFMcVfYJt8X2_FQiIyakl0loglayaTfRkLJ-biuIBqJFOeUiDkwZj9EzBq0y8tgEusnA1JBD6c1G0C2qbjnZYqIf3eXq8utDpw3cXxk4jgqe9ETC8TtVxu7iWsLLzQXDBrcyLmMCAirYQtVa_KL5lSlil0CGsbqmGrzGaQgtH78kERx4KFJve9xGLb')"></div>
+<!-- Fake Player Controls Overlay -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-t from-[#000000cc] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex justify-between items-start">
+<div class="bg-surface-container/80 backdrop-blur text-primary font-label-caps px-3 py-1 rounded border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">graphic_eq</span> High Quality
+                            </div>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-surface-variant rounded cursor-pointer group/progress relative">
+<div class="h-full bg-primary rounded w-1/3 relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow scale-0 group-hover/progress:scale-100 transition-transform"></div>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex justify-between items-center text-white">
+<div class="flex items-center gap-4">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">volume_up</span></button>
+<span class="font-code-md text-sm">06:42 / 18:00</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">closed_caption</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Play Button (Visible before hover) -->
+<div class="absolute inset-0 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-300 pointer-events-none">
+<div class="w-16 h-16 bg-primary/20 backdrop-blur rounded-full flex items-center justify-center border border-primary/50 shadow-[0_0_30px_rgba(124,58,237,0.3)]">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<!-- Rich Technical Content -->
+<article class="space-y-6">
+<header>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Load Balancing Strategies</h1>
+<p class="font-body-md text-on-surface-variant mt-2">Understanding how to distribute incoming network traffic across a group of backend servers is crucial for high availability and reliability.</p>
+</header>
+<p class="font-body-md leading-relaxed text-on-surface">
+                        In modern distributed systems, a single server cannot handle the volume of requests generated by millions of users. A <strong>Load Balancer</strong> sits in front of your servers and routes client requests across all servers capable of fulfilling those requests in a manner that maximizes speed and capacity utilization.
+                    </p>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-semibold mt-8 mb-4">Round Robin vs. Least Connections</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden my-6">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container border-b border-outline-variant">
+<span class="font-label-caps text-on-surface-variant">nginx.conf</span>
+<button class="text-on-surface-variant hover:text-primary flex items-center gap-1 font-label-caps transition-colors" onclick="this.innerHTML='&lt;span class=\'material-symbols-outlined text-[14px]\'&gt;check&lt;/span&gt; Copied'; setTimeout(() =&gt; this.innerHTML='&lt;span class=\'material-symbols-outlined text-[14px]\'&gt;content_copy&lt;/span&gt; Copy', 2000);">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
+                            </button>
+</div>
+<div class="p-4 overflow-x-auto">
+<pre class="font-code-md text-code-md text-on-surface-variant leading-relaxed"><code><span class="text-primary">upstream</span> backend {
+    <span class="text-outline"># Default is Round Robin.</span>
+    <span class="text-outline"># Use least_conn for Least Connections:</span>
+    least_conn;
+    
+    server backend1.example.com <span class="text-secondary">weight</span>=5;
+    server backend2.example.com;
+    server 192.0.0.1 <span class="text-secondary">backup</span>;
+}
+
+<span class="text-primary">server</span> {
+    listen 80;
+    location / {
+        proxy_pass http://backend;
+    }
+}</code></pre>
+</div>
+</div>
+</article>
+<!-- Knowledge Check -->
+<section class="bg-surface-container border border-outline-variant rounded-lg p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex items-center gap-2 text-primary font-label-caps mb-4">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+                        Knowledge Check
+                    </div>
+<p class="font-body-md font-semibold mb-4">Which load balancing algorithm directs traffic to the server with the fewest active connections?</p>
+<div class="space-y-3">
+<label class="flex items-center p-3 rounded border border-outline-variant hover:border-primary hover:bg-surface-container-high cursor-pointer transition-colors group">
+<input class="form-radio text-primary bg-surface-container-lowest border-outline focus:ring-primary focus:ring-offset-surface" name="quiz" type="radio"/>
+<span class="ml-3 font-body-md text-on-surface group-hover:text-primary-container transition-colors">Round Robin</span>
+</label>
+<label class="flex items-center p-3 rounded border border-primary bg-primary/10 cursor-pointer transition-colors group">
+<input checked="" class="form-radio text-primary bg-surface-container-lowest border-primary focus:ring-primary focus:ring-offset-surface" name="quiz" type="radio"/>
+<span class="ml-3 font-body-md text-primary">Least Connections</span>
+</label>
+<label class="flex items-center p-3 rounded border border-outline-variant hover:border-primary hover:bg-surface-container-high cursor-pointer transition-colors group">
+<input class="form-radio text-primary bg-surface-container-lowest border-outline focus:ring-primary focus:ring-offset-surface" name="quiz" type="radio"/>
+<span class="ml-3 font-body-md text-on-surface group-hover:text-primary-container transition-colors">IP Hash</span>
+</label>
+</div>
+<div class="mt-4 flex justify-end">
+<button class="font-label-caps bg-surface-variant text-on-surface px-4 py-2 rounded hover:bg-outline-variant transition-colors">Submit Answer</button>
+</div>
+</section>
+<div class="h-px bg-outline-variant w-full my-8"></div>
+<!-- Footer (Integrated into content flow as requested, adapted from JSON for context) -->
+<footer class="w-full py-6 flex flex-col md:flex-row justify-between items-center text-on-surface-variant font-body-sm">
+<div class="mb-4 md:mb-0">
+                        © 2024 Octavia Mentorship. Built for developers by developers.
+                    </div>
+<div class="flex gap-6 font-label-caps">
+<a class="hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors duration-200" href="#">Community</a>
+</div>
+</footer>
+</div>
+<!-- Fixed Bottom Action Bar for Learning Navigation -->
+<div class="absolute bottom-0 left-0 w-full bg-surface-container border-t border-outline-variant p-4 flex justify-between items-center px-6 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<button class="flex items-center gap-2 font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Previous Lesson
+                </button>
+<div class="flex items-center gap-4">
+<button class="font-label-caps border border-outline-variant text-on-surface px-6 py-2 rounded hover:bg-surface-container-high transition-colors">
+                        Mark Incomplete
+                    </button>
+<button class="font-label-caps bg-primary text-on-primary px-6 py-2 rounded flex items-center gap-2 hover:bg-primary-fixed transition-colors shadow-[0_0_15px_rgba(124,58,237,0.4)]">
+                        Next Lesson
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Right Sidebar: Interactive Tools (Tabbed) -->
+<aside class="w-[320px] bg-surface-container border-l border-outline-variant flex-shrink-0 flex flex-col hidden xl:flex">
+<!-- Tabs Header -->
+<div class="flex border-b border-outline-variant">
+<button class="flex-1 py-4 font-label-caps text-primary border-b-2 border-primary bg-surface-container-high transition-colors">
+                    Mentor Notes
+                </button>
+<button class="flex-1 py-4 font-label-caps text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors border-b-2 border-transparent">
+                    My Notes
+                </button>
+<button class="flex-1 py-4 font-label-caps text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors border-b-2 border-transparent">
+                    Resources
+                </button>
+</div>
+<!-- Tab Content: Mentor Notes (Active) -->
+<div class="flex-1 p-6 overflow-y-auto flex flex-col gap-6">
+<!-- Mentor Profile Snippet -->
+<div class="flex items-center gap-3 pb-4 border-b border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest border border-primary/30 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior software engineer, subtly lit with cool blue and violet tones, wearing a clean dark tech-wear jacket. Corporate yet approachable developer aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcJvGVpLqjSKD6CRUrwq9oihJJ2Tf9Ud-xn6EgS6sZvQfdLu8uKKVM4zUt0ydJVhl4iZeic8cDotEOVlp_ZrxmccBIPR62RReIa00rJc3fumtooWZ40q13UgawrsjZm6LkiT6XEs645bcXo_O7vEjP7AvQT2S30rmvEEe5HeddXOoMuxyKSnA3Zr7FSSliwX-i6C--l4_TyJt3YZ2XnByWu4WZwSCd6csV4ibv9hni4VnGSPR-LEhe"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-surface">Sarah Jenkins</div>
+<div class="font-label-caps text-on-surface-variant text-[10px]">Staff Engineer @ CloudTech</div>
+</div>
+<div class="ml-auto w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_5px_#34d399]"></div>
+</div>
+<!-- Note Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-4 relative">
+<span class="material-symbols-outlined absolute top-4 right-4 text-primary opacity-50">push_pin</span>
+<h4 class="font-label-caps text-primary mb-2">Pro-tip on Nginx</h4>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+                        When setting up Least Connections, remember that it doesn't account for server capacity by default. Always pair it with the <code class="font-code-md text-primary bg-surface-container-lowest px-1 rounded">weight</code> parameter if your instances have different compute specs!
+                    </p>
+</div>
+<!-- Note Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-4">
+<h4 class="font-label-caps text-on-surface mb-2">Common Pitfall</h4>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+                        Don't forget health checks. A load balancer sending traffic to a dead node is worse than no load balancer at all. We'll cover active health checks in the next module, but keep it in mind.
+                    </p>
+</div>
+</div>
+<!-- Quick Action -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest">
+<button class="w-full py-2 border border-outline-variant text-on-surface font-label-caps rounded flex items-center justify-center gap-2 hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+                    Message Mentor
+                </button>
+</div>
+</aside>
+</div>
+</body></html>

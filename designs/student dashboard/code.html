@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Octavia Mentorship - Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#000f21",
+                    "inverse-surface": "#d3e4fe",
+                    "surface": "#031427",
+                    "surface-container-high": "#1b2b3f",
+                    "on-tertiary-container": "#e4e6e8",
+                    "on-primary": "#3f008e",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-error": "#690005",
+                    "secondary-fixed": "#dae2fd",
+                    "primary": "#d2bbff",
+                    "background": "#031427",
+                    "surface-tint": "#d2bbff",
+                    "surface-container-highest": "#26364a",
+                    "tertiary-fixed": "#e0e3e5",
+                    "primary-container": "#7c3aed",
+                    "on-tertiary": "#2d3133",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "outline": "#958da1",
+                    "primary-fixed": "#eaddff",
+                    "tertiary": "#c4c7c9",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-variant": "#26364a",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#ccc3d8",
+                    "surface-container": "#102034",
+                    "on-secondary": "#283044",
+                    "secondary-container": "#3f465c",
+                    "on-surface": "#d3e4fe",
+                    "secondary": "#bec6e0",
+                    "inverse-primary": "#732ee4",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#4a4455",
+                    "on-secondary-container": "#adb4ce",
+                    "error": "#ffb4ab",
+                    "on-primary-container": "#ede0ff",
+                    "on-background": "#d3e4fe",
+                    "primary-fixed-dim": "#d2bbff",
+                    "tertiary-container": "#646769",
+                    "inverse-on-surface": "#213145",
+                    "surface-dim": "#031427",
+                    "surface-container-low": "#0b1c30",
+                    "surface-bright": "#2a3a4f",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#25005a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "48px",
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "code-md": ["JetBrains Mono"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-caps": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(16, 32, 52, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex overflow-hidden">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex flex-col gap-unit p-gutter h-full fixed left-0 w-72 bg-surface-container border-r border-outline-variant shadow-xl z-50">
+<div class="flex items-center gap-4 mb-8 pt-4">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A highly professional user avatar portrait of an ambitious coding student, featuring sharp, modern studio lighting. The setting is a minimalist tech workspace with subtle, deep blue and electric violet accent lights in the dark background, reflecting a focused, technical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUslBCYmDeUAAR6TCFng3_sDTe5VMMN_syGLrARDJm7TEiUfqPAOt8QuOMTsHqDbfYlq2Bq2Ot4ukTUTuLQi__mjdGKV5iP0UBS0stoT484IHGz-4BK4h9pcLyVd2Eyk2HLfIrDlMo1VJF1Pb4rfU2w5JyoDbvkqBUixcf2Ob2oKbtfiSyZAf8bSNkMapr1YehWfsIH4KaRwAtBDEI0jg3PWUHtBsWq9T7grTvKKCc7mOHWFWdzu9U"/>
+<div class="flex flex-col text-left">
+<span class="text-body-md font-body-md font-bold text-on-background">Octavia Student</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Full-Stack Path</span>
+<span class="text-label-caps font-label-caps text-primary mt-1">Level 12</span>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold transition-transform duration-100 hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-caps font-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors duration-100 opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-caps font-label-caps">My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors duration-100 opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">code</span>
+<span class="text-label-caps font-label-caps">Coding Sandbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors duration-100 opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-caps font-label-caps">Community</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors duration-100 opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-caps font-label-caps">Mentorship</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors duration-100 opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-72 flex flex-col h-screen overflow-hidden relative">
+<!-- Subtle Background Glow -->
+<div class="absolute top-0 left-1/4 w-[800px] h-[600px] bg-primary-container/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<!-- TopAppBar (Visible mostly for mobile menu logic, but maintains header structure) -->
+<header class="bg-background/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center w-full px-gutter h-16 shrink-0 z-40 sticky top-0 md:hidden">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-lg-mobile font-headline-lg-mobile font-bold tracking-tight text-primary">OCTAVIA</span>
+</div>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small, circular avatar thumbnail of a professional mentor with a sleek, dark technical background, optimized for a top navigation bar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLAhe70j9Yg5VdNGskp1bSCYMIvDW_3X3T-6f9Hk5npRnclOLeLGqmbDQKCLMLot0znVLEF4KGg7XDzWle1DEihTNy3GGdfD2KL2HOpHcRN5NFtcTwF6BLavdudpiu0QVmwtQL8D0OGPyWTt5tfmGdJdSLa5pjBZAwwvY_9MNmr-H5cTgTZBpZ0k62PnWJpVVPkW92smEs2gBL73EDfG4WD0pezBKRxt_YUzWCTMxNupbyQL658JDJ"/>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop scroll-smooth">
+<div class="max-w-container-max mx-auto space-y-12 pb-24">
+<!-- Greeting Header -->
+<header class="space-y-2">
+<h1 class="text-headline-xl font-headline-xl text-on-background">Good morning, Octavia.</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Ready to compile today's goals? Your mentor has reviewed your latest pull request.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Primary Content (Span 8) -->
+<div class="lg:col-span-8 space-y-gutter flex flex-col">
+<!-- Current Learning Card -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
+<!-- Decorative accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="space-y-1">
+<span class="text-label-caps font-label-caps text-primary uppercase tracking-wider">Current Learning Module</span>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background">Advanced System Design</h2>
+<div class="flex gap-2 mt-2">
+<span class="inline-flex items-center px-2 py-1 bg-primary-container/10 border border-primary/20 rounded text-code-md font-code-md text-primary">Microservices</span>
+<span class="inline-flex items-center px-2 py-1 bg-surface-variant rounded text-code-md font-code-md text-on-surface-variant">Module 4 of 8</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary">architecture</span>
+</div>
+</div>
+<div class="space-y-2 relative z-10">
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Overall Progress</span>
+<span>65%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden border border-outline-variant/50">
+<div class="bg-primary h-full rounded-full transition-all duration-1000 ease-out" style="width: 65%"></div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-end">
+<button class="px-6 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors shadow-[0_0_15px_rgba(210,187,255,0.2)]">
+                                    Resume Module
+                                </button>
+</div>
+</div>
+<!-- Tasks & Progress Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter flex-1">
+<!-- Today's Tasks -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col h-full">
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background mb-4">Today's Tasks</h3>
+<ul class="space-y-3 flex-1">
+<li class="flex items-start gap-3 p-3 rounded-lg border border-outline-variant bg-surface hover:border-primary/50 transition-colors group cursor-pointer">
+<div class="mt-0.5 text-primary">
+<span class="material-symbols-outlined group-hover:hidden">check_box_outline_blank</span>
+<span class="material-symbols-outlined hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">check_box</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-background">Review PR #142</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Auth middleware refactor</p>
+</div>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg border border-primary/30 bg-primary-container/5 transition-colors group cursor-pointer">
+<div class="mt-0.5 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_box</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface-variant line-through opacity-70">Submit API Architecture Draft</p>
+</div>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg border border-outline-variant bg-surface hover:border-primary/50 transition-colors group cursor-pointer">
+<div class="mt-0.5 text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">check_box_outline_blank</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-background">Read Chapter 5: Scalability</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Est. 45 mins</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Progress Overview -->
+<div class="glass-panel border border-outline-variant rounded-xl p-6 flex flex-col h-full relative overflow-hidden">
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background mb-4 relative z-10">Weekly Output</h3>
+<!-- Abstract Chart Representation using CSS -->
+<div class="flex-1 flex items-end justify-between gap-2 mt-4 relative z-10 h-32">
+<div class="w-full bg-primary/20 rounded-t border-t border-primary/50 transition-all hover:bg-primary/40 cursor-crosshair" style="height: 40%" title="Mon: 4 commits"></div>
+<div class="w-full bg-primary/20 rounded-t border-t border-primary/50 transition-all hover:bg-primary/40 cursor-crosshair" style="height: 65%" title="Tue: 7 commits"></div>
+<div class="w-full bg-primary/40 rounded-t border-t border-primary transition-all hover:bg-primary/60 cursor-crosshair relative" style="height: 85%" title="Wed: 9 commits">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface px-2 py-1 rounded border border-outline-variant text-label-caps text-on-surface">Peak</div>
+</div>
+<div class="w-full bg-primary/20 rounded-t border-t border-primary/50 transition-all hover:bg-primary/40 cursor-crosshair" style="height: 50%" title="Thu: 5 commits"></div>
+<div class="w-full bg-primary/20 rounded-t border-t border-primary/50 transition-all hover:bg-primary/40 cursor-crosshair" style="height: 30%" title="Fri: 3 commits"></div>
+</div>
+<div class="flex justify-between text-label-caps font-label-caps text-on-surface-variant mt-2 border-t border-outline-variant pt-2 relative z-10">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Contextual Widgets (Span 4) -->
+<div class="lg:col-span-4 space-y-gutter flex flex-col">
+<!-- Your Mentor Widget -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 relative">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-body-md font-body-md font-bold text-on-surface-variant uppercase tracking-wider">Your Mentor</h3>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+<span class="text-label-caps font-label-caps text-emerald-400">Online</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-4 mb-6">
+<div class="relative">
+<img class="w-24 h-24 rounded-full object-cover border-2 border-primary/50 p-1" data-alt="A highly detailed portrait of a senior software engineering mentor. Professional, sharp lighting. The mentor has a welcoming yet focused expression, set against a dark, minimalist technical environment with subtle geometric patterns hinting at a digital workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUXpkHfsCGmq2KDqJr2PMx4nJgc7xJUXm803-brf-nv0WwHlvn-hOtGMZlYFNL-0-_2ZX8LT7U_dSSviNUfspffHCa9jHQrL5yvjxdbkMVVdvXcIPdq9qXqxNLKQDAsQ5Tiu5Gq5WWVVkj2TfV2X5AC6Bj-CwMEf4C_MP8MWuX7n-OxzDUQt28I2wKQ1JtHhIbYezenc_EfP9lDUNzxI2L40AO1FEtLtRg4KNUGAqow5WIVrpLx7bm"/>
+<div class="absolute bottom-0 right-0 bg-surface rounded-full p-1 border border-outline-variant">
+<span class="material-symbols-outlined text-sm text-primary">verified</span>
+</div>
+</div>
+<div>
+<h4 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background">Dr. Alan Turing</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Senior Staff Engineer @ TechCorp</p>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-surface-container-highest border border-outline-variant rounded font-label-caps text-label-caps text-on-background uppercase hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+                                    Send Message
+                                </button>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-surface border border-outline-variant rounded font-label-caps text-label-caps text-on-surface-variant uppercase hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                                    Schedule 1:1
+                                </button>
+</div>
+</div>
+<!-- Environment Stats -->
+<div class="bg-surface border border-outline-variant rounded-xl p-4 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Dev Environment</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">terminal</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-code-md font-code-md text-on-background">
+<span>CPU Load</span>
+<span class="text-primary">12%</span>
+</div>
+<div class="flex justify-between items-center text-code-md font-code-md text-on-background">
+<span>Active Instances</span>
+<span>2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-low border-t border-outline-variant z-50 rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-caps font-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-caps font-label-caps mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-label-caps font-label-caps mt-1">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-label-caps font-label-caps mt-1">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
