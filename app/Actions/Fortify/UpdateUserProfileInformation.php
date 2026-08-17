@@ -30,15 +30,24 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'max:255',
                 Rule::unique('users')->ignore($user->id),
             ],
+
+            'bio' => ['nullable', 'string', 'max:2000'],
+            'timezone' => ['nullable', 'string', 'timezone:all'],
         ])->validateWithBag('updateProfileInformation');
+
+        $attributes = array_filter([
+            'bio' => $input['bio'] ?? $user->bio,
+            'timezone' => $input['timezone'] ?? $user->timezone,
+        ], fn ($value) => $value !== null);
 
         if ($input['email'] !== $user->email &&
             $user instanceof MustVerifyEmail) {
-            $this->updateVerifiedUser($user, $input);
+            $this->updateVerifiedUser($user, $input, $attributes);
         } else {
             $user->forceFill([
                 'name' => $input['name'],
                 'email' => $input['email'],
+                ...$attributes,
             ])->save();
         }
     }
@@ -47,13 +56,15 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      * Update the given verified user's profile information.
      *
      * @param  array<string, string>  $input
+     * @param  array<string, string>  $attributes
      */
-    protected function updateVerifiedUser(User $user, array $input): void
+    protected function updateVerifiedUser(User $user, array $input, array $attributes): void
     {
         $user->forceFill([
             'name' => $input['name'],
             'email' => $input['email'],
             'email_verified_at' => null,
+            ...$attributes,
         ])->save();
 
         $user->sendEmailVerificationNotification();

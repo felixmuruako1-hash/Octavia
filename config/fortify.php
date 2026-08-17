@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ThrottleGuestAuthActions;
 use Laravel\Fortify\Features;
 
 return [
@@ -73,7 +74,7 @@ return [
     |
     */
 
-    'home' => '/home',
+    'home' => '/dashboard',
 
     /*
     |--------------------------------------------------------------------------
@@ -101,7 +102,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => ['web', ThrottleGuestAuthActions::class],
 
     /*
     |--------------------------------------------------------------------------

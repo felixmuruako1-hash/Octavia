@@ -13,10 +13,18 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            // Public-facing identifier (profile URLs, API responses) so we
+            // never leak the sequential `id` per prompt.md §5/§27.
+            $table->ulid('ulid')->unique();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('avatar_path')->nullable();
+            $table->text('bio')->nullable();
+            $table->string('timezone')->default('UTC');
+            $table->string('status')->default('active')->index();
+            $table->timestamp('last_active_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

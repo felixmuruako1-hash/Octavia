@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Domain\Identity\Policies\UserPolicy;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -15,7 +18,9 @@ class DomainServiceProvider extends ServiceProvider
     /**
      * @var array<class-string, class-string>
      */
-    public array $policies = [];
+    public array $policies = [
+        User::class => UserPolicy::class,
+    ];
 
     public function register(): void
     {
@@ -25,7 +30,12 @@ class DomainServiceProvider extends ServiceProvider
     public function boot(): void
     {
         foreach ($this->policies as $model => $policy) {
-            \Illuminate\Support\Facades\Gate::policy($model, $policy);
+            Gate::policy($model, $policy);
         }
+
+        // Administrators bypass every policy check. Individual policies stay
+        // free of `if ($user->isAdministrator())` boilerplate; this is the
+        // one place that rule lives.
+        Gate::before(fn (User $user, string $ability) => $user->isAdministrator() ? true : null);
     }
 }
