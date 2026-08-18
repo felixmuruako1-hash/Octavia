@@ -35,3 +35,4 @@ require __DIR__.'/mentorship.php';
 require __DIR__.'/messaging.php';
 require __DIR__.'/notifications.php';
 require __DIR__.'/community.php';
+require __DIR__.'/payments.php';

@@ -57,10 +57,17 @@
                 @else
                     <p class="text-headline-lg font-headline-lg text-on-background">{{ $course->is_free ? 'Free' : '$'.number_format($course->price_cents / 100, 2) }}</p>
                     @auth
-                        <form method="POST" action="{{ route('courses.enroll', $course->slug) }}">
-                            @csrf
-                            <x-primary-button>Enroll now</x-primary-button>
-                        </form>
+                        @if ($course->is_free)
+                            <form method="POST" action="{{ route('courses.enroll', $course->slug) }}">
+                                @csrf
+                                <x-primary-button>Enroll now</x-primary-button>
+                            </form>
+                        @else
+                            <form method="POST" action="{{ route('payments.purchase', $course->slug) }}">
+                                @csrf
+                                <x-primary-button>Purchase course</x-primary-button>
+                            </form>
+                        @endif
                         @error('enrollment')
                             <p class="text-body-sm text-error">{{ $message }}</p>
                         @enderror
