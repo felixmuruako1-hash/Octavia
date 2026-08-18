@@ -8,6 +8,7 @@ use App\Domain\Assessments\Models\Quiz;
 use App\Domain\Assessments\Models\QuizQuestion;
 use App\Domain\Assignments\Actions\SubmitAssignment;
 use App\Domain\Assignments\Models\Assignment;
+use App\Domain\Coding\Models\CodeExercise;
 use App\Domain\Courses\Models\Course;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
@@ -42,6 +43,8 @@ class AssessmentsSeeder extends Seeder
             if (fake()->boolean(40)) {
                 Assignment::factory()->project()->create(['course_id' => $course->id]);
             }
+
+            CodeExercise::factory()->create(['course_id' => $course->id]);
         }
 
         // A handful of enrolled learners actually take a quiz and submit an

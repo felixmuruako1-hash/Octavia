@@ -4,6 +4,18 @@
         <p class="text-body-md text-on-surface-variant">Manage your account information and security.</p>
     </header>
 
+    <section class="bg-surface-container border border-outline-variant rounded-xl p-6 flex items-center gap-6">
+        <img src="{{ $user->avatar_path ? asset('storage/'.$user->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode($user->name).'&background=7c3aed&color=fff' }}" alt="{{ $user->name }}" class="w-20 h-20 rounded-full object-cover border border-outline-variant">
+        <form method="POST" action="{{ route('profile.avatar.update') }}" enctype="multipart/form-data" class="flex items-center gap-3">
+            @csrf
+            <input type="file" name="avatar" accept="image/*" class="text-body-sm text-on-surface-variant file:mr-3 file:px-4 file:py-2 file:rounded file:border-0 file:bg-surface-container-highest file:text-on-background file:text-label-caps file:font-label-caps file:uppercase">
+            <x-primary-button class="w-auto px-4">Upload</x-primary-button>
+        </form>
+        @error('avatar')
+            <p class="text-body-sm text-error">{{ $message }}</p>
+        @enderror
+    </section>
+
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
         <section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
             <h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background">Profile information</h2>

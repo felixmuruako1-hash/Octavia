@@ -21,6 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
@@ -29,3 +30,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
 require __DIR__.'/courses.php';
 require __DIR__.'/assessments.php';
 require __DIR__.'/assignments.php';
+require __DIR__.'/coding.php';
