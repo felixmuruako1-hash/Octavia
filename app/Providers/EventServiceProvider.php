@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Domain\Assessments\Events\QuizCompleted;
 use App\Domain\Assignments\Events\AssignmentReviewed;
 use App\Domain\Assignments\Events\AssignmentSubmitted;
+use App\Domain\Certificates\Events\CertificateIssued;
+use App\Domain\Certificates\Listeners\QueueCertificateGeneration;
 use App\Domain\Learning\Events\CourseCompleted;
 use App\Domain\Learning\Events\LessonCompleted;
 use App\Domain\Learning\Listeners\UpdateCourseProgress;
@@ -12,6 +14,7 @@ use App\Domain\Mentorship\Events\MentorAssigned;
 use App\Domain\Messaging\Events\MessageSent;
 use App\Domain\Notifications\Listeners\SendAssignmentReviewedNotification;
 use App\Domain\Notifications\Listeners\SendAssignmentSubmittedNotification;
+use App\Domain\Notifications\Listeners\SendCertificateIssuedNotification;
 use App\Domain\Notifications\Listeners\SendCourseCompletedNotification;
 use App\Domain\Notifications\Listeners\SendMentorAssignedNotification;
 use App\Domain\Notifications\Listeners\SendNewMessageNotification;
@@ -34,6 +37,10 @@ class EventServiceProvider extends ServiceProvider
         ],
         CourseCompleted::class => [
             SendCourseCompletedNotification::class,
+            QueueCertificateGeneration::class,
+        ],
+        CertificateIssued::class => [
+            SendCertificateIssuedNotification::class,
         ],
         AssignmentSubmitted::class => [
             SendAssignmentSubmittedNotification::class,

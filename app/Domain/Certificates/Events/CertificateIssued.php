@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Domain\Certificates\Events;
+
+use App\Domain\Certificates\Models\Certificate;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class CertificateIssued
+{
+    use Dispatchable, SerializesModels;
+
+    public function __construct(public Certificate $certificate) {}
+}

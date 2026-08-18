@@ -76,6 +76,21 @@ class CoursesSeeder extends Seeder
             }
         }
 
+        // Guarantee at least one fully-completed course so the demo
+        // account has a real certificate to look at rather than relying
+        // on the random completion counts above happening to reach 100%.
+        $graduate = $learners->first();
+        $completedCourse = $courses->first();
+
+        try {
+            $enroll->handle($graduate, $completedCourse);
+            foreach ($completedCourse->lessons as $lesson) {
+                $complete->handle($graduate, $lesson);
+            }
+        } catch (\RuntimeException) {
+            // Course had prerequisites this learner hasn't met; skip.
+        }
+
         $this->command?->info("Courses seeded: {$courses->count()} courses across {$categories->count()} categories.");
     }
 }

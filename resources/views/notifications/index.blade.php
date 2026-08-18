@@ -18,6 +18,7 @@
                         @case('new_message') forum @break
                         @case('course_completed') celebration @break
                         @case('quiz_graded') quiz @break
+                        @case('certificate_issued') workspace_premium @break
                         @default notifications
                     @endswitch
                 </span>
@@ -41,6 +42,9 @@
                                 @break
                             @case('quiz_graded')
                                 "{{ $notification->data['quiz_title'] }}" graded — {{ $notification->data['score_percentage'] }}%
+                                @break
+                            @case('certificate_issued')
+                                Your certificate for "{{ $notification->data['course_title'] }}" is ready 🎓
                                 @break
                             @default
                                 New notification

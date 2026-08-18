@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domain\Certificates\Models\Certificate;
 use App\Domain\Courses\Models\Course;
 use App\Domain\Learning\Models\CourseEnrollment;
 use App\Domain\Learning\Models\CourseProgress;
@@ -150,5 +151,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->belongsToMany(Conversation::class, 'conversation_participants')
             ->withPivot(['last_read_message_id', 'last_read_at', 'joined_at']);
+    }
+
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class);
     }
 }

@@ -43,12 +43,16 @@ class DemoSeeder extends Seeder
         // Every seeder above dispatches real domain events (LessonCompleted,
         // AssignmentSubmitted, MentorAssigned, MessageSent, ...), whose
         // listeners and any notifications they send are genuinely queued
-        // across high/default/notifications. Draining all three once,
-        // after everything has fired, is what makes the demo data
-        // (course_progress aggregates, notifications) show up correctly
-        // without needing a worker running during `db:seed`.
-        foreach (['high', 'default', 'notifications'] as $queue) {
-            Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => $queue]);
+        // across high/default/notifications — and some of those chain
+        // further (GenerateCertificate on `notifications` dispatches
+        // SendCertificateIssuedNotification onto `default`), so a single
+        // pass over each queue isn't enough to catch jobs spawned by a
+        // later queue. Two full passes covers that one level of fan-out
+        // without a worker needing to run during `db:seed`.
+        foreach ([1, 2] as $pass) {
+            foreach (['high', 'default', 'notifications'] as $queue) {
+                Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => $queue]);
+            }
         }
     }
 }
