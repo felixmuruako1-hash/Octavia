@@ -5,18 +5,22 @@ namespace App\Domain\Coding\Events;
 use App\Domain\Coding\Models\CodeSubmission;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PrivateChannel;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
 /**
- * Broadcast (not queued-broadcast) since this fires from inside the
- * queue worker that just finished the run — no reason to re-queue a
- * second job just to deliver it.
+ * Queued rather than "now": the submission row is already updated by
+ * the time this dispatches, so a broadcaster outage should retry in the
+ * background instead of marking the ExecuteCodeSubmission job itself as
+ * failed for a run that actually completed successfully.
  */
-class CodeExecutionCompleted implements ShouldBroadcastNow
+class CodeExecutionCompleted implements ShouldBroadcast, ShouldQueue
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    public string $queue = 'high';
 
     public function __construct(public CodeSubmission $submission) {}
 

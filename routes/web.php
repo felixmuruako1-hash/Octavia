@@ -32,3 +32,4 @@ require __DIR__.'/assessments.php';
 require __DIR__.'/assignments.php';
 require __DIR__.'/coding.php';
 require __DIR__.'/mentorship.php';
+require __DIR__.'/messaging.php';

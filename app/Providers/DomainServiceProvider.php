@@ -9,6 +9,8 @@ use App\Domain\Courses\Policies\CoursePolicy;
 use App\Domain\Identity\Policies\UserPolicy;
 use App\Domain\Media\Models\Media;
 use App\Domain\Media\Policies\MediaPolicy;
+use App\Domain\Messaging\Models\Conversation;
+use App\Domain\Messaging\Policies\ConversationPolicy;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -29,6 +31,7 @@ class DomainServiceProvider extends ServiceProvider
         Course::class => CoursePolicy::class,
         AssignmentSubmission::class => AssignmentSubmissionPolicy::class,
         Media::class => MediaPolicy::class,
+        Conversation::class => ConversationPolicy::class,
     ];
 
     public function register(): void

@@ -43,5 +43,6 @@ class DemoSeeder extends Seeder
 
         $this->call(AssessmentsSeeder::class);
         $this->call(MentorshipSeeder::class);
+        $this->call(MessagingSeeder::class);
     }
 }

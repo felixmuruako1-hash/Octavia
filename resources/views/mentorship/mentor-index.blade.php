@@ -9,8 +9,8 @@
             <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col items-center text-center space-y-3">
                 <img src="{{ $mentee->avatar_path ? asset('storage/'.$mentee->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode($mentee->name).'&background=7c3aed&color=fff' }}" class="w-20 h-20 rounded-full object-cover border border-outline-variant" alt="{{ $mentee->name }}">
                 <h3 class="font-bold text-on-background">{{ $mentee->name }}</h3>
-                @if (Route::has('messages.show'))
-                    <a href="{{ route('messages.show', $mentee) }}" class="text-label-caps font-label-caps text-primary uppercase hover:underline">Message</a>
+                @if (Route::has('messages.start'))
+                    <a href="{{ route('messages.start', $mentee) }}" class="text-label-caps font-label-caps text-primary uppercase hover:underline">Message</a>
                 @endif
             </div>
         @empty

@@ -9,6 +9,7 @@ use App\Domain\Learning\Models\LessonProgress;
 use App\Domain\Mentorship\Models\MentorAssignment;
 use App\Domain\Mentorship\Models\MentorProfile;
 use App\Domain\Mentorship\Models\MentorSession;
+use App\Domain\Messaging\Models\Conversation;
 use App\Support\Concerns\HasUlidIdentifier;
 use App\Support\Enums\UserRole;
 use App\Support\Enums\UserStatus;
@@ -143,5 +144,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function mentorSessionsAsLearner(): HasMany
     {
         return $this->hasMany(MentorSession::class, 'learner_id');
+    }
+
+    public function conversations(): BelongsToMany
+    {
+        return $this->belongsToMany(Conversation::class, 'conversation_participants')
+            ->withPivot(['last_read_message_id', 'last_read_at', 'joined_at']);
     }
 }
