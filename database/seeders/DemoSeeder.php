@@ -35,14 +35,19 @@ class DemoSeeder extends Seeder
         ));
 
         $this->call(CoursesSeeder::class);
-
-        // LessonCompleted -> UpdateCourseProgress is queued; drain it now so
-        // the seeded course_progress aggregates are correct immediately
-        // rather than only after a worker happens to run.
-        Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => 'default']);
-
         $this->call(AssessmentsSeeder::class);
         $this->call(MentorshipSeeder::class);
         $this->call(MessagingSeeder::class);
+
+        // Every seeder above dispatches real domain events (LessonCompleted,
+        // AssignmentSubmitted, MentorAssigned, MessageSent, ...), whose
+        // listeners and any notifications they send are genuinely queued
+        // across high/default/notifications. Draining all three once,
+        // after everything has fired, is what makes the demo data
+        // (course_progress aggregates, notifications) show up correctly
+        // without needing a worker running during `db:seed`.
+        foreach (['high', 'default', 'notifications'] as $queue) {
+            Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => $queue]);
+        }
     }
 }

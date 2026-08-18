@@ -62,7 +62,14 @@
                     </button>
                     <span class="text-headline-lg-mobile font-headline-lg-mobile font-bold tracking-tight text-primary">OCTAVIA</span>
                 </div>
-                <img class="w-8 h-8 rounded-full border border-outline-variant object-cover" src="{{ auth()->user()->avatar_path ? asset('storage/'.auth()->user()->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name).'&background=7c3aed&color=fff' }}" alt="{{ auth()->user()->name }}">
+                <div class="flex items-center gap-2">
+                    <x-nav.bell :user="auth()->user()" />
+                    <img class="w-8 h-8 rounded-full border border-outline-variant object-cover" src="{{ auth()->user()->avatar_path ? asset('storage/'.auth()->user()->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name).'&background=7c3aed&color=fff' }}" alt="{{ auth()->user()->name }}">
+                </div>
+            </header>
+
+            <header class="hidden md:flex justify-end items-center w-full px-margin-desktop h-16 shrink-0 z-40">
+                <x-nav.bell :user="auth()->user()" />
             </header>
 
             <main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop scroll-smooth pb-24 md:pb-margin-desktop">

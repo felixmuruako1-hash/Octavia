@@ -2,8 +2,20 @@
 
 namespace App\Providers;
 
+use App\Domain\Assessments\Events\QuizCompleted;
+use App\Domain\Assignments\Events\AssignmentReviewed;
+use App\Domain\Assignments\Events\AssignmentSubmitted;
+use App\Domain\Learning\Events\CourseCompleted;
 use App\Domain\Learning\Events\LessonCompleted;
 use App\Domain\Learning\Listeners\UpdateCourseProgress;
+use App\Domain\Mentorship\Events\MentorAssigned;
+use App\Domain\Messaging\Events\MessageSent;
+use App\Domain\Notifications\Listeners\SendAssignmentReviewedNotification;
+use App\Domain\Notifications\Listeners\SendAssignmentSubmittedNotification;
+use App\Domain\Notifications\Listeners\SendCourseCompletedNotification;
+use App\Domain\Notifications\Listeners\SendMentorAssignedNotification;
+use App\Domain\Notifications\Listeners\SendNewMessageNotification;
+use App\Domain\Notifications\Listeners\SendQuizGradedNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 /**
@@ -19,6 +31,24 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         LessonCompleted::class => [
             UpdateCourseProgress::class,
+        ],
+        CourseCompleted::class => [
+            SendCourseCompletedNotification::class,
+        ],
+        AssignmentSubmitted::class => [
+            SendAssignmentSubmittedNotification::class,
+        ],
+        AssignmentReviewed::class => [
+            SendAssignmentReviewedNotification::class,
+        ],
+        MentorAssigned::class => [
+            SendMentorAssignedNotification::class,
+        ],
+        MessageSent::class => [
+            SendNewMessageNotification::class,
+        ],
+        QuizCompleted::class => [
+            SendQuizGradedNotification::class,
         ],
     ];
 }
