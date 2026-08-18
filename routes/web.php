@@ -37,3 +37,4 @@ require __DIR__.'/notifications.php';
 require __DIR__.'/community.php';
 require __DIR__.'/payments.php';
 require __DIR__.'/certificates.php';
+require __DIR__.'/admin.php';

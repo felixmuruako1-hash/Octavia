@@ -45,6 +45,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         'avatar_path',
         'bio',
         'timezone',
+        // `status` is intentionally mass-assignable: the only caller is
+        // AdminUserController::updateStatus, gated by the `administrator`
+        // role middleware and UserPolicy::suspend — never on the
+        // self-service profile update path.
+        'status',
     ];
 
     /**
