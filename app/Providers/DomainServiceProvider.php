@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Domain\Assignments\Models\AssignmentSubmission;
 use App\Domain\Assignments\Policies\AssignmentSubmissionPolicy;
+use App\Domain\Community\Models\CommunityPost;
+use App\Domain\Community\Policies\CommunityPostPolicy;
 use App\Domain\Courses\Models\Course;
 use App\Domain\Courses\Policies\CoursePolicy;
 use App\Domain\Identity\Policies\UserPolicy;
@@ -32,6 +34,7 @@ class DomainServiceProvider extends ServiceProvider
         AssignmentSubmission::class => AssignmentSubmissionPolicy::class,
         Media::class => MediaPolicy::class,
         Conversation::class => ConversationPolicy::class,
+        CommunityPost::class => CommunityPostPolicy::class,
     ];
 
     public function register(): void

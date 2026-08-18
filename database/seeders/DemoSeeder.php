@@ -38,6 +38,7 @@ class DemoSeeder extends Seeder
         $this->call(AssessmentsSeeder::class);
         $this->call(MentorshipSeeder::class);
         $this->call(MessagingSeeder::class);
+        $this->call(CommunitySeeder::class);
 
         // Every seeder above dispatches real domain events (LessonCompleted,
         // AssignmentSubmitted, MentorAssigned, MessageSent, ...), whose
