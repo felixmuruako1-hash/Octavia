@@ -6,6 +6,9 @@ use App\Domain\Courses\Models\Course;
 use App\Domain\Learning\Models\CourseEnrollment;
 use App\Domain\Learning\Models\CourseProgress;
 use App\Domain\Learning\Models\LessonProgress;
+use App\Domain\Mentorship\Models\MentorAssignment;
+use App\Domain\Mentorship\Models\MentorProfile;
+use App\Domain\Mentorship\Models\MentorSession;
 use App\Support\Concerns\HasUlidIdentifier;
 use App\Support\Enums\UserRole;
 use App\Support\Enums\UserStatus;
@@ -14,6 +17,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -102,5 +106,42 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function courseProgress(): HasMany
     {
         return $this->hasMany(CourseProgress::class);
+    }
+
+    public function mentorProfile(): HasOne
+    {
+        return $this->hasOne(MentorProfile::class);
+    }
+
+    public function mentees(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'mentor_assignments', 'mentor_id', 'learner_id')
+            ->withPivot(['status', 'assigned_at', 'ended_at']);
+    }
+
+    public function mentors(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'mentor_assignments', 'learner_id', 'mentor_id')
+            ->withPivot(['status', 'assigned_at', 'ended_at']);
+    }
+
+    public function mentorAssignmentsAsMentor(): HasMany
+    {
+        return $this->hasMany(MentorAssignment::class, 'mentor_id');
+    }
+
+    public function mentorAssignmentsAsLearner(): HasMany
+    {
+        return $this->hasMany(MentorAssignment::class, 'learner_id');
+    }
+
+    public function mentorSessionsAsMentor(): HasMany
+    {
+        return $this->hasMany(MentorSession::class, 'mentor_id');
+    }
+
+    public function mentorSessionsAsLearner(): HasMany
+    {
+        return $this->hasMany(MentorSession::class, 'learner_id');
     }
 }

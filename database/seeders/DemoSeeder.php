@@ -42,5 +42,6 @@ class DemoSeeder extends Seeder
         Artisan::call('queue:work', ['--stop-when-empty' => true, '--queue' => 'default']);
 
         $this->call(AssessmentsSeeder::class);
+        $this->call(MentorshipSeeder::class);
     }
 }
