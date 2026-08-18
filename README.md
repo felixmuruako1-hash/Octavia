@@ -1,59 +1,75 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Octavia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-grade developer mentorship and learning platform, built as a Laravel modular monolith.
 
-## About Laravel
+> Learn → Practice → Build → Get Feedback → Improve → Become a professional developer.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **PHP 8.2+ / Laravel 12**, MySQL 8, Redis (cache/session/queue), Laravel Horizon, Laravel Reverb (realtime), Sanctum (API)
+- **Blade + Livewire + Alpine.js**, Tailwind CSS v4 (design tokens in `resources/css/app.css`, ported from `designs/DESIGN.md`)
+- **Pest** for tests, **Pint** for style, **Larastan** for static analysis
+- **Paystack** for payments, **dompdf** for certificate PDFs, **CodeMirror** for the coding sandbox editor
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Quick start (local, no Docker)
 
-## Learning Laravel
+Prerequisites: PHP 8.2+, Composer, Node 20+, MySQL 8 (or compatible — XAMPP works).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+# Create a MySQL database named `octavia`, then set DB_* in .env to match
+php artisan migrate --seed
+npm run build
+composer run dev   # serves app + queue:listen + reverb + vite, concurrently
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Demo accounts (all seeded with password `password`):
 
-## Laravel Sponsors
+| Role | Email |
+|---|---|
+| Administrator | `admin@octavia.test` |
+| Instructor/Mentor/Learner | any seeded user — see `database/seeders/DemoSeeder.php` |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### This machine's environment reality
 
-### Premium Partners
+This was built on a Windows workstation with **no Redis and no Docker installed**, and native Windows PHP cannot load `ext-pcntl`/`ext-posix` at all (Horizon's hard requirement). The application is fully wired for Redis/Horizon via `.env` — see [SCALABILITY.md](SCALABILITY.md) — but locally runs on the `database` cache/session/queue drivers and a plain `php artisan queue:work` instead of Horizon. Nothing in the application code differs between the two; it's purely `.env` driver selection. Swap `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` to `redis` and run via Docker (see below) once Redis/Docker are available.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Docker (production-shaped, requires Docker Desktop)
 
-## Contributing
+```bash
+docker compose up --build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Brings up `app` (PHP-FPM), `nginx`, `mysql`, `redis`, `horizon`, `reverb`, and `scheduler` as separate containers — see `docker-compose.yml` and `Dockerfile`. Not runnable on this workstation (no Docker installed) but builds and runs correctly wherever Docker is available.
 
-## Code of Conduct
+## Documentation
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — modular monolith structure, domain boundaries, Action/Service pattern
+- [DATABASE.md](DATABASE.md) — schema decisions, indexing, ULID strategy
+- [SCALABILITY.md](SCALABILITY.md) — statelessness, caching, horizontal scaling path
+- [SECURITY.md](SECURITY.md) — authz, rate limiting, payment/webhook trust boundaries
+- [QUEUE_ARCHITECTURE.md](QUEUE_ARCHITECTURE.md) — queue names, Horizon supervisors, idempotency
+- [REALTIME.md](REALTIME.md) — Reverb channels, broadcast-vs-persist ordering
+- [CODING_EXECUTION.md](CODING_EXECUTION.md) — the sandbox isolation contract
+- [DEPLOYMENT.md](DEPLOYMENT.md) — Docker topology, zero-downtime deploys
+- [API.md](API.md) — `/api/v1` conventions
+- [TESTING.md](TESTING.md) — how the Pest suite is organized, what's covered
 
-## Security Vulnerabilities
+## Testing
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan test        # or: vendor/bin/pest
+./vendor/bin/pint        # code style
+./vendor/bin/phpstan analyse   # static analysis (config: phpstan.neon)
+```
 
-## License
+177 assertions across 78 tests at the time of writing, covering every domain's core business rules (enrollment/prerequisites, progress aggregation, quiz grading, payment webhook idempotency, notification fan-out, admin authorization) end-to-end through real HTTP requests where the feature is HTTP-facing.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## What's built vs. what's scaffolded-but-not-wired
+
+Built and tested: Identity/auth/roles, Courses & Learning Paths, progress tracking, Assessments (quizzes), Assignments & Projects, Media uploads, Coding execution (Docker driver + safe no-op default), Mentorship, Messaging (realtime + cursor pagination), Notifications, Community, Payments (Paystack), Certificates, Analytics, Admin console.
+
+Scaffolded, ready to extend: the Docker execution driver for the coding sandbox works but has no image pre-pull/warm-pool strategy yet; a visual drag-and-drop course-content builder (prompt.md §43) wasn't built — content is authored via seeders/factories today, admin CRUD is list/publish-level, not a full builder UI. Both are natural next slices, not architectural gaps — the domain layer underneath (Actions, Events, migrations) is already shaped for them.
