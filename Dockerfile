@@ -64,5 +64,13 @@ FROM nginx:1.27-alpine AS web
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=frontend /app/public/ /var/www/html/public/
 
+# `php artisan storage:link` (run once, in the `app` container) only creates
+# this symlink in app's own filesystem copy of public/ -- meaningless here,
+# since this is a separate image with its own independent public/, and nginx
+# is what actually serves static files. Baking the symlink in at build time
+# instead means it resolves through the `storage` named volume both
+# containers mount at runtime, exposing whatever app actually wrote there.
+RUN ln -sf ../storage/app/public /var/www/html/public/storage
+
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
