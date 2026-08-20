@@ -45,7 +45,7 @@
                  washed-out light gradient here was erasing the artwork and
                  the mockup's pale hero text before it ever reached the fold. --}}
             <section class="relative w-full min-h-[80vh] flex items-center justify-center overflow-hidden">
-                <div class="absolute inset-0 z-0 bg-cover bg-center opacity-70" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXwWVolovpuH5W3RJ9y9mnzjBozmwBcU7qJ3blGE6qYxqip5xZeX7e4kNK_d4P8KqgooNH6dZIA1RrPWhHB4ukvVQQ8CiVatMNjs2ihTdCosDcrMwBzgiFeTbteGHGxUJU_XXgk31jGDQ62GAckwayXpqScc7Rb9VdVQac8v8HjAAK0b-BVDm3qNGEY29bCqNq7jEZva4HiEx28ex1ZcDvJED6glUyIPoH6YX8fucVKmnjRmy95Ant')"></div>
+                <div class="absolute inset-0 z-0 bg-cover bg-center opacity-70" style="background-image: url('{{ asset('images/herobg.png') }}')"></div>
                 <div class="absolute inset-0 bg-primary-container/20 blur-[140px]"></div>
                 <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/55 to-background"></div>
 
