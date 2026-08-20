@@ -29,14 +29,16 @@ RUN npm run build
 FROM php:8.3-fpm-alpine AS app
 
 RUN apk add --no-cache \
-        icu-dev libzip-dev libpng-dev freetype-dev libjpeg-turbo-dev \
-        oniguruma-dev supervisor \
-    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS \
+        icu-libs libzip libpng freetype libjpeg-turbo oniguruma \
+        supervisor \
+    && apk add --no-cache --virtual .build-deps \
+        $PHPIZE_DEPS \
+        icu-dev libzip-dev libpng-dev freetype-dev libjpeg-turbo-dev oniguruma-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" \
         pdo_mysql mysqli bcmath intl zip gd pcntl opcache exif \
     && pecl install redis && docker-php-ext-enable redis \
-    && apk del --no-cache .build-deps libzip-dev libpng-dev freetype-dev libjpeg-turbo-dev icu-dev oniguruma-dev
+    && apk del --no-cache .build-deps
 
 WORKDIR /var/www/html
 
