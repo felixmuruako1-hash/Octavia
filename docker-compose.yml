@@ -24,7 +24,7 @@ services:
     image: octavia-web:local
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-8000}:80"
+      - "127.0.0.1:${APP_PORT:-8000}:80"
     volumes:
       - storage:/var/www/html/storage:ro
     depends_on: [app]
@@ -60,8 +60,13 @@ services:
     image: octavia-app:local
     restart: unless-stopped
     command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    # Always the container's own internal port, bound to loopback only --
+    # REVERB_PORT in .env is the *public* port browsers connect to (443,
+    # via the TLS-terminating reverse proxy), a different number entirely.
+    # Reusing that same variable here would make Reverb bind directly to
+    # whatever public port is configured, fighting the proxy for it.
     ports:
-      - "${REVERB_PORT:-8080}:8080"
+      - "127.0.0.1:8080:8080"
     env_file: .env
     depends_on:
       mysql:
