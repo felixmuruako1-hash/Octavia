@@ -3,6 +3,7 @@
 use App\Domain\Courses\Models\Course;
 use App\Domain\Courses\Models\CourseModule;
 use App\Domain\Courses\Models\Lesson;
+use App\Domain\Learning\Actions\EnrollUserInCourse;
 use App\Livewire\Admin\CourseBuilder;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -461,7 +462,7 @@ test('a content block can be moved above the video and the learner page renders 
 
     // The learner page reflects the same order the admin just set.
     $learner = User::factory()->learner()->create();
-    app(\App\Domain\Learning\Actions\EnrollUserInCourse::class)->handle($learner, $course);
+    app(EnrollUserInCourse::class)->handle($learner, $course);
 
     $response = $this->actingAs($learner)->get(route('lessons.show', $lesson));
     $response->assertOk();
