@@ -139,6 +139,30 @@
 }
 
 /*
+ * The Google Fonts <link> in <head> only registers the Material Symbols
+ * @font-face under this family name -- it does not, by itself, make any
+ * element render as an icon. Every `<span class="material-symbols-outlined">`
+ * in the app (icon glyphs, nav, theme toggle, ...) needs this rule to show
+ * as an icon instead of its literal ligature text (e.g. "dark_mode" as
+ * small plain words).
+ */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+/*
  * Dark palette — also the default (dark-first design). Applies both with
  * no [data-theme] attribute at all (so the theme never flashes unstyled
  * before the toggle's inline script runs) and explicitly under
