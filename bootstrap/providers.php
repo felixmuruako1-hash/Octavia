@@ -8,6 +8,7 @@ use App\Providers\FortifyServiceProvider;
 use App\Providers\HorizonServiceProvider;
 use App\Providers\RateLimiterServiceProvider;
 use App\Providers\TelescopeServiceProvider;
+use Laravel\Telescope\TelescopeApplicationServiceProvider;
 
 return array_values(array_filter([
     AppServiceProvider::class,
@@ -21,6 +22,6 @@ return array_values(array_filter([
     // TelescopeServiceProvider (which extends a Telescope base class) would
     // otherwise crash the app on boot regardless of TELESCOPE_ENABLED, which
     // only gates recording, not class availability.
-    class_exists(\Laravel\Telescope\TelescopeApplicationServiceProvider::class) ? TelescopeServiceProvider::class : null,
+    class_exists(TelescopeApplicationServiceProvider::class) ? TelescopeServiceProvider::class : null,
     DomainServiceProvider::class,
 ]));
