@@ -31,7 +31,7 @@ class CourseCatalog
 
         return Cache::remember($key, now()->addMinutes(30), function () use ($slug) {
             return Course::published()
-                ->with(['category', 'tags', 'learningPath', 'modules.lessons', 'reviews.user'])
+                ->with(['category', 'tags', 'track', 'modules.lessons', 'reviews.user'])
                 ->where('slug', $slug)
                 ->first();
         });

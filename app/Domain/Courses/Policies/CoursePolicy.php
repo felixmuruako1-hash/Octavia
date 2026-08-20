@@ -32,8 +32,20 @@ class CoursePolicy
         return $user->can('manage-courses');
     }
 
+    /**
+     * Direct (unpaid) enrollment — free courses, or a paid course covered
+     * by an active subscription. A paid course outside the subscription
+     * (or with no subscription active) must go through CoursePurchaseController
+     * instead; this previously didn't check price at all, which would have
+     * let anyone free-enroll into a paid course via a direct POST.
+     */
     public function enroll(User $user, Course $course): bool
     {
-        return $course->status === PublishStatus::Published && ! $course->isEnrolledBy($user);
+        if ($course->status !== PublishStatus::Published || $course->isEnrolledBy($user)) {
+            return false;
+        }
+
+        return $course->is_free
+            || (! $course->excluded_from_subscription && $user->hasActiveSubscription());
     }
 }

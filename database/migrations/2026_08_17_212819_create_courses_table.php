@@ -22,8 +22,10 @@ return new class extends Migration
             $table->string('thumbnail_path')->nullable();
             $table->string('level')->default('beginner');
             $table->string('status')->default('draft')->index();
+            // `price_cents` holds the smallest currency subunit regardless of
+            // currency — kobo for NGN (Octavia's default), cents for USD.
             $table->unsignedInteger('price_cents')->default(0);
-            $table->string('currency', 3)->default('USD');
+            $table->string('currency', 3)->default('NGN');
             $table->boolean('is_free')->default(true);
             $table->unsignedInteger('estimated_minutes')->default(0);
             $table->timestamp('published_at')->nullable()->index();

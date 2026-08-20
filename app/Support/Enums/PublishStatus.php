@@ -3,7 +3,7 @@
 namespace App\Support\Enums;
 
 /**
- * Shared by Course and LearningPath (prompt.md §7: Draft/Review/
+ * Shared by Course and Track (prompt.md §7: Draft/Review/
  * Published/Archived). Only Published content is ever visible to
  * learners — every learner-facing query filters on this.
  */

@@ -22,9 +22,9 @@ class Course extends Model
     use HasFactory, HasUlidIdentifier;
 
     protected $fillable = [
-        'learning_path_id', 'path_order', 'category_id', 'created_by', 'title', 'slug', 'subtitle',
+        'track_id', 'path_order', 'category_id', 'created_by', 'title', 'slug', 'subtitle',
         'description', 'thumbnail_path', 'level', 'status', 'price_cents', 'currency', 'is_free',
-        'estimated_minutes', 'published_at',
+        'excluded_from_subscription', 'estimated_minutes', 'published_at',
     ];
 
     protected function casts(): array
@@ -33,14 +33,15 @@ class Course extends Model
             'status' => PublishStatus::class,
             'level' => CourseLevel::class,
             'is_free' => 'boolean',
+            'excluded_from_subscription' => 'boolean',
             'published_at' => 'datetime',
             'price_cents' => 'integer',
         ];
     }
 
-    public function learningPath(): BelongsTo
+    public function track(): BelongsTo
     {
-        return $this->belongsTo(LearningPath::class);
+        return $this->belongsTo(Track::class);
     }
 
     public function category(): BelongsTo
@@ -115,8 +116,43 @@ class Course extends Model
         return $this->enrollments()->where('user_id', $user->id)->exists();
     }
 
+    /**
+     * Checked both before a free enrollment and before a paid purchase is
+     * even allowed to start checkout — a prerequisite gates access
+     * regardless of how that access is obtained, and it must be enforced
+     * before money changes hands, not after (a payment fulfilled via the
+     * webhook has nowhere good to go if this fails at that point: the
+     * charge already succeeded on Paystack's side, but locally there'd be
+     * nothing to roll it back to without stranding the payment).
+     */
+    public function hasIncompletePrerequisiteFor(User $user): bool
+    {
+        if (! $this->prerequisites()->exists()) {
+            return false;
+        }
+
+        return $this->prerequisites()
+            ->whereDoesntHave('progressRecords', fn ($query) => $query->where('user_id', $user->id)->whereNotNull('completed_at'))
+            ->exists();
+    }
+
     public function averageRating(): float
     {
         return round((float) $this->reviews()->avg('rating'), 1);
+    }
+
+    public function formattedPrice(): string
+    {
+        if ($this->is_free) {
+            return 'Free';
+        }
+
+        $symbol = match ($this->currency) {
+            'NGN' => '₦',
+            'USD' => '$',
+            default => $this->currency.' ',
+        };
+
+        return $symbol.number_format($this->price_cents / 100, 2);
     }
 }

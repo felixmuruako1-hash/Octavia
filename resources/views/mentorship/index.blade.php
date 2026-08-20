@@ -16,7 +16,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
                 @foreach ($myMentors as $mentor)
                     <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col items-center text-center space-y-3">
-                        <img src="{{ $mentor->avatar_path ? asset('storage/'.$mentor->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode($mentor->name).'&background=7c3aed&color=fff' }}" class="w-20 h-20 rounded-full object-cover border border-primary/50" alt="{{ $mentor->name }}">
+                        <x-avatar :user="$mentor" size="w-20 h-20"/>
                         <div>
                             <h3 class="font-bold text-on-background">{{ $mentor->name }}</h3>
                             <p class="text-body-sm text-on-surface-variant">{{ $mentor->mentorProfile?->headline }}</p>
@@ -32,7 +32,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
             @forelse ($availableMentors as $profile)
                 <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col items-center text-center space-y-3">
-                    <img src="{{ $profile->user->avatar_path ? asset('storage/'.$profile->user->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode($profile->user->name).'&background=7c3aed&color=fff' }}" class="w-20 h-20 rounded-full object-cover border border-outline-variant" alt="{{ $profile->user->name }}">
+                    <x-avatar :user="$profile->user" size="w-20 h-20"/>
                     <div>
                         <h3 class="font-bold text-on-background">{{ $profile->user->name }}</h3>
                         <p class="text-body-sm text-on-surface-variant">{{ $profile->headline }}</p>

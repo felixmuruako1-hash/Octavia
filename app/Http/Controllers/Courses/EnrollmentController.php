@@ -21,6 +21,6 @@ class EnrollmentController extends Controller
             return back()->withErrors(['enrollment' => $exception->getMessage()]);
         }
 
-        return redirect()->route('courses.show', $course)->with('status', 'enrolled');
+        return redirect()->route('courses.show', $course->slug)->with('status', 'enrolled');
     }
 }

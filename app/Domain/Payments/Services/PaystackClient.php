@@ -26,17 +26,23 @@ class PaystackClient
     /**
      * @return array{authorization_url: string, access_code: string, reference: string}
      */
-    public function initializeTransaction(string $email, int $amountKobo, string $reference, string $callbackUrl, array $metadata = []): array
+    public function initializeTransaction(string $email, int $amountKobo, string $reference, string $callbackUrl, array $metadata = [], ?string $plan = null): array
     {
+        // Attaching `plan` is what turns this from a one-time charge into
+        // a subscription-initiating one: on success Paystack saves the
+        // card authorization and starts auto-charging it every interval,
+        // firing `subscription.create` and later renewal `charge.success`
+        // webhooks against it.
         $response = Http::withToken($this->secretKey)
             ->baseUrl($this->baseUrl)
-            ->post('/transaction/initialize', [
+            ->post('/transaction/initialize', array_filter([
                 'email' => $email,
                 'amount' => $amountKobo,
                 'reference' => $reference,
                 'callback_url' => $callbackUrl,
                 'metadata' => $metadata,
-            ])
+                'plan' => $plan,
+            ], fn ($value) => $value !== null))
             ->throw();
 
         return $response->json('data');
@@ -50,6 +56,40 @@ class PaystackClient
             ->throw();
 
         return $response->json('data');
+    }
+
+    /**
+     * @return array{plan_code: string}
+     */
+    public function createPlan(string $name, string $interval, int $amountKobo, string $currency = 'NGN'): array
+    {
+        $response = Http::withToken($this->secretKey)
+            ->baseUrl($this->baseUrl)
+            ->post('/plan', [
+                'name' => $name,
+                'interval' => $interval,
+                'amount' => $amountKobo,
+                'currency' => $currency,
+            ])
+            ->throw();
+
+        return $response->json('data');
+    }
+
+    /**
+     * Paystack's disable-subscription endpoint is authenticated by the
+     * subscription's own code + email_token pair (captured from the
+     * `subscription.create` webhook) rather than the secret key alone.
+     */
+    public function disableSubscription(string $subscriptionCode, string $emailToken): void
+    {
+        Http::withToken($this->secretKey)
+            ->baseUrl($this->baseUrl)
+            ->post('/subscription/disable', [
+                'code' => $subscriptionCode,
+                'token' => $emailToken,
+            ])
+            ->throw();
     }
 
     /**

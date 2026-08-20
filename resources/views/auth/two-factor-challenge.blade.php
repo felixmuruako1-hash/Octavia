@@ -11,13 +11,13 @@
 
         <div x-show="!recovery">
             <x-label for="code" value="Code" />
-            <x-input id="code" type="text" inputmode="numeric" name="code" autofocus autocomplete="one-time-code" />
+            <x-input id="code" type="text" inputmode="numeric" name="code" required autofocus autocomplete="one-time-code" />
             <x-input-error :messages="$errors->get('code')" />
         </div>
 
         <div x-show="recovery" x-cloak>
             <x-label for="recovery_code" value="Recovery code" />
-            <x-input id="recovery_code" type="text" name="recovery_code" autocomplete="one-time-code" />
+            <x-input id="recovery_code" type="text" name="recovery_code" required autocomplete="one-time-code" />
             <x-input-error :messages="$errors->get('recovery_code')" />
         </div>
 

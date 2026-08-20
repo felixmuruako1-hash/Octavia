@@ -6,59 +6,73 @@
 @source '../**/*.js';
 
 /*
+ * `dark:`-prefixed utilities match [data-theme="dark"] rather than the
+ * default `.dark` class strategy, since the theme is toggled via a
+ * data-theme attribute on <html> (see x-theme-toggle) so both the CSS
+ * variable palette below and one-off `dark:` utilities key off the same
+ * attribute.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
  * Octavia design system tokens, ported 1:1 from designs/DESIGN.md so the
  * Stitch-exported mockups under designs/ can be reproduced in Blade using
  * the same utility class names (text-headline-xl, p-gutter, etc).
+ *
+ * Color *values* live outside this block as --octavia-* custom properties,
+ * one set per theme (dark below, light further down), and @theme only maps
+ * the semantic Tailwind color names onto them — that indirection is what
+ * lets the same `bg-background`/`text-on-surface`/etc. utility classes
+ * repaint instantly when [data-theme] changes, with no rebuild.
  */
 @theme {
-    /* Colors — Deep Slate + Electric Violet (dark-first) */
-    --color-surface: #031427;
-    --color-surface-dim: #031427;
-    --color-surface-bright: #2a3a4f;
-    --color-surface-container-lowest: #000f21;
-    --color-surface-container-low: #0b1c30;
-    --color-surface-container: #102034;
-    --color-surface-container-high: #1b2b3f;
-    --color-surface-container-highest: #26364a;
-    --color-on-surface: #d3e4fe;
-    --color-on-surface-variant: #ccc3d8;
-    --color-inverse-surface: #d3e4fe;
-    --color-inverse-on-surface: #213145;
-    --color-outline: #958da1;
-    --color-outline-variant: #4a4455;
-    --color-surface-tint: #d2bbff;
-    --color-primary: #d2bbff;
-    --color-on-primary: #3f008e;
-    --color-primary-container: #7c3aed;
-    --color-on-primary-container: #ede0ff;
-    --color-inverse-primary: #732ee4;
-    --color-secondary: #bec6e0;
-    --color-on-secondary: #283044;
-    --color-secondary-container: #3f465c;
-    --color-on-secondary-container: #adb4ce;
-    --color-tertiary: #c4c7c9;
-    --color-on-tertiary: #2d3133;
-    --color-tertiary-container: #646769;
-    --color-on-tertiary-container: #e4e6e8;
-    --color-error: #ffb4ab;
-    --color-on-error: #690005;
-    --color-error-container: #93000a;
-    --color-on-error-container: #ffdad6;
-    --color-primary-fixed: #eaddff;
-    --color-primary-fixed-dim: #d2bbff;
-    --color-on-primary-fixed: #25005a;
-    --color-on-primary-fixed-variant: #5a00c6;
-    --color-secondary-fixed: #dae2fd;
-    --color-secondary-fixed-dim: #bec6e0;
-    --color-on-secondary-fixed: #131b2e;
-    --color-on-secondary-fixed-variant: #3f465c;
-    --color-tertiary-fixed: #e0e3e5;
-    --color-tertiary-fixed-dim: #c4c7c9;
-    --color-on-tertiary-fixed: #191c1e;
-    --color-on-tertiary-fixed-variant: #444749;
-    --color-background: #031427;
-    --color-on-background: #d3e4fe;
-    --color-surface-variant: #26364a;
+    --color-surface: var(--octavia-surface);
+    --color-surface-dim: var(--octavia-surface-dim);
+    --color-surface-bright: var(--octavia-surface-bright);
+    --color-surface-container-lowest: var(--octavia-surface-container-lowest);
+    --color-surface-container-low: var(--octavia-surface-container-low);
+    --color-surface-container: var(--octavia-surface-container);
+    --color-surface-container-high: var(--octavia-surface-container-high);
+    --color-surface-container-highest: var(--octavia-surface-container-highest);
+    --color-on-surface: var(--octavia-on-surface);
+    --color-on-surface-variant: var(--octavia-on-surface-variant);
+    --color-inverse-surface: var(--octavia-inverse-surface);
+    --color-inverse-on-surface: var(--octavia-inverse-on-surface);
+    --color-outline: var(--octavia-outline);
+    --color-outline-variant: var(--octavia-outline-variant);
+    --color-surface-tint: var(--octavia-surface-tint);
+    --color-primary: var(--octavia-primary);
+    --color-on-primary: var(--octavia-on-primary);
+    --color-primary-container: var(--octavia-primary-container);
+    --color-on-primary-container: var(--octavia-on-primary-container);
+    --color-inverse-primary: var(--octavia-inverse-primary);
+    --color-secondary: var(--octavia-secondary);
+    --color-on-secondary: var(--octavia-on-secondary);
+    --color-secondary-container: var(--octavia-secondary-container);
+    --color-on-secondary-container: var(--octavia-on-secondary-container);
+    --color-tertiary: var(--octavia-tertiary);
+    --color-on-tertiary: var(--octavia-on-tertiary);
+    --color-tertiary-container: var(--octavia-tertiary-container);
+    --color-on-tertiary-container: var(--octavia-on-tertiary-container);
+    --color-error: var(--octavia-error);
+    --color-on-error: var(--octavia-on-error);
+    --color-error-container: var(--octavia-error-container);
+    --color-on-error-container: var(--octavia-on-error-container);
+    --color-primary-fixed: var(--octavia-primary-fixed);
+    --color-primary-fixed-dim: var(--octavia-primary-fixed-dim);
+    --color-on-primary-fixed: var(--octavia-on-primary-fixed);
+    --color-on-primary-fixed-variant: var(--octavia-on-primary-fixed-variant);
+    --color-secondary-fixed: var(--octavia-secondary-fixed);
+    --color-secondary-fixed-dim: var(--octavia-secondary-fixed-dim);
+    --color-on-secondary-fixed: var(--octavia-on-secondary-fixed);
+    --color-on-secondary-fixed-variant: var(--octavia-on-secondary-fixed-variant);
+    --color-tertiary-fixed: var(--octavia-tertiary-fixed);
+    --color-tertiary-fixed-dim: var(--octavia-tertiary-fixed-dim);
+    --color-on-tertiary-fixed: var(--octavia-on-tertiary-fixed);
+    --color-on-tertiary-fixed-variant: var(--octavia-on-tertiary-fixed-variant);
+    --color-background: var(--octavia-background);
+    --color-on-background: var(--octavia-on-background);
+    --color-surface-variant: var(--octavia-surface-variant);
 
     /* Fonts */
     --font-headline-xl: 'Geist', ui-sans-serif, system-ui, sans-serif;
@@ -124,6 +138,126 @@
     max-width: var(--spacing-container-max);
 }
 
+/*
+ * Dark palette — also the default (dark-first design). Applies both with
+ * no [data-theme] attribute at all (so the theme never flashes unstyled
+ * before the toggle's inline script runs) and explicitly under
+ * [data-theme="dark"] once the toggle sets it.
+ */
+:root,
+[data-theme='dark'] {
+    --octavia-surface: #031427;
+    --octavia-surface-dim: #031427;
+    --octavia-surface-bright: #2a3a4f;
+    --octavia-surface-container-lowest: #000f21;
+    --octavia-surface-container-low: #0b1c30;
+    --octavia-surface-container: #102034;
+    --octavia-surface-container-high: #1b2b3f;
+    --octavia-surface-container-highest: #26364a;
+    --octavia-on-surface: #d3e4fe;
+    --octavia-on-surface-variant: #ccc3d8;
+    --octavia-inverse-surface: #d3e4fe;
+    --octavia-inverse-on-surface: #213145;
+    --octavia-outline: #958da1;
+    --octavia-outline-variant: #4a4455;
+    --octavia-surface-tint: #d2bbff;
+    --octavia-primary: #d2bbff;
+    --octavia-on-primary: #3f008e;
+    --octavia-primary-container: #7c3aed;
+    --octavia-on-primary-container: #ede0ff;
+    --octavia-inverse-primary: #732ee4;
+    --octavia-secondary: #bec6e0;
+    --octavia-on-secondary: #283044;
+    --octavia-secondary-container: #3f465c;
+    --octavia-on-secondary-container: #adb4ce;
+    --octavia-tertiary: #c4c7c9;
+    --octavia-on-tertiary: #2d3133;
+    --octavia-tertiary-container: #646769;
+    --octavia-on-tertiary-container: #e4e6e8;
+    --octavia-error: #ffb4ab;
+    --octavia-on-error: #690005;
+    --octavia-error-container: #93000a;
+    --octavia-on-error-container: #ffdad6;
+    --octavia-primary-fixed: #eaddff;
+    --octavia-primary-fixed-dim: #d2bbff;
+    --octavia-on-primary-fixed: #25005a;
+    --octavia-on-primary-fixed-variant: #5a00c6;
+    --octavia-secondary-fixed: #dae2fd;
+    --octavia-secondary-fixed-dim: #bec6e0;
+    --octavia-on-secondary-fixed: #131b2e;
+    --octavia-on-secondary-fixed-variant: #3f465c;
+    --octavia-tertiary-fixed: #e0e3e5;
+    --octavia-tertiary-fixed-dim: #c4c7c9;
+    --octavia-on-tertiary-fixed: #191c1e;
+    --octavia-on-tertiary-fixed-variant: #444749;
+    --octavia-background: #031427;
+    --octavia-on-background: #d3e4fe;
+    --octavia-surface-variant: #26364a;
+
+    --octavia-glass-bg: rgba(16, 32, 52, 0.6);
+}
+
+/*
+ * Light palette — same brand hues (Electric Violet primary, Deep Slate
+ * neutrals) re-tuned for contrast on light surfaces per designs/DESIGN.md
+ * ("Slate becomes the primary text color, Off-White becomes the
+ * background"). The primary-fixed/secondary-fixed/tertiary-fixed family is
+ * intentionally identical to the dark palette above — "fixed" roles are
+ * meant to stay constant across themes (e.g. brand chips that must not
+ * invert).
+ */
+[data-theme='light'] {
+    --octavia-surface: #f4f0fb;
+    --octavia-surface-dim: #e2dcee;
+    --octavia-surface-bright: #f4f0fb;
+    --octavia-surface-container-lowest: #ffffff;
+    --octavia-surface-container-low: #f0ebf8;
+    --octavia-surface-container: #eae2f5;
+    --octavia-surface-container-high: #e3d8f0;
+    --octavia-surface-container-highest: #dccdea;
+    --octavia-on-surface: #1a1b23;
+    --octavia-on-surface-variant: #48454e;
+    --octavia-inverse-surface: #2f2d38;
+    --octavia-inverse-on-surface: #f2eff7;
+    --octavia-outline: #79737f;
+    --octavia-outline-variant: #c9bcdd;
+    --octavia-surface-tint: #6b3fd6;
+    --octavia-primary: #6b3fd6;
+    --octavia-on-primary: #ffffff;
+    --octavia-primary-container: #ede0ff;
+    --octavia-on-primary-container: #26005e;
+    --octavia-inverse-primary: #d2bbff;
+    --octavia-secondary: #5c5c72;
+    --octavia-on-secondary: #ffffff;
+    --octavia-secondary-container: #e1e0f9;
+    --octavia-on-secondary-container: #191a2c;
+    --octavia-tertiary: #6b5778;
+    --octavia-on-tertiary: #ffffff;
+    --octavia-tertiary-container: #f2daff;
+    --octavia-on-tertiary-container: #271430;
+    --octavia-error: #ba1a1a;
+    --octavia-on-error: #ffffff;
+    --octavia-error-container: #ffdad6;
+    --octavia-on-error-container: #410002;
+    --octavia-primary-fixed: #eaddff;
+    --octavia-primary-fixed-dim: #d2bbff;
+    --octavia-on-primary-fixed: #25005a;
+    --octavia-on-primary-fixed-variant: #5a00c6;
+    --octavia-secondary-fixed: #dae2fd;
+    --octavia-secondary-fixed-dim: #bec6e0;
+    --octavia-on-secondary-fixed: #131b2e;
+    --octavia-on-secondary-fixed-variant: #3f465c;
+    --octavia-tertiary-fixed: #e0e3e5;
+    --octavia-tertiary-fixed-dim: #c4c7c9;
+    --octavia-on-tertiary-fixed: #191c1e;
+    --octavia-on-tertiary-fixed-variant: #444749;
+    --octavia-background: #f4f0fb;
+    --octavia-on-background: #1a1b23;
+    --octavia-surface-variant: #e3d8f0;
+
+    --octavia-glass-bg: rgba(255, 255, 255, 0.55);
+}
+
 @layer base {
     body {
         background-color: var(--color-background);
@@ -131,17 +265,172 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         font-family: var(--font-body-md);
+        transition: background-color 0.2s ease, color 0.2s ease;
     }
 }
 
 @layer utilities {
     .glass-panel {
-        background: rgba(16, 32, 52, 0.6);
+        background: var(--octavia-glass-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
     }
 
+    .glow-btn {
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        transition: box-shadow 0.3s ease, transform 0.2s ease;
+    }
+    .glow-btn:hover {
+        box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+        transform: translateY(-2px);
+    }
+
+    [data-theme='light'] .glow-btn {
+        box-shadow: 0 0 16px rgba(107, 63, 214, 0.25);
+    }
+    [data-theme='light'] .glow-btn:hover {
+        box-shadow: 0 0 24px rgba(107, 63, 214, 0.35);
+    }
+
+    .step-glow {
+        box-shadow: 0 0 15px rgba(210, 187, 255, 0.3);
+    }
+
     [x-cloak] {
         display: none !important;
+    }
+
+    /* Rendered lesson content — hand-styled instead of pulling in the
+       @tailwindcss/typography plugin for one call site, so it uses our own
+       tokens (violet links/headings, slate body text) rather than the
+       plugin's neutral gray scale. */
+    .lesson-content {
+        color: var(--color-on-background);
+        font-size: var(--text-body-md);
+        line-height: var(--text-body-md--line-height);
+    }
+    .lesson-content > *:first-child { margin-top: 0; }
+    .lesson-content > *:last-child { margin-bottom: 0; }
+    .lesson-content p { margin: 0 0 1em; }
+    .lesson-content h2, .lesson-content h3, .lesson-content h4 {
+        font-family: var(--font-headline-lg-mobile);
+        font-weight: 600;
+        color: var(--color-on-background);
+        margin: 1.5em 0 0.6em;
+    }
+    .lesson-content h2 { font-size: 1.5em; }
+    .lesson-content h3 { font-size: 1.25em; }
+    .lesson-content h4 { font-size: 1.1em; }
+    .lesson-content ul, .lesson-content ol {
+        margin: 0 0 1em;
+        padding-left: 1.5em;
+    }
+    .lesson-content ul { list-style: disc; }
+    .lesson-content ol { list-style: decimal; }
+    .lesson-content li { margin: 0.35em 0; }
+    .lesson-content a {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+    .lesson-content a:hover { opacity: 0.85; }
+    .lesson-content strong { font-weight: 700; color: var(--color-on-background); }
+    .lesson-content blockquote {
+        margin: 1em 0;
+        padding: 0.25em 0 0.25em 1em;
+        border-left: 3px solid var(--color-primary);
+        color: var(--color-on-surface-variant);
+        font-style: italic;
+    }
+    .lesson-content pre, .lesson-content code {
+        font-family: var(--font-code-md);
+        font-size: 0.9em;
+    }
+    .lesson-content pre {
+        background: var(--color-surface-container-lowest);
+        border: 1px solid var(--color-outline-variant);
+        border-radius: var(--radius-md);
+        padding: 1em;
+        overflow-x: auto;
+        margin: 0 0 1em;
+    }
+    .lesson-content code {
+        background: var(--color-surface-container-high);
+        border-radius: var(--radius-sm);
+        padding: 0.15em 0.4em;
+    }
+    .lesson-content pre code {
+        background: none;
+        padding: 0;
+    }
+    .lesson-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-outline-variant);
+        margin: 1em 0;
+    }
+    .lesson-content hr {
+        border: none;
+        border-top: 1px solid var(--color-outline-variant);
+        margin: 2em 0;
+    }
+
+    /* Quill ("snow" theme) re-skinned to match the design system instead
+       of its default light-only chrome, in both the toolbar and the
+       editable area — same token set as .lesson-content above, so what
+       the admin sees while writing matches what learners see. */
+    .quill-editor .ql-toolbar.ql-snow {
+        border-color: var(--color-outline-variant);
+        border-top-left-radius: var(--radius-md);
+        border-top-right-radius: var(--radius-md);
+        background: var(--color-surface-container-high);
+    }
+    .quill-editor .ql-container.ql-snow {
+        border-color: var(--color-outline-variant);
+        border-bottom-left-radius: var(--radius-md);
+        border-bottom-right-radius: var(--radius-md);
+        font-family: var(--font-body-md);
+        font-size: var(--text-body-md);
+    }
+    .quill-editor .ql-editor {
+        color: var(--color-on-background);
+        min-height: 16rem;
+    }
+    .quill-editor .ql-editor.ql-blank::before {
+        color: var(--color-on-surface-variant);
+        font-style: normal;
+    }
+    .quill-editor .ql-snow .ql-stroke { stroke: var(--color-on-surface-variant); }
+    .quill-editor .ql-snow .ql-fill { fill: var(--color-on-surface-variant); }
+    .quill-editor .ql-snow .ql-picker { color: var(--color-on-surface-variant); }
+    .quill-editor .ql-toolbar.ql-snow button:hover .ql-stroke,
+    .quill-editor .ql-toolbar.ql-snow button.ql-active .ql-stroke,
+    .quill-editor .ql-snow .ql-picker-label:hover .ql-stroke {
+        stroke: var(--color-primary);
+    }
+    .quill-editor .ql-toolbar.ql-snow button:hover .ql-fill,
+    .quill-editor .ql-toolbar.ql-snow button.ql-active .ql-fill {
+        fill: var(--color-primary);
+    }
+    .quill-editor .ql-toolbar.ql-snow button:hover,
+    .quill-editor .ql-toolbar.ql-snow button.ql-active,
+    .quill-editor .ql-snow .ql-picker-label:hover {
+        color: var(--color-primary);
+    }
+    .quill-editor .ql-snow .ql-picker-options {
+        background: var(--color-surface-container-high);
+        border-color: var(--color-outline-variant);
+    }
+    .quill-editor .ql-snow .ql-tooltip {
+        background: var(--color-surface-container-high);
+        border-color: var(--color-outline-variant);
+        color: var(--color-on-background);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .quill-editor .ql-snow .ql-tooltip input[type='text'] {
+        background: var(--color-surface-container-lowest);
+        border-color: var(--color-outline-variant);
+        color: var(--color-on-background);
     }
 }

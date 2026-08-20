@@ -15,7 +15,10 @@ class ConversationController extends Controller
     public function index(Request $request, UnreadMessageCounter $unreadMessageCounter): View
     {
         $conversations = $request->user()->conversations()
-            ->with(['participants' => fn ($q) => $q->where('users.id', '!=', $request->user()->id)])
+            ->with([
+                'participants' => fn ($q) => $q->where('users.id', '!=', $request->user()->id),
+                'messages' => fn ($q) => $q->latest('id')->limit(1),
+            ])
             ->orderByDesc('last_message_at')
             ->get()
             ->map(fn ($conversation) => [

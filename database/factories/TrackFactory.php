@@ -3,17 +3,17 @@
 namespace Database\Factories;
 
 use App\Domain\Courses\Models\CourseCategory;
-use App\Domain\Courses\Models\LearningPath;
+use App\Domain\Courses\Models\Track;
 use App\Support\Enums\PublishStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<LearningPath>
+ * @extends Factory<Track>
  */
-class LearningPathFactory extends Factory
+class TrackFactory extends Factory
 {
-    protected $model = LearningPath::class;
+    protected $model = Track::class;
 
     public function definition(): array
     {

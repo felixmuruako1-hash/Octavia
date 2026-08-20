@@ -5,10 +5,10 @@
     </header>
 
     <section class="bg-surface-container border border-outline-variant rounded-xl p-6 flex items-center gap-6">
-        <img src="{{ $user->avatar_path ? asset('storage/'.$user->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode($user->name).'&background=7c3aed&color=fff' }}" alt="{{ $user->name }}" class="w-20 h-20 rounded-full object-cover border border-outline-variant">
+        <x-avatar :user="$user" size="w-20 h-20"/>
         <form method="POST" action="{{ route('profile.avatar.update') }}" enctype="multipart/form-data" class="flex items-center gap-3">
             @csrf
-            <input type="file" name="avatar" accept="image/*" class="text-body-sm text-on-surface-variant file:mr-3 file:px-4 file:py-2 file:rounded file:border-0 file:bg-surface-container-highest file:text-on-background file:text-label-caps file:font-label-caps file:uppercase">
+            <input type="file" name="avatar" accept="image/*" required class="text-body-sm text-on-surface-variant file:mr-3 file:px-4 file:py-2 file:rounded file:border-0 file:bg-surface-container-highest file:text-on-background file:text-label-caps file:font-label-caps file:uppercase">
             <x-primary-button class="w-auto px-4">Upload</x-primary-button>
         </form>
         @error('avatar')
@@ -70,19 +70,19 @@
 
                 <div>
                     <x-label for="current_password" value="Current password" />
-                    <x-input id="current_password" type="password" name="current_password" autocomplete="current-password" />
+                    <x-input id="current_password" type="password" name="current_password" required autocomplete="current-password" />
                     <x-input-error :messages="$errors->updatePassword->get('current_password')" />
                 </div>
 
                 <div>
                     <x-label for="password" value="New password" />
-                    <x-input id="password" type="password" name="password" autocomplete="new-password" />
+                    <x-input id="password" type="password" name="password" required autocomplete="new-password" />
                     <x-input-error :messages="$errors->updatePassword->get('password')" />
                 </div>
 
                 <div>
                     <x-label for="password_confirmation" value="Confirm new password" />
-                    <x-input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" />
+                    <x-input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" />
                     <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" />
                 </div>
 
@@ -101,7 +101,7 @@
 
             <div class="flex-1 max-w-xs">
                 <x-label for="delete_password" value="Confirm password" />
-                <x-input id="delete_password" type="password" name="password" autocomplete="current-password" />
+                <x-input id="delete_password" type="password" name="password" required autocomplete="current-password" />
                 <x-input-error :messages="$errors->userDeletion->get('password')" />
             </div>
 

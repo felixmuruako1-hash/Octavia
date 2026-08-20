@@ -11,6 +11,11 @@ class UserPolicy
         return true;
     }
 
+    public function create(User $viewer): bool
+    {
+        return $viewer->can('manage-users');
+    }
+
     public function update(User $viewer, User $profile): bool
     {
         return $viewer->is($profile);

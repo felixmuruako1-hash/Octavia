@@ -20,8 +20,8 @@ class PaymentFactory extends Factory
             'ulid' => (string) Str::ulid(),
             'user_id' => User::factory(),
             'reference' => 'octavia_'.Str::lower(Str::random(24)),
-            'amount_cents' => 9900,
-            'currency' => 'USD',
+            'amount_cents' => 1500000,
+            'currency' => 'NGN',
             'status' => 'pending',
             'gateway' => 'paystack',
         ];

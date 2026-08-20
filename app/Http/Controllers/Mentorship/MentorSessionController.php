@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Mentorship;
 
 use App\Domain\Mentorship\Actions\CompleteMentorSession;
 use App\Domain\Mentorship\Actions\ScheduleMentorSession;
+use App\Domain\Mentorship\Models\MentorReview;
 use App\Domain\Mentorship\Models\MentorSession;
 use App\Http\Controllers\Controller;
 use App\Models\User;
@@ -18,13 +19,45 @@ class MentorSessionController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
+        $view = $request->string('view')->value() === 'past' ? 'past' : 'upcoming';
 
-        $sessions = ($user->hasRole('mentor') ? $user->mentorSessionsAsMentor() : $user->mentorSessionsAsLearner())
-            ->with(['mentor', 'learner'])
-            ->orderBy('scheduled_at')
-            ->cursorPaginate(15);
+        $query = ($user->hasRole('mentor') ? $user->mentorSessionsAsMentor() : $user->mentorSessionsAsLearner())
+            ->with(['mentor', 'learner']);
 
-        return view('mentorship.sessions.index', ['sessions' => $sessions]);
+        if ($view === 'past') {
+            $query->where(function ($q) {
+                $q->where('status', '!=', MentorSessionStatus::Scheduled)
+                    ->orWhere('scheduled_at', '<', now());
+            })->orderByDesc('scheduled_at');
+        } else {
+            $query->where('status', MentorSessionStatus::Scheduled)
+                ->where('scheduled_at', '>=', now())
+                ->orderBy('scheduled_at');
+        }
+
+        $sessions = $query->cursorPaginate(15);
+
+        $mentorMetrics = null;
+
+        if ($user->hasRole('mentor')) {
+            $mentorMetrics = [
+                'profile' => $user->mentorProfile,
+                'sessionsThisMonth' => $user->mentorSessionsAsMentor()
+                    ->where('status', MentorSessionStatus::Completed)
+                    ->whereBetween('scheduled_at', [now()->startOfMonth(), now()->endOfMonth()])
+                    ->count(),
+                'recentReview' => MentorReview::where('mentor_id', $user->id)
+                    ->whereNotNull('comment')
+                    ->latest()
+                    ->first(),
+            ];
+        }
+
+        return view('mentorship.sessions.index', [
+            'sessions' => $sessions,
+            'view' => $view,
+            'mentorMetrics' => $mentorMetrics,
+        ]);
     }
 
     public function store(Request $request, User $mentor, ScheduleMentorSession $scheduleMentorSession): RedirectResponse

@@ -18,18 +18,27 @@ class LessonController extends Controller
 
         abort_unless($course->isEnrolledBy($request->user()) || $lesson->is_preview, 403);
 
-        $lesson->load(['video', 'resources.media', 'attachments.media', 'module.lessons']);
+        $lesson->load(['video', 'contentBlocks.media', 'resources.media', 'attachments.media', 'module.lessons', 'quiz']);
+        $course->load('modules.lessons');
 
         $recordLessonVisit->handle($request->user(), $lesson);
+
+        $lessonProgress = $request->user()->lessonProgress()
+            ->where('course_id', $course->id)
+            ->pluck('status', 'lesson_id');
+
+        $orderedLessons = $course->modules->flatMap->lessons->values();
+        $currentIndex = $orderedLessons->search(fn ($sibling) => $sibling->is($lesson));
 
         return view('courses.lesson', [
             'course' => $course,
             'lesson' => $lesson,
-            'completed' => $request->user()
-                ->lessonProgress()
-                ->where('lesson_id', $lesson->id)
-                ->where('status', 'completed')
-                ->exists(),
+            'completed' => ($lessonProgress->get($lesson->id))?->value === 'completed',
+            'lessonProgress' => $lessonProgress,
+            'courseProgress' => $request->user()->courseProgress()->where('course_id', $course->id)->first(),
+            'previous' => $currentIndex > 0 ? $orderedLessons->get($currentIndex - 1) : null,
+            'next' => $currentIndex !== false ? $orderedLessons->get($currentIndex + 1) : null,
+            'mentor' => $request->user()->mentors()->first(),
         ]);
     }
 
@@ -46,6 +55,6 @@ class LessonController extends Controller
 
         return $next
             ? redirect()->route('lessons.show', $next)->with('status', 'lesson-completed')
-            : redirect()->route('courses.show', $course)->with('status', 'course-completed');
+            : redirect()->route('courses.show', $course->slug)->with('status', 'course-completed');
     }
 }

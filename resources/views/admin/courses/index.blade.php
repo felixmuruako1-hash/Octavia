@@ -1,6 +1,7 @@
 <x-layouts.app :title="'Courses'">
-    <header class="space-y-2">
+    <header class="flex items-center justify-between gap-4">
         <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">Courses</h1>
+        <a href="{{ route('admin.courses.create') }}" class="px-6 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Add course</a>
     </header>
 
     <div class="bg-surface-container border border-outline-variant rounded-xl overflow-x-auto">
@@ -31,8 +32,10 @@
                                 </select>
                             </form>
                         </td>
-                        <td class="px-4 py-3">
-                            <a href="{{ route('courses.show', $course->slug) }}" class="text-label-caps font-label-caps text-primary uppercase hover:underline">View</a>
+                        <td class="px-4 py-3 space-x-3 whitespace-nowrap">
+                            <a href="{{ route('admin.courses.builder', $course->slug) }}" class="text-label-caps font-label-caps text-primary uppercase hover:underline">Builder</a>
+                            <a href="{{ route('admin.courses.edit', $course->slug) }}" class="text-label-caps font-label-caps text-primary uppercase hover:underline">Edit</a>
+                            <a href="{{ route('courses.show', $course->slug) }}" class="text-label-caps font-label-caps text-on-surface-variant uppercase hover:underline">View</a>
                         </td>
                     </tr>
                 @endforeach

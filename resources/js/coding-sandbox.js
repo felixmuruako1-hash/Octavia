@@ -21,12 +21,12 @@ function languageExtension(language) {
 // later, and Vite dedupes the `alpinejs` import into a shared chunk
 // across both entry points, so this is the same Alpine instance app.js
 // eventually calls .start() on.
-Alpine.data('codingSandbox', ({ language, starterCode, submitUrl, statusUrlTemplate }) => ({
+Alpine.data('codingSandbox', ({ language, starterCode, submitUrl, statusUrlTemplate, initial }) => ({
     editor: null,
-    status: 'idle',
-    result: null,
-    error: null,
-    passed: null,
+    status: initial?.status ?? 'idle',
+    result: initial?.result ?? null,
+    error: initial?.error ?? null,
+    passed: initial?.passed ?? null,
 
     init() {
         this.editor = new EditorView({

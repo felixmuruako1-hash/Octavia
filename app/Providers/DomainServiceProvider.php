@@ -7,7 +7,11 @@ use App\Domain\Assignments\Policies\AssignmentSubmissionPolicy;
 use App\Domain\Community\Models\CommunityPost;
 use App\Domain\Community\Policies\CommunityPostPolicy;
 use App\Domain\Courses\Models\Course;
+use App\Domain\Courses\Models\CourseCategory;
+use App\Domain\Courses\Models\Track;
+use App\Domain\Courses\Policies\CourseCategoryPolicy;
 use App\Domain\Courses\Policies\CoursePolicy;
+use App\Domain\Courses\Policies\TrackPolicy;
 use App\Domain\Identity\Policies\UserPolicy;
 use App\Domain\Media\Models\Media;
 use App\Domain\Media\Policies\MediaPolicy;
@@ -31,6 +35,8 @@ class DomainServiceProvider extends ServiceProvider
     public array $policies = [
         User::class => UserPolicy::class,
         Course::class => CoursePolicy::class,
+        Track::class => TrackPolicy::class,
+        CourseCategory::class => CourseCategoryPolicy::class,
         AssignmentSubmission::class => AssignmentSubmissionPolicy::class,
         Media::class => MediaPolicy::class,
         Conversation::class => ConversationPolicy::class,

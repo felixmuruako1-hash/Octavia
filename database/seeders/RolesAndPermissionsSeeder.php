@@ -22,7 +22,8 @@ class RolesAndPermissionsSeeder extends Seeder
         'manage-users',
         'manage-mentors',
         'manage-courses',
-        'manage-learning-paths',
+        'manage-tracks',
+        'manage-categories',
         'manage-assignments',
         'manage-quizzes',
         'manage-projects',
@@ -44,7 +45,7 @@ class RolesAndPermissionsSeeder extends Seeder
     private const ROLE_PERMISSIONS = [
         'administrator' => self::PERMISSIONS,
         'moderator' => ['moderate-community', 'moderate-messages'],
-        'instructor' => ['manage-courses', 'manage-learning-paths', 'manage-assignments', 'manage-quizzes', 'manage-projects', 'manage-coding-exercises', 'review-assignments'],
+        'instructor' => ['manage-courses', 'manage-tracks', 'manage-categories', 'manage-assignments', 'manage-quizzes', 'manage-projects', 'manage-coding-exercises', 'review-assignments'],
         'mentor' => ['review-assignments', 'review-code', 'conduct-mentor-sessions'],
         'learner' => [],
     ];

@@ -55,20 +55,45 @@
                         <a href="{{ route('lessons.show', $progress->lastLesson) }}" class="w-full block text-center px-6 py-3 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Resume</a>
                     @endif
                 @else
-                    <p class="text-headline-lg font-headline-lg text-on-background">{{ $course->is_free ? 'Free' : '$'.number_format($course->price_cents / 100, 2) }}</p>
+                    @if ($subscriptionCoversCourse)
+                        <span class="inline-flex items-center gap-1 text-label-caps font-label-caps text-primary uppercase tracking-wider">
+                            <span class="material-symbols-outlined text-[16px]">verified</span> Included in your subscription
+                        </span>
+                    @else
+                        <p class="text-headline-lg font-headline-lg text-on-background">{{ $course->formattedPrice() }}</p>
+                    @endif
                     @auth
-                        @if ($course->is_free)
+                        @if ($recentPayment?->status->value === 'pending')
+                            <p class="text-body-sm text-on-surface-variant bg-surface-variant/50 border border-outline-variant rounded-lg px-4 py-3">
+                                We're confirming your last payment with Paystack — this usually takes a few seconds after checkout completes. Refresh this page in a moment, or try again below.
+                            </p>
+                        @elseif ($recentPayment?->status->value === 'failed')
+                            <p class="text-body-sm text-error bg-error/10 border border-error/30 rounded-lg px-4 py-3">
+                                Your last payment attempt didn't go through. Try again below.
+                            </p>
+                        @endif
+                        @if ($hasIncompletePrerequisite)
+                            <p class="text-body-sm text-on-surface-variant bg-surface-variant/50 border border-outline-variant rounded-lg px-4 py-3">
+                                Complete the prerequisite course(s) below first — this one isn't available to enroll in or purchase yet.
+                            </p>
+                        @elseif ($course->is_free || $subscriptionCoversCourse)
                             <form method="POST" action="{{ route('courses.enroll', $course->slug) }}">
                                 @csrf
-                                <x-primary-button>Enroll now</x-primary-button>
+                                <x-primary-button>{{ $subscriptionCoversCourse ? 'Start course' : 'Enroll now' }}</x-primary-button>
                             </form>
                         @else
                             <form method="POST" action="{{ route('payments.purchase', $course->slug) }}">
                                 @csrf
                                 <x-primary-button>Purchase course</x-primary-button>
                             </form>
+                            @if (! $course->excluded_from_subscription)
+                                <a href="{{ route('subscriptions.index') }}" class="block text-center text-body-sm text-primary hover:underline">or subscribe for access to this and every other course</a>
+                            @endif
                         @endif
                         @error('enrollment')
+                            <p class="text-body-sm text-error">{{ $message }}</p>
+                        @enderror
+                        @error('purchase')
                             <p class="text-body-sm text-error">{{ $message }}</p>
                         @enderror
                     @else

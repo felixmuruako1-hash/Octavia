@@ -23,7 +23,7 @@
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-xl p-6">
             <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Revenue (30d)</span>
-            <p class="text-headline-lg font-headline-lg text-on-background">${{ number_format($revenueStats->sum('gross_revenue_cents') / 100, 2) }}</p>
+            <p class="text-headline-lg font-headline-lg text-on-background">₦{{ number_format($revenueStats->sum('gross_revenue_cents') / 100, 2) }}</p>
         </div>
     </div>
 
@@ -42,7 +42,7 @@
         <h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background mb-4">Daily revenue</h2>
         <div class="flex items-end gap-1 h-32">
             @forelse ($revenueStats as $day)
-                <div class="flex-1 bg-primary/30 rounded-t border-t border-primary hover:bg-primary/50 transition-all" style="height: {{ max(($day->gross_revenue_cents / $maxRevenue) * 100, 2) }}%" title="{{ $day->date }}: ${{ number_format($day->gross_revenue_cents / 100, 2) }}"></div>
+                <div class="flex-1 bg-primary/30 rounded-t border-t border-primary hover:bg-primary/50 transition-all" style="height: {{ max(($day->gross_revenue_cents / $maxRevenue) * 100, 2) }}%" title="{{ $day->date }}: ₦{{ number_format($day->gross_revenue_cents / 100, 2) }}"></div>
             @empty
                 <p class="text-body-sm text-on-surface-variant">No data yet.</p>
             @endforelse

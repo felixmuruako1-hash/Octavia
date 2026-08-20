@@ -15,7 +15,7 @@ class EnrollUserInCourse
 {
     public function handle(User $user, Course $course): CourseEnrollment
     {
-        if ($this->hasIncompletePrerequisite($user, $course)) {
+        if ($course->hasIncompletePrerequisiteFor($user)) {
             throw new RuntimeException('Complete the prerequisite course(s) first.');
         }
 
@@ -42,16 +42,5 @@ class EnrollUserInCourse
         }
 
         return $enrollment;
-    }
-
-    private function hasIncompletePrerequisite(User $user, Course $course): bool
-    {
-        if (! $course->prerequisites()->exists()) {
-            return false;
-        }
-
-        return $course->prerequisites()
-            ->whereDoesntHave('progressRecords', fn ($query) => $query->where('user_id', $user->id)->whereNotNull('completed_at'))
-            ->exists();
     }
 }

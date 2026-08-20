@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use RuntimeException;
 
 class CoursePurchaseController extends Controller
 {
@@ -16,8 +17,13 @@ class CoursePurchaseController extends Controller
     {
         abort_if($course->is_free, 422, 'This course is free — enroll directly.');
         abort_if($course->isEnrolledBy($request->user()), 422, 'Already enrolled.');
+        abort_if($course->hasIncompletePrerequisiteFor($request->user()), 422, 'Complete the prerequisite course(s) first.');
 
-        $result = $initiatePayment->handle($request->user(), $course, $course->price_cents, $course->currency);
+        try {
+            $result = $initiatePayment->handle($request->user(), $course, $course->price_cents, $course->currency);
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['purchase' => $exception->getMessage()]);
+        }
 
         return redirect()->away($result['authorization_url']);
     }

@@ -25,6 +25,35 @@ test('initiating a payment creates a pending payment row and returns an authoriz
         ->and($result['authorization_url'])->toBe('https://checkout.paystack.com/abc123');
 });
 
+test('checkout is blocked for a course with an incomplete prerequisite, before any payment is initiated', function () {
+    $user = User::factory()->learner()->create();
+    $prerequisite = Course::factory()->create();
+    $course = Course::factory()->create(['status' => PublishStatus::Published, 'published_at' => now(), 'is_free' => false, 'price_cents' => 9900]);
+    $course->prerequisites()->attach($prerequisite->id);
+
+    $this->actingAs($user)
+        ->post(route('payments.purchase', $course->slug))
+        ->assertStatus(422);
+
+    expect(Payment::where('user_id', $user->id)->exists())->toBeFalse();
+});
+
+test('a rejected gateway key marks the payment failed and returns the user to checkout with an error', function () {
+    Http::fake([
+        '*/transaction/initialize' => Http::response(['status' => false, 'message' => 'Invalid key'], 401),
+    ]);
+
+    $user = User::factory()->learner()->create();
+    $course = Course::factory()->create(['status' => PublishStatus::Published, 'published_at' => now(), 'is_free' => false, 'price_cents' => 9900]);
+
+    $this->actingAs($user)
+        ->post(route('payments.purchase', $course->slug))
+        ->assertRedirect()
+        ->assertSessionHasErrors('purchase');
+
+    expect(Payment::where('user_id', $user->id)->first()->status->value)->toBe('failed');
+});
+
 test('fulfilling a verified successful payment enrolls the user and is idempotent', function () {
     $user = User::factory()->learner()->create();
     $course = Course::factory()->create(['status' => PublishStatus::Published, 'published_at' => now()]);

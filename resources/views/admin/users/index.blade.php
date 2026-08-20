@@ -1,6 +1,7 @@
 <x-layouts.app :title="'Users'">
-    <header class="space-y-2">
+    <header class="flex items-center justify-between gap-4">
         <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">Users</h1>
+        <a href="{{ route('admin.users.create') }}" class="px-6 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Add user</a>
     </header>
 
     <form method="GET" class="flex gap-3">

@@ -14,9 +14,11 @@ use App\Domain\Notifications\Notifications\AssignmentSubmittedNotification;
 use App\Domain\Notifications\Notifications\CourseCompletedNotification;
 use App\Domain\Notifications\Notifications\MentorAssignedNotification;
 use App\Domain\Notifications\Notifications\NewMessageNotification;
+use App\Domain\Notifications\Notifications\WelcomeNotification;
 use App\Models\User;
 use App\Support\Enums\SubmissionStatus;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\URL;
 
 test('submitting an assignment notifies the course creator', function () {
     Notification::fake();
@@ -70,6 +72,36 @@ test('sending a message notifies the other participant but not the sender', func
 
     Notification::assertSentTo($b, NewMessageNotification::class);
     Notification::assertNotSentTo($a, NewMessageNotification::class);
+});
+
+test('verifying email as a learner sends a welcome notification', function () {
+    Notification::fake();
+
+    $learner = User::factory()->learner()->unverified()->create();
+
+    $url = URL::temporarySignedRoute('verification.verify', now()->addMinutes(60), [
+        'id' => $learner->id,
+        'hash' => sha1($learner->email),
+    ]);
+
+    $this->actingAs($learner)->get($url)->assertRedirect();
+
+    Notification::assertSentTo($learner, WelcomeNotification::class);
+});
+
+test('verifying email as a mentor does not send the learner welcome notification', function () {
+    Notification::fake();
+
+    $mentor = User::factory()->mentor()->unverified()->create();
+
+    $url = URL::temporarySignedRoute('verification.verify', now()->addMinutes(60), [
+        'id' => $mentor->id,
+        'hash' => sha1($mentor->email),
+    ]);
+
+    $this->actingAs($mentor)->get($url)->assertRedirect();
+
+    Notification::assertNotSentTo($mentor, WelcomeNotification::class);
 });
 
 test('a user can view and mark their notifications read', function () {

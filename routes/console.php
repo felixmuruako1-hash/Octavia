@@ -15,3 +15,11 @@ Schedule::command('analytics:aggregate-daily')
     ->dailyAt('00:10')
     ->onOneServer()
     ->withoutOverlapping();
+
+// Belt-and-braces cleanup for subscriptions whose lapse was never
+// confirmed by a webhook (see ExpireStaleSubscriptions) — access itself
+// never depends on this having run yet.
+Schedule::command('subscriptions:expire-stale')
+    ->dailyAt('00:20')
+    ->onOneServer()
+    ->withoutOverlapping();

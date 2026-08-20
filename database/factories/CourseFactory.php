@@ -18,7 +18,8 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         $title = fake()->unique()->sentence(3);
-        $priceCents = fake()->randomElement([0, 0, 4900, 9900, 14900]);
+        // Kobo (NGN's smallest subunit): ₦0, ₦15,000, ₦25,000, ₦45,000.
+        $priceCents = fake()->randomElement([0, 0, 1500000, 2500000, 4500000]);
 
         return [
             'ulid' => (string) Str::ulid(),
@@ -31,6 +32,7 @@ class CourseFactory extends Factory
             'level' => fake()->randomElement(CourseLevel::cases()),
             'status' => PublishStatus::Published,
             'price_cents' => $priceCents,
+            'currency' => 'NGN',
             'is_free' => $priceCents === 0,
             'estimated_minutes' => fake()->numberBetween(60, 600),
             'published_at' => now()->subDays(fake()->numberBetween(1, 90)),

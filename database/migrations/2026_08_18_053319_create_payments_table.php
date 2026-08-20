@@ -22,7 +22,7 @@ return new class extends Migration
             $table->unsignedBigInteger('payable_id');
             $table->string('reference')->unique();
             $table->unsignedInteger('amount_cents');
-            $table->string('currency', 3)->default('USD');
+            $table->string('currency', 3)->default('NGN');
             $table->string('status')->default('pending')->index();
             $table->string('gateway')->default('paystack');
             $table->json('gateway_response')->nullable();

@@ -19,6 +19,14 @@ use App\Domain\Notifications\Listeners\SendCourseCompletedNotification;
 use App\Domain\Notifications\Listeners\SendMentorAssignedNotification;
 use App\Domain\Notifications\Listeners\SendNewMessageNotification;
 use App\Domain\Notifications\Listeners\SendQuizGradedNotification;
+use App\Domain\Notifications\Listeners\SendSubscriptionActivatedNotification;
+use App\Domain\Notifications\Listeners\SendSubscriptionCancelledNotification;
+use App\Domain\Notifications\Listeners\SendSubscriptionPaymentFailedNotification;
+use App\Domain\Notifications\Listeners\SendWelcomeNotification;
+use App\Domain\Payments\Events\SubscriptionActivated;
+use App\Domain\Payments\Events\SubscriptionCancelled;
+use App\Domain\Payments\Events\SubscriptionPaymentFailed;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 /**
@@ -56,6 +64,18 @@ class EventServiceProvider extends ServiceProvider
         ],
         QuizCompleted::class => [
             SendQuizGradedNotification::class,
+        ],
+        Verified::class => [
+            SendWelcomeNotification::class,
+        ],
+        SubscriptionActivated::class => [
+            SendSubscriptionActivatedNotification::class,
+        ],
+        SubscriptionPaymentFailed::class => [
+            SendSubscriptionPaymentFailedNotification::class,
+        ],
+        SubscriptionCancelled::class => [
+            SendSubscriptionCancelledNotification::class,
         ],
     ];
 }

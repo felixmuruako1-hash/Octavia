@@ -17,14 +17,14 @@ class MessageController extends Controller
         $this->authorize('view', $conversation);
 
         $messages = $conversation->messages()
-            ->with('sender')
+            ->with(['sender', 'attachments.media'])
             ->latest('id')
             ->cursorPaginate(30, ['*'], 'before');
 
         $markConversationRead->handle($request->user(), $conversation);
 
         return view('messages.show', [
-            'conversation' => $conversation->load('participants'),
+            'conversation' => $conversation->load('participants.mentorProfile'),
             'messages' => $messages,
         ]);
     }

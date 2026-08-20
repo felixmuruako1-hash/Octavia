@@ -23,6 +23,7 @@
         "alpinejs": "^3.16.2",
         "codemirror": "^6.0.2",
         "laravel-echo": "^2.4.0",
-        "pusher-js": "^8.6.0"
+        "pusher-js": "^8.6.0",
+        "quill": "^2.0.3"
     }
 }

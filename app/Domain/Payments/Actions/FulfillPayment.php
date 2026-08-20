@@ -6,6 +6,7 @@ use App\Domain\Courses\Models\Course;
 use App\Domain\Learning\Actions\EnrollUserInCourse;
 use App\Domain\Payments\Events\PaymentSucceeded;
 use App\Domain\Payments\Models\Payment;
+use App\Domain\Payments\Models\Subscription;
 use App\Support\Enums\PaymentStatus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -60,10 +61,12 @@ class FulfillPayment
 
         if ($payable instanceof Course) {
             app(EnrollUserInCourse::class)->handle($payment->user, $payable);
+        } elseif ($payable instanceof Subscription) {
+            app(ActivateSubscription::class)->handle($payable);
         }
 
-        // Mentorship/subscription/cohort purchases plug in here as those
-        // payable types are introduced — same reference-based idempotency
-        // guard covers them without changes to the webhook handler.
+        // Mentorship/cohort purchases plug in here as those payable types
+        // are introduced — same reference-based idempotency guard covers
+        // them without changes to the webhook handler.
     }
 }

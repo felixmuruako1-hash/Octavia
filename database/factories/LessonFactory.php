@@ -25,7 +25,6 @@ class LessonFactory extends Factory
             'title' => rtrim($title, '.'),
             'slug' => Str::slug($title).'-'.fake()->unique()->numberBetween(1, 999999),
             'type' => fake()->randomElement([LessonType::Text, LessonType::Text, LessonType::Video, LessonType::Code]),
-            'content' => fake()->paragraphs(4, true),
             'order' => 0,
             'estimated_minutes' => fake()->numberBetween(5, 30),
             'is_preview' => false,

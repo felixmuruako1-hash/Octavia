@@ -25,7 +25,8 @@ class NavigationBuilder
 
         $items = match (true) {
             $user->hasRole(UserRole::Administrator->value) => self::adminItems(),
-            $user->hasRole(UserRole::Mentor->value), $user->hasRole(UserRole::Instructor->value) => self::mentorItems(),
+            $user->hasRole(UserRole::Instructor->value) => self::instructorItems(),
+            $user->hasRole(UserRole::Mentor->value) => self::mentorItems(),
             default => self::studentItems(),
         };
 
@@ -41,6 +42,8 @@ class NavigationBuilder
         return [
             ['route' => 'dashboard', 'icon' => 'dashboard', 'label' => 'Dashboard'],
             ['route' => 'courses.index', 'icon' => 'menu_book', 'label' => 'My Courses'],
+            ['route' => 'tracks.index', 'icon' => 'route', 'label' => 'Tracks'],
+            ['route' => 'subscriptions.index', 'icon' => 'workspace_premium', 'label' => 'Membership'],
             ['route' => 'coding.index', 'icon' => 'code', 'label' => 'Coding Sandbox'],
             ['route' => 'community.index', 'icon' => 'group', 'label' => 'Community'],
             ['route' => 'mentorship.index', 'icon' => 'psychology', 'label' => 'Mentorship'],
@@ -60,14 +63,29 @@ class NavigationBuilder
         ];
     }
 
+    private static function instructorItems(): array
+    {
+        return [
+            ['route' => 'dashboard', 'icon' => 'dashboard', 'label' => 'Dashboard'],
+            ['route' => 'admin.tracks.index', 'icon' => 'route', 'label' => 'Tracks'],
+            ['route' => 'admin.categories.index', 'icon' => 'category', 'label' => 'Categories'],
+            ['route' => 'assignments.review-queue', 'icon' => 'fact_check', 'label' => 'Review Queue'],
+            ['route' => 'messages.index', 'icon' => 'forum', 'label' => 'Messages'],
+            ['route' => 'community.index', 'icon' => 'group', 'label' => 'Community'],
+        ];
+    }
+
     private static function adminItems(): array
     {
         return [
             ['route' => 'dashboard', 'icon' => 'dashboard', 'label' => 'Overview'],
             ['route' => 'admin.users.index', 'icon' => 'group', 'label' => 'Users'],
             ['route' => 'admin.courses.index', 'icon' => 'menu_book', 'label' => 'Courses'],
+            ['route' => 'admin.tracks.index', 'icon' => 'route', 'label' => 'Tracks'],
+            ['route' => 'admin.categories.index', 'icon' => 'category', 'label' => 'Categories'],
             ['route' => 'admin.mentorship.index', 'icon' => 'psychology', 'label' => 'Mentorship'],
             ['route' => 'admin.payments.index', 'icon' => 'payments', 'label' => 'Payments'],
+            ['route' => 'admin.subscription-plans.index', 'icon' => 'workspace_premium', 'label' => 'Subscription plans'],
             ['route' => 'admin.analytics.index', 'icon' => 'monitoring', 'label' => 'Analytics'],
         ];
     }

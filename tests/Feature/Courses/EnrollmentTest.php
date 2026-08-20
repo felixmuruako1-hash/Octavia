@@ -3,6 +3,7 @@
 use App\Domain\Courses\Models\Course;
 use App\Domain\Courses\Models\CourseModule;
 use App\Domain\Courses\Models\Lesson;
+use App\Domain\Courses\Models\Track;
 use App\Domain\Learning\Actions\EnrollUserInCourse;
 use App\Domain\Learning\Actions\RecordLessonCompletion;
 use App\Domain\Learning\Models\CourseProgress;
@@ -12,7 +13,13 @@ use Illuminate\Support\Facades\Artisan;
 
 function makeCourseWithLessons(int $lessonCount = 3): Course
 {
-    $course = Course::factory()->create(['status' => PublishStatus::Published, 'published_at' => now()]);
+    // Free by construction — this fixture backs direct-enrollment tests
+    // (courses.enroll), not purchase-flow tests (those build paid courses
+    // explicitly in PaymentTest.php/SubscriptionTest.php). CourseFactory's
+    // default price is randomized, so leaving it unset here would make
+    // direct enrollment fail intermittently whenever it happened to roll
+    // a paid course.
+    $course = Course::factory()->create(['status' => PublishStatus::Published, 'published_at' => now(), 'is_free' => true, 'price_cents' => 0]);
     $module = CourseModule::factory()->create(['course_id' => $course->id, 'order' => 1]);
 
     foreach (range(1, $lessonCount) as $order) {
@@ -88,6 +95,22 @@ test('a course listing page only shows published courses', function () {
         ->assertDontSee($draft->title);
 });
 
+test('the dashboard shows track progress for an active enrollment in a track course', function () {
+    $user = User::factory()->learner()->create();
+    $track = Track::factory()->create(['title' => 'Backend Engineering']);
+    $course = makeCourseWithLessons();
+    $course->update(['track_id' => $track->id, 'path_order' => 0]);
+
+    app(EnrollUserInCourse::class)->handle($user, $course);
+
+    $this->actingAs($user)
+        ->get(route('courses.index'))
+        ->assertOk()
+        ->assertSee('Track Progress')
+        ->assertSee('Backend Engineering')
+        ->assertSee($course->title);
+});
+
 test('an enrolled learner can view a lesson and mark it complete', function () {
     $user = User::factory()->learner()->create();
     $course = makeCourseWithLessons(2);
@@ -122,7 +145,40 @@ test('a course detail page renders and can be enrolled into', function () {
 
     $this->actingAs($user)
         ->post(route('courses.enroll', $course->slug))
-        ->assertRedirect(route('courses.show', $course));
+        ->assertRedirect(route('courses.show', $course->slug));
 
     expect($course->isEnrolledBy($user->fresh()))->toBeTrue();
+});
+
+test('a draft course is not visible to the public but its creator can preview it', function () {
+    $creator = User::factory()->instructor()->create();
+    $course = Course::factory()->create(['status' => PublishStatus::Draft, 'published_at' => null, 'created_by' => $creator->id]);
+
+    $stranger = User::factory()->learner()->create();
+    $this->actingAs($stranger)->get(route('courses.show', $course->slug))->assertNotFound();
+
+    $this->actingAs($creator)->get(route('courses.show', $course->slug))->assertOk()->assertSee($course->title);
+});
+
+test('an administrator can preview any draft course', function () {
+    $admin = User::factory()->administrator()->create();
+    $course = Course::factory()->create(['status' => PublishStatus::Draft, 'published_at' => null]);
+
+    $this->actingAs($admin)->get(route('courses.show', $course->slug))->assertOk()->assertSee($course->title);
+});
+
+test('a logged-out visitor never reaches the draft-vs-published check at all', function () {
+    // courses.show sits behind auth|verified — course browsing is
+    // member-area only, not a public marketing catalog (see routes/courses.php)
+    // — so a guest is redirected to login well before the controller runs.
+    $course = Course::factory()->create(['status' => PublishStatus::Draft, 'published_at' => null]);
+
+    $this->get(route('courses.show', $course->slug))->assertRedirect(route('login'));
+});
+
+test('a stranger sees a plain 404 for a draft course rather than a 403 leaking that it exists', function () {
+    $course = Course::factory()->create(['status' => PublishStatus::Draft, 'published_at' => null]);
+    $stranger = User::factory()->learner()->create();
+
+    $this->actingAs($stranger)->get(route('courses.show', $course->slug))->assertNotFound();
 });

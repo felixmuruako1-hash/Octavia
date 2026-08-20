@@ -3,12 +3,13 @@
     $navItems ??= \App\Support\Navigation\NavigationBuilder::forUser(auth()->user());
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $title ? $title.' — ' : '' }}{{ config('app.name') }}</title>
+        @include('partials.theme-init')
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +28,9 @@
         <aside class="hidden md:flex flex-col gap-unit p-gutter h-full fixed left-0 w-72 bg-surface-container border-r border-outline-variant shadow-xl z-50">
             <x-nav.brand :user="auth()->user()" />
             <x-nav.links :items="$navItems" class="flex-1" />
-            <div class="mt-auto border-t border-outline-variant pt-4">
+            <div class="mt-auto border-t border-outline-variant pt-4 space-y-1">
                 <x-nav.link href="{{ route('profile.edit') }}" icon="settings" :active="request()->routeIs('profile.*')">Settings</x-nav.link>
+                <x-nav.logout-button />
             </div>
         </aside>
 
@@ -47,8 +49,9 @@
         >
             <x-nav.brand :user="auth()->user()" />
             <x-nav.links :items="$navItems" class="flex-1" />
-            <div class="mt-auto border-t border-outline-variant pt-4">
+            <div class="mt-auto border-t border-outline-variant pt-4 space-y-1">
                 <x-nav.link href="{{ route('profile.edit') }}" icon="settings" :active="request()->routeIs('profile.*')">Settings</x-nav.link>
+                <x-nav.logout-button />
             </div>
         </aside>
 
@@ -63,12 +66,14 @@
                     <span class="text-headline-lg-mobile font-headline-lg-mobile font-bold tracking-tight text-primary">OCTAVIA</span>
                 </div>
                 <div class="flex items-center gap-2">
+                    <x-theme-toggle/>
                     <x-nav.bell :user="auth()->user()" />
-                    <img class="w-8 h-8 rounded-full border border-outline-variant object-cover" src="{{ auth()->user()->avatar_path ? asset('storage/'.auth()->user()->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name).'&background=7c3aed&color=fff' }}" alt="{{ auth()->user()->name }}">
+                    <x-avatar :user="auth()->user()" size="w-8 h-8"/>
                 </div>
             </header>
 
-            <header class="hidden md:flex justify-end items-center w-full px-margin-desktop h-16 shrink-0 z-40">
+            <header class="hidden md:flex justify-end items-center gap-2 w-full px-margin-desktop h-16 shrink-0 z-40">
+                <x-theme-toggle/>
                 <x-nav.bell :user="auth()->user()" />
             </header>
 

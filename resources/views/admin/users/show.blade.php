@@ -3,9 +3,13 @@
         <span class="material-symbols-outlined text-[16px]">arrow_back</span> Users
     </a>
 
+    @if (session('status') === 'user-created')
+        <p class="text-body-sm text-primary bg-primary-container/10 border border-primary/20 rounded-lg px-4 py-3">User created — they've been emailed a link to set their password.</p>
+    @endif
+
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
         <div class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-3 text-center">
-            <img src="{{ $user->avatar_path ? asset('storage/'.$user->avatar_path) : 'https://ui-avatars.com/api/?name='.urlencode($user->name).'&background=7c3aed&color=fff' }}" class="w-20 h-20 rounded-full mx-auto object-cover border border-outline-variant" alt="{{ $user->name }}">
+            <x-avatar :user="$user" size="w-20 h-20" class="mx-auto"/>
             <h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background">{{ $user->name }}</h1>
             <p class="text-body-sm text-on-surface-variant">{{ $user->email }}</p>
             <p class="text-label-caps font-label-caps text-primary uppercase">{{ $user->roles->pluck('name')->map(fn ($r) => ucfirst($r))->join(', ') }}</p>
