@@ -85,8 +85,10 @@
         </div>
 
         {{-- BottomNavBar (Mobile) --}}
+        {{-- Coding Sandbox is excluded here (desktop sidebar still shows it) so the
+             limited mobile bar has room for the other student-facing sections. --}}
         <nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-low border-t border-outline-variant z-40 rounded-t-xl shadow-lg">
-            @foreach ($navItems->take(5) as $item)
+            @foreach ($navItems->reject(fn ($item) => $item['route'] === 'coding.index')->take(5) as $item)
                 <a href="{{ $item['href'] }}" class="flex flex-col items-center justify-center transition-all {{ $item['active'] ? 'text-primary scale-90' : 'text-on-secondary-container opacity-70 hover:text-primary' }}">
                     <span class="material-symbols-outlined" @if($item['active']) style="font-variation-settings: 'FILL' 1;" @endif>{{ $item['icon'] }}</span>
                     <span class="text-label-caps font-label-caps mt-1">{{ $item['label'] }}</span>
