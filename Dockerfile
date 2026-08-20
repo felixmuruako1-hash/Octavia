@@ -17,6 +17,23 @@ RUN composer install \
 # ---- Frontend assets --------------------------------------------------------
 FROM node:22-alpine AS frontend
 WORKDIR /app
+
+# Vite inlines VITE_* vars into the built JS at `npm run build` time by
+# reading them from the process environment -- it never sees .env, which is
+# deliberately excluded from the build context (.dockerignore) so secrets
+# never get baked into an image layer. These four are the one set the
+# built JS actually needs at runtime (Echo/Reverb's public connection
+# details, not secrets), passed in as build args instead -- see the
+# matching `args:` on the `app`/`nginx` services in docker-compose.yml.
+ARG VITE_REVERB_APP_KEY
+ARG VITE_REVERB_HOST
+ARG VITE_REVERB_PORT
+ARG VITE_REVERB_SCHEME
+ENV VITE_REVERB_APP_KEY=$VITE_REVERB_APP_KEY \
+    VITE_REVERB_HOST=$VITE_REVERB_HOST \
+    VITE_REVERB_PORT=$VITE_REVERB_PORT \
+    VITE_REVERB_SCHEME=$VITE_REVERB_SCHEME
+
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY resources/ resources/

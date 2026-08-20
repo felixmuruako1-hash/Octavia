@@ -5,6 +5,11 @@ services:
     build:
       context: .
       target: app
+      args:
+        VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+        VITE_REVERB_HOST: ${REVERB_HOST}
+        VITE_REVERB_PORT: ${REVERB_PORT}
+        VITE_REVERB_SCHEME: ${REVERB_SCHEME}
     image: octavia-app:local
     restart: unless-stopped
     volumes:
@@ -21,6 +26,11 @@ services:
     build:
       context: .
       target: web
+      args:
+        VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+        VITE_REVERB_HOST: ${REVERB_HOST}
+        VITE_REVERB_PORT: ${REVERB_PORT}
+        VITE_REVERB_SCHEME: ${REVERB_SCHEME}
     image: octavia-web:local
     restart: unless-stopped
     ports:
