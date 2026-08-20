@@ -2,6 +2,7 @@
     <div x-data="{ query: '' }" class="space-y-6">
         <header class="space-y-2">
             <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">Messages</h1>
+            <p class="text-body-md text-on-surface-variant">Get guidance when you need it — questions, feedback, project discussions, and career guidance with your mentor.</p>
         </header>
 
         <div class="relative max-w-md">
@@ -45,7 +46,7 @@
                     @endif
                 </a>
             @empty
-                <div class="text-center py-16 text-on-surface-variant">No conversations yet.</div>
+                <div class="text-center py-16 text-on-surface-variant">No conversations yet — reach out to your mentor when you need guidance.</div>
             @endforelse
         </div>
     </div>

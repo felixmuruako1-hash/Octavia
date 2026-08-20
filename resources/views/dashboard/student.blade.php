@@ -103,8 +103,8 @@
                         </a>
                     </div>
                 @else
-                    <p class="text-body-sm text-on-surface-variant">You haven't been matched with a mentor yet.</p>
-                    <a href="{{ route('mentorship.index') }}" class="mt-3 inline-block text-label-caps font-label-caps text-primary uppercase hover:underline">Browse mentorship</a>
+                    <p class="text-body-sm text-on-surface-variant">You don't have to figure everything out alone — you haven't been matched with a mentor yet.</p>
+                    <a href="{{ route('mentorship.index') }}" class="mt-3 inline-block text-label-caps font-label-caps text-primary uppercase hover:underline">Find a mentor</a>
                 @endif
             </div>
 

@@ -55,7 +55,7 @@
                     </div>
                 @else
                     <div class="pt-4 border-t border-outline-variant space-y-3">
-                        <p class="text-body-sm text-on-surface-variant">Subscribe to unlock every course in this track — and every other course not explicitly excluded.</p>
+                        <p class="text-body-sm text-on-surface-variant">Subscribe to unlock every course in this track — and every other course not explicitly excluded — and start building toward this competency.</p>
                         <a href="{{ route('subscriptions.index') }}" class="w-full block text-center px-6 py-3 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Subscribe</a>
                     </div>
                 @endif

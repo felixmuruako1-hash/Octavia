@@ -48,7 +48,7 @@
                         </div>
                     @empty
                         <div class="col-span-full bg-surface-container border border-outline-variant rounded-xl p-8 text-center text-body-sm text-on-surface-variant">
-                            No active enrolments yet — enroll in a course below to get started.
+                            Your professional journey starts here — choose a course below and begin developing your skills.
                         </div>
                     @endforelse
                 </div>

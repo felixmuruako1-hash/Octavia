@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Tracks'">
     <header class="space-y-2">
         <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">Tracks</h1>
-        <p class="text-body-md text-on-surface-variant">Curated sequences of courses that take you from zero to job-ready in one path.</p>
+        <p class="text-body-md text-on-surface-variant">Structured paths built from focused micro-courses, taking you from fundamentals to demonstrated professional competence.</p>
     </header>
 
     <form method="GET" class="flex gap-3">

@@ -1,7 +1,7 @@
-<x-layouts.app :title="'My Students'">
+<x-layouts.app :title="'My Learners'">
     <header class="space-y-2">
-        <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">My Students</h1>
-        <p class="text-body-md text-on-surface-variant">Manage, review, and communicate with your mentees.</p>
+        <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">My Learners</h1>
+        <p class="text-body-md text-on-surface-variant">Help your learners understand hard concepts, review their work, and prepare for professional environments.</p>
     </header>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">

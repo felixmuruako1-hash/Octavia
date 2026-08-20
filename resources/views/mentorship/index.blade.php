@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Mentorship'">
     <header class="space-y-2">
         <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">Mentorship</h1>
-        <p class="text-body-md text-on-surface-variant">Connect with senior engineers for feedback, code review, and career guidance.</p>
+        <p class="text-body-md text-on-surface-variant">You don't have to figure everything out alone. Connect with senior engineers for feedback, code review, and career guidance.</p>
     </header>
 
     @if (session('status') === 'mentor-assigned')

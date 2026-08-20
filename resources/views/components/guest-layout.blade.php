@@ -1,4 +1,4 @@
-@props(['title' => 'Sign in', 'subtitle' => 'Developer mentorship platform'])
+@props(['title' => 'Sign in', 'subtitle' => 'Learn deeply. Practice deliberately. Become a professional.'])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
     <head>
@@ -22,7 +22,7 @@
         <main class="w-full max-w-md mx-auto px-margin-mobile py-12 space-y-8">
             <div class="text-center space-y-1">
                 <a href="{{ url('/') }}" class="text-headline-lg-mobile font-headline-lg-mobile font-bold tracking-tight text-primary">OCTAVIA</a>
-                <p class="text-body-sm text-on-surface-variant">{{ $subtitle ?? 'Developer mentorship platform' }}</p>
+                <p class="text-body-sm text-on-surface-variant">{{ $subtitle ?? 'Learn deeply. Practice deliberately. Become a professional.' }}</p>
             </div>
 
             <div class="bg-surface-container border border-outline-variant rounded-xl p-8 space-y-6">
