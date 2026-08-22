@@ -1,79 +1,86 @@
 {
     "course": {
-        "title": "Full-Stack JavaScript: From Fundamentals to Deployment",
-        "subtitle": "Learn modern JavaScript by building real, working software",
-        "description": "A mastery-focused path through core JavaScript, asynchronous programming, and shipping a finished project. Every module pairs short lessons with hands-on practice — quizzes to check understanding, a code exercise to apply it, and a project to prove it.",
+        "title": "Introduction to Web Development",
+        "subtitle": "Build and publish your first website — HTML, CSS, and JavaScript from scratch",
+        "description": "A complete, mastery-focused introduction to building for the web. You'll write real HTML, CSS, and JavaScript from your very first lesson, check your understanding with a quiz at the end of every module, practice with hands-on assignments and a code exercise, and finish by deploying a personal portfolio site the whole world can see. No prior programming experience required — just a computer, a text editor, and curiosity.",
         "category": "Web Development",
         "track": "Full-Stack Web Development",
         "level": "beginner",
         "status": "published",
         "is_free": false,
-        "price_cents": 1500000,
+        "price_cents": 1200000,
         "currency": "NGN",
         "excluded_from_subscription": false,
-        "estimated_minutes": 480,
-        "tags": ["javascript", "web-development", "beginner-friendly"],
+        "estimated_minutes": 450,
+        "tags": ["html", "css", "javascript", "web-development", "beginner-friendly"],
         "prerequisites": []
     },
     "modules": [
         {
-            "title": "JavaScript Fundamentals",
-            "description": "The core language: values, variables, control flow, and how the browser runs your code.",
+            "title": "Getting Started with the Web",
+            "description": "What actually happens when you visit a website, and how to set up a real development workflow before writing a single line of code.",
             "lessons": [
                 {
-                    "title": "Why JavaScript",
+                    "title": "How the Web Works",
                     "type": "text",
                     "is_preview": true,
                     "estimated_minutes": 8,
                     "content_blocks": [
                         {
-                            "body": "<h2>Why JavaScript</h2><p>JavaScript is the only language that runs natively in every web browser, which makes it the backbone of the interactive web. In this course you'll go from core syntax to a deployed project.</p><ul><li>Runs in the browser and on the server (Node.js)</li><li>One of the most in-demand languages for web roles</li><li>A huge ecosystem of frameworks and tools</li></ul>"
+                            "body": "<h2>How the Web Works</h2><p>Every time you open a web page, your browser and a server somewhere on the internet have a short conversation. Understanding that conversation is the foundation everything else in this course builds on.</p><h3>The request-response cycle</h3><ol><li>You type a URL, like <code>https://example.com</code>, into your browser.</li><li>Your browser asks a <strong>DNS server</strong> to translate that human-readable name into an IP address.</li><li>Your browser sends an <strong>HTTP request</strong> to the server at that address.</li><li>The server sends back an <strong>HTTP response</strong> — usually an HTML document, plus the CSS and JavaScript it references.</li><li>Your browser reads that HTML top to bottom and renders the page you see.</li></ol>"
                         },
                         {
-                            "body": "<blockquote>By the end of this course you will have written, tested, and shipped real JavaScript — not just read about it.</blockquote>"
+                            "body": "<h3>The three languages of the front end</h3><p>Almost everything you'll build in this course is made of three technologies working together:</p><ul><li><strong>HTML</strong> — the structure and content of a page (headings, paragraphs, links, images).</li><li><strong>CSS</strong> — how that structure looks (colors, layout, spacing, fonts).</li><li><strong>JavaScript</strong> — how the page behaves and responds to the user.</li></ul><blockquote>A useful mental model: HTML is the skeleton, CSS is the skin and clothing, and JavaScript is the muscles that make it move.</blockquote>"
                         }
                     ]
                 },
                 {
-                    "title": "Variables and Types",
+                    "title": "Setting Up Your Development Environment",
+                    "type": "text",
+                    "estimated_minutes": 12,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Setting Up Your Development Environment</h2><p>Before writing any code, get comfortable with the three tools you'll use in every lesson from here on: a code editor, a browser with developer tools, and a terminal.</p><h3>1. Install a code editor</h3><p>We recommend <strong>Visual Studio Code</strong> — it's free, runs on every operating system, and has excellent extensions for HTML, CSS, and JavaScript.</p><h3>2. Get familiar with browser DevTools</h3><p>Every modern browser ships with a set of developer tools. Open them with <code>F12</code> or <code>Ctrl+Shift+I</code> (<code>Cmd+Option+I</code> on macOS). You'll use the <em>Elements</em> panel to inspect HTML and CSS, and the <em>Console</em> panel to run and debug JavaScript.</p>"
+                        },
+                        {
+                            "body": "<h3>3. A minimal project folder</h3><p>Create a folder for this course's exercises with three files to start:</p><pre><code>my-first-site/\n  index.html\n  style.css\n  script.js</code></pre><p>Keep this folder open in your editor for the rest of the course — nearly every lesson builds on files that live here.</p>"
+                        }
+                    ],
+                    "resources": [
+                        {
+                            "title": "Download Visual Studio Code",
+                            "url": "https://code.visualstudio.com/download"
+                        },
+                        {
+                            "title": "Chrome DevTools documentation",
+                            "url": "https://developer.chrome.com/docs/devtools/"
+                        }
+                    ]
+                },
+                {
+                    "title": "Tour of Your First Web Page",
                     "type": "video",
                     "estimated_minutes": 15,
                     "video": {
-                        "url": "https://www.youtube.com/watch?v=W6NZfCO5SIk",
-                        "duration_seconds": 900
-                    }
-                },
-                {
-                    "title": "Control Flow Walkthrough",
-                    "type": "video",
-                    "estimated_minutes": 12,
-                    "video": {
-                        "url": "https://cdn.example.com/videos/control-flow-walkthrough.mp4",
-                        "duration_seconds": 720
-                    }
-                },
-                {
-                    "title": "Reference Sheets",
-                    "type": "resource",
-                    "estimated_minutes": 5,
-                    "resources": [
+                        "url": "https://www.youtube.com/watch?v=UB1O30fR-EE",
+                        "duration_seconds": 780
+                    },
+                    "content_blocks": [
                         {
-                            "title": "MDN: JavaScript Guide",
-                            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+                            "body": "<h2>Video notes</h2><p>This walkthrough opens the <code>my-first-site</code> folder from the previous lesson, creates a bare-bones <code>index.html</code>, and opens it directly in the browser — no server required yet.</p><h3>Key takeaways</h3><ul><li>A browser can open an HTML file straight from disk using a <code>file://</code> URL.</li><li>Saving the file and refreshing the browser is the whole feedback loop for now — no build step needed.</li><li>The <em>View Page Source</em> option (right-click on any web page) lets you inspect the raw HTML of any site you visit.</li></ul>"
                         },
                         {
-                            "title": "Operator Precedence Cheat Sheet",
-                            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence"
+                            "body": "<blockquote>Try it yourself: open any website you use daily and view its page source. You'll already recognize some of the structure by the end of this module.</blockquote>"
                         }
                     ]
                 },
                 {
-                    "title": "Fundamentals Check",
+                    "title": "Getting Started Check",
                     "type": "quiz",
                     "estimated_minutes": 10,
                     "quiz": {
-                        "title": "Fundamentals Check",
-                        "description": "A short knowledge check on variables, types, and control flow.",
+                        "title": "Getting Started Check",
+                        "description": "A short check on how the web works and the tools you'll use throughout the course.",
                         "time_limit_minutes": 10,
                         "passing_score_percentage": 70,
                         "max_attempts": 3,
@@ -81,29 +88,147 @@
                         "questions": [
                             {
                                 "type": "multiple_choice",
-                                "prompt": "Which keyword declares a block-scoped variable that can be reassigned?",
+                                "prompt": "What is the correct order of the request-response cycle when you visit a web page?",
                                 "points": 1,
                                 "options": [
-                                    { "text": "var", "is_correct": false },
-                                    { "text": "let", "is_correct": true },
-                                    { "text": "const", "is_correct": false },
-                                    { "text": "def", "is_correct": false }
+                                    { "text": "Browser renders page, then sends a request, then gets a response", "is_correct": false },
+                                    { "text": "Browser sends a request, server sends a response, browser renders the page", "is_correct": true },
+                                    { "text": "Server sends a request, browser sends a response", "is_correct": false },
+                                    { "text": "DNS renders the page directly, skipping the browser", "is_correct": false }
                                 ]
                             },
                             {
                                 "type": "multiple_select",
-                                "prompt": "Which of the following are primitive types in JavaScript?",
+                                "prompt": "Which of these are among the three core front-end technologies covered in this course?",
                                 "points": 2,
                                 "options": [
-                                    { "text": "string", "is_correct": true },
-                                    { "text": "boolean", "is_correct": true },
-                                    { "text": "Array", "is_correct": false },
-                                    { "text": "symbol", "is_correct": true }
+                                    { "text": "HTML", "is_correct": true },
+                                    { "text": "CSS", "is_correct": true },
+                                    { "text": "JavaScript", "is_correct": true },
+                                    { "text": "SQL", "is_correct": false }
                                 ]
                             },
                             {
                                 "type": "true_false",
-                                "prompt": "In JavaScript, `NaN === NaN` evaluates to `true`.",
+                                "prompt": "A browser can open and render an HTML file directly from your computer's disk without a web server.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "HTML Foundations",
+            "description": "Structure real content with semantic HTML — documents, text, links, images, and forms.",
+            "lessons": [
+                {
+                    "title": "Document Structure & Semantic HTML",
+                    "type": "text",
+                    "estimated_minutes": 12,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Document Structure & Semantic HTML</h2><p>Every HTML document shares the same skeleton:</p><pre><code>&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;\n    &lt;meta charset=\"UTF-8\"&gt;\n    &lt;title&gt;My First Page&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Hello, web!&lt;/h1&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</code></pre><ul><li><code>&lt;!DOCTYPE html&gt;</code> tells the browser this is a modern HTML5 document.</li><li>The <code>&lt;head&gt;</code> holds metadata — things the browser needs but doesn't display directly.</li><li>The <code>&lt;body&gt;</code> holds everything visible on the page.</li></ul>"
+                        },
+                        {
+                            "body": "<h3>Prefer semantic tags</h3><p>HTML gives you tags that describe <em>what</em> content is, not just how it looks. Reach for these before a generic <code>&lt;div&gt;</code>:</p><ul><li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> — the major regions of a page.</li><li><code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> — self-contained pieces of content.</li><li><code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> — a single, meaningful heading hierarchy.</li></ul><blockquote>Semantic HTML isn't just tidier — it's what screen readers and search engines use to understand your page.</blockquote>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Text, Lists, and Links",
+                    "type": "video",
+                    "estimated_minutes": 15,
+                    "video": {
+                        "url": "https://cdn.example.com/videos/html-text-lists-links.mp4",
+                        "duration_seconds": 900
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><p>This lesson builds a simple recipe page using paragraphs, an ordered list of steps, an unordered list of ingredients, and a link back to the source recipe.</p><pre><code>&lt;h2&gt;Ingredients&lt;/h2&gt;\n&lt;ul&gt;\n  &lt;li&gt;2 cups flour&lt;/li&gt;\n  &lt;li&gt;1 tsp salt&lt;/li&gt;\n&lt;/ul&gt;\n\n&lt;h2&gt;Steps&lt;/h2&gt;\n&lt;ol&gt;\n  &lt;li&gt;Preheat the oven.&lt;/li&gt;\n  &lt;li&gt;Mix dry ingredients.&lt;/li&gt;\n&lt;/ol&gt;\n\n&lt;p&gt;Adapted from &lt;a href=\"https://example.com\"&gt;a great recipe site&lt;/a&gt;.&lt;/p&gt;</code></pre>"
+                        },
+                        {
+                            "body": "<h3>Key takeaways</h3><ul><li>Use <code>&lt;ol&gt;</code> when order matters (steps), and <code>&lt;ul&gt;</code> when it doesn't (ingredients).</li><li>Every <code>&lt;a&gt;</code> needs an <code>href</code> — without one, it isn't a real link.</li><li>Links to other sites should usually open in a way that doesn't strand the visitor — we'll cover that convention later in the course.</li></ul>"
+                        }
+                    ],
+                    "resources": [
+                        {
+                            "title": "MDN: HTML text fundamentals",
+                            "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/HTML_text_fundamentals"
+                        }
+                    ]
+                },
+                {
+                    "title": "Images, Media, and Accessibility",
+                    "type": "text",
+                    "estimated_minutes": 10,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Images, Media, and Accessibility</h2><p>Adding an image is one tag:</p><pre><code>&lt;img src=\"cat.jpg\" alt=\"A grey tabby cat asleep on a windowsill\"&gt;</code></pre><p>The <code>alt</code> attribute is not optional in practice — it's read aloud by screen readers, shown if the image fails to load, and used by search engines. A good rule: describe the image as if the reader can't see it at all.</p>"
+                        },
+                        {
+                            "body": "<h3>Accessibility habits to build now</h3><ul><li>Every <code>&lt;img&gt;</code> gets a meaningful <code>alt</code> — or <code>alt=\"\"</code> if it's purely decorative.</li><li>Don't skip heading levels (an <code>&lt;h2&gt;</code> shouldn't jump straight to an <code>&lt;h4&gt;</code>).</li><li>Link text should describe the destination — \"Read the full report\" beats \"click here\".</li></ul><blockquote>Accessible HTML is usually just <em>correct</em> HTML — there's rarely a trade-off between the two.</blockquote>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Forms and User Input",
+                    "type": "video",
+                    "estimated_minutes": 15,
+                    "video": {
+                        "url": "https://www.youtube.com/watch?v=fNcJuPIZ2WE",
+                        "duration_seconds": 840
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><p>This lesson builds a simple contact form with labeled text, email, and message fields, plus a submit button.</p><pre><code>&lt;form&gt;\n  &lt;label for=\"name\"&gt;Name&lt;/label&gt;\n  &lt;input id=\"name\" type=\"text\" name=\"name\" required&gt;\n\n  &lt;label for=\"email\"&gt;Email&lt;/label&gt;\n  &lt;input id=\"email\" type=\"email\" name=\"email\" required&gt;\n\n  &lt;button type=\"submit\"&gt;Send&lt;/button&gt;\n&lt;/form&gt;</code></pre>"
+                        },
+                        {
+                            "body": "<h3>Key takeaways</h3><ul><li>Every <code>&lt;input&gt;</code> needs a matching <code>&lt;label&gt;</code>, connected by <code>for</code>/<code>id</code> — this is both an accessibility requirement and makes the label clickable.</li><li>Use the specific input <code>type</code> (<code>email</code>, <code>number</code>, <code>date</code>) instead of always defaulting to <code>text</code> — browsers give you free validation and better mobile keyboards.</li><li>The <code>required</code> attribute enables basic built-in validation with zero JavaScript.</li></ul>"
+                        }
+                    ]
+                },
+                {
+                    "title": "HTML Knowledge Check",
+                    "type": "quiz",
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "HTML Knowledge Check",
+                        "description": "Covers document structure, semantic tags, lists, links, images, and forms.",
+                        "time_limit_minutes": 12,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which HTML element should wrap the main, unique content of a page?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "<div>", "is_correct": false },
+                                    { "text": "<main>", "is_correct": true },
+                                    { "text": "<span>", "is_correct": false },
+                                    { "text": "<b>", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which list element is appropriate for a set of steps that must be followed in order?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "<ul>", "is_correct": false },
+                                    { "text": "<ol>", "is_correct": true },
+                                    { "text": "<dl>", "is_correct": false },
+                                    { "text": "<li> alone, with no wrapper", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "The alt attribute on an <img> is purely decorative and can always be safely omitted.",
                                 "points": 1,
                                 "options": [
                                     { "text": "True", "is_correct": false },
@@ -112,8 +237,8 @@
                             },
                             {
                                 "type": "short_answer",
-                                "prompt": "Name the array method that creates a new array by transforming every element.",
-                                "expected_answer": "map",
+                                "prompt": "Which attribute connects a <label> to its <input> so clicking the label focuses the field?",
+                                "expected_answer": "for",
                                 "points": 1
                             }
                         ]
@@ -122,94 +247,458 @@
             ]
         },
         {
-            "title": "Functions, Async Code, and a Capstone",
-            "description": "Apply the fundamentals: write functions that operate on data, work with asynchronous code, and ship two graded pieces of work.",
+            "title": "Styling with CSS",
+            "description": "Take plain HTML and make it look intentional — selectors, the box model, Flexbox layout, and responsive design.",
             "lessons": [
                 {
-                    "title": "Practice: Array Methods",
-                    "type": "code",
-                    "estimated_minutes": 20,
+                    "title": "CSS Selectors and the Cascade",
+                    "type": "text",
+                    "estimated_minutes": 12,
                     "content_blocks": [
                         {
-                            "body": "<h3>Array methods in practice</h3><p>Use <code>map</code>, <code>filter</code>, and <code>reduce</code> to solve the exercise below. Your function receives an array of numbers and must return the sum of the squares of the even numbers.</p>"
+                            "body": "<h2>CSS Selectors and the Cascade</h2><p>CSS rules pair a <strong>selector</strong> (what to style) with <strong>declarations</strong> (how to style it):</p><pre><code>p {\n  color: #333;\n  line-height: 1.6;\n}</code></pre><h3>Common selectors</h3><ul><li><code>p</code> — every paragraph (an <em>element</em> selector).</li><li><code>.card</code> — every element with <code>class=\"card\"</code> (a <em>class</em> selector).</li><li><code>#main-nav</code> — the one element with <code>id=\"main-nav\"</code> (an <em>ID</em> selector).</li></ul>"
+                        },
+                        {
+                            "body": "<h3>Why it's called the cascade</h3><p>When two rules target the same element, CSS resolves the conflict using <strong>specificity</strong> (IDs beat classes, classes beat elements) and then <strong>source order</strong> (later rules win ties).</p><blockquote>When a style \"isn't applying,\" it's almost always a specificity or source-order problem, not a syntax error. Browser DevTools' Elements panel shows you exactly which rule won and why.</blockquote>"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Box Model",
+                    "type": "video",
+                    "estimated_minutes": 15,
+                    "video": {
+                        "url": "https://www.youtube.com/watch?v=rIO5326FgPE",
+                        "duration_seconds": 720
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><p>Every element on a page is a rectangular box made of four layers, from the inside out:</p><ol><li><strong>Content</strong> — the text or image itself.</li><li><strong>Padding</strong> — space between the content and the border.</li><li><strong>Border</strong> — a visible (or invisible) edge around the padding.</li><li><strong>Margin</strong> — space outside the border, between this box and its neighbors.</li></ol>"
+                        },
+                        {
+                            "body": "<h3>The one line that will save you hours</h3><pre><code>* {\n  box-sizing: border-box;\n}</code></pre><p>Without this, an element's declared <code>width</code> only covers its content — padding and border add to the total size, which makes layouts unpredictable. With <code>border-box</code>, <code>width</code> is the element's <em>total</em> size, which matches how most people expect boxes to behave.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Flexbox Layout",
+                    "type": "video",
+                    "estimated_minutes": 18,
+                    "video": {
+                        "url": "https://cdn.example.com/videos/css-flexbox-layout.mp4",
+                        "duration_seconds": 1080
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><p>Flexbox turns a container's direct children into a single row or column that can grow, shrink, and align without manual positioning math.</p><pre><code>.nav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}</code></pre>"
+                        },
+                        {
+                            "body": "<h3>Key takeaways</h3><ul><li><code>display: flex</code> only affects the <em>direct children</em> of the container.</li><li><code>justify-content</code> controls alignment along the main axis (usually horizontal); <code>align-items</code> controls the cross axis.</li><li><code>gap</code> replaces the old trick of adding margin to every child except the last.</li></ul>"
+                        }
+                    ],
+                    "resources": [
+                        {
+                            "title": "A Complete Guide to Flexbox (CSS-Tricks)",
+                            "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+                        },
+                        {
+                            "title": "Flexbox Froggy — interactive practice game",
+                            "url": "https://flexboxfroggy.com/"
+                        }
+                    ]
+                },
+                {
+                    "title": "Responsive Design and Media Queries",
+                    "type": "text",
+                    "estimated_minutes": 12,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Responsive Design and Media Queries</h2><p>A media query applies CSS only when a condition — most often screen width — is met:</p><pre><code>.layout {\n  display: flex;\n  flex-direction: column;\n}\n\n@media (min-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}</code></pre><p>This pattern — a simple, stacked mobile layout by default, upgraded to a row layout on wider screens — is called <strong>mobile-first design</strong>, and it's the default approach for nearly every production site today.</p>"
+                        },
+                        {
+                            "body": "<h3>Don't forget the viewport meta tag</h3><pre><code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code></pre><p>Without this in your <code>&lt;head&gt;</code>, mobile browsers render your page at desktop width and zoom out — every media query you write will behave incorrectly on a real phone.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Practice: Style Your Recipe Page",
+                    "type": "assignment",
+                    "estimated_minutes": 45,
+                    "assignment": {
+                        "kind": "assignment",
+                        "title": "Style Your Recipe Page",
+                        "description": "Apply everything from this module to the recipe page you structured in Module 2.",
+                        "instructions": "Starting from the recipe page HTML you wrote in \"Text, Lists, and Links\", add a stylesheet that:\n\n1. Sets a readable base font size and line-height on the body.\n2. Uses Flexbox to lay out the ingredients and steps side-by-side on wide screens, stacked on narrow screens.\n3. Adds a card-style border, padding, and background color around the whole recipe.\n4. Uses at least one media query to adjust the layout below 600px width.",
+                        "requirements": "- A linked `style.css` file (not inline styles)\n- Uses `box-sizing: border-box`\n- At least one Flexbox container\n- At least one media query\n- Page is readable and usable at both mobile and desktop widths",
+                        "max_score": 100,
+                        "difficulty": "beginner",
+                        "estimated_minutes": 45
+                    }
+                },
+                {
+                    "title": "CSS Knowledge Check",
+                    "type": "quiz",
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "CSS Knowledge Check",
+                        "description": "Covers selectors, the cascade, the box model, Flexbox, and responsive design.",
+                        "time_limit_minutes": 12,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Given equal specificity, which CSS rule wins?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "The one defined first", "is_correct": false },
+                                    { "text": "The one defined last", "is_correct": true },
+                                    { "text": "The shortest selector", "is_correct": false },
+                                    { "text": "They are applied in a random order", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these are layers of the CSS box model?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Content", "is_correct": true },
+                                    { "text": "Padding", "is_correct": true },
+                                    { "text": "Margin", "is_correct": true },
+                                    { "text": "Gradient", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "display: flex affects the styling of the container's grandchildren, not just its direct children.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "short_answer",
+                                "prompt": "What CSS at-rule lets you apply styles only above or below a given screen width?",
+                                "expected_answer": "media query",
+                                "points": 1
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "JavaScript Essentials",
+            "description": "Bring pages to life: variables, functions, control flow, the DOM, and handling user events.",
+            "lessons": [
+                {
+                    "title": "Variables, Types, and Operators",
+                    "type": "text",
+                    "estimated_minutes": 12,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Variables, Types, and Operators</h2><pre><code>let score = 0;\nconst playerName = \"Ada\";\n\nscore = score + 10;\nconsole.log(`${playerName} has ${score} points`);</code></pre><ul><li><code>let</code> declares a variable that can be reassigned.</li><li><code>const</code> declares a variable that can't be reassigned — prefer it whenever a value won't change.</li><li>Backticks (<code>`</code>) create a <em>template literal</em>, letting you embed <code>${expressions}</code> directly in a string.</li></ul>"
+                        },
+                        {
+                            "body": "<h3>The core primitive types</h3><ul><li><code>string</code> — text, like <code>\"hello\"</code></li><li><code>number</code> — both integers and decimals, like <code>42</code> or <code>3.14</code></li><li><code>boolean</code> — <code>true</code> or <code>false</code></li><li><code>undefined</code> — a variable that's been declared but has no value yet</li><li><code>null</code> — an intentionally empty value</li></ul><blockquote>Use <code>===</code> (strict equality) instead of <code>==</code> almost everywhere — it compares type and value, avoiding a whole class of confusing JavaScript quirks.</blockquote>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Functions and Control Flow",
+                    "type": "video",
+                    "estimated_minutes": 15,
+                    "video": {
+                        "url": "https://www.youtube.com/watch?v=xUI5Xh4a1O8",
+                        "duration_seconds": 900
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><pre><code>function greet(name) {\n  if (name) {\n    return `Hello, ${name}!`;\n  }\n  return \"Hello, stranger!\";\n}\n\ngreet(\"Ada\"); // \"Hello, Ada!\"\ngreet();      // \"Hello, stranger!\"</code></pre>"
+                        },
+                        {
+                            "body": "<h3>Key takeaways</h3><ul><li>A function is a reusable block of code that can accept inputs (parameters) and produce an output (a return value).</li><li><code>if</code>/<code>else</code> branches let a function behave differently depending on its input.</li><li>Arrow functions (<code>const greet = (name) =&gt; { ... }</code>) are a shorter, increasingly common way to write the same thing — you'll see both styles used interchangeably in real code.</li></ul>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Arrays, Objects, and Loops",
+                    "type": "text",
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Arrays, Objects, and Loops</h2><pre><code>const fruits = [\"apple\", \"banana\", \"cherry\"];\n\nfor (const fruit of fruits) {\n  console.log(fruit);\n}\n\nconst upper = fruits.map(f =&gt; f.toUpperCase());</code></pre><p>An <strong>array</strong> is an ordered list of values. A <code>for...of</code> loop visits each item in turn; array methods like <code>map</code>, <code>filter</code>, and <code>reduce</code> transform a whole array at once without a manual loop.</p>"
+                        },
+                        {
+                            "body": "<h3>Objects group related data</h3><pre><code>const user = {\n  name: \"Ada\",\n  age: 30,\n  isAdmin: false,\n};\n\nconsole.log(user.name);      // \"Ada\"\nconsole.log(user[\"age\"]);    // 30</code></pre><p>Where an array is a list, an <strong>object</strong> is a set of named properties — use whichever shape matches your data. A list of todo items is an array; a single todo item's title, due date, and completed flag is naturally an object.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Working with the DOM",
+                    "type": "video",
+                    "estimated_minutes": 18,
+                    "video": {
+                        "url": "https://cdn.example.com/videos/javascript-dom-basics.mp4",
+                        "duration_seconds": 1020
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><p>The <strong>DOM</strong> (Document Object Model) is the browser's live, in-memory representation of your HTML — JavaScript reads and changes it to update what the user sees, without reloading the page.</p><pre><code>const heading = document.querySelector(\"h1\");\nheading.textContent = \"Updated by JavaScript!\";\n\nconst button = document.querySelector(\"#save\");\nbutton.addEventListener(\"click\", () =&gt; {\n  console.log(\"Button was clicked\");\n});</code></pre>"
+                        },
+                        {
+                            "body": "<h3>Key takeaways</h3><ul><li><code>document.querySelector(selector)</code> finds the first matching element, using the same selector syntax as CSS.</li><li><code>element.addEventListener(event, handler)</code> runs a function whenever that event happens on that element.</li><li>Changing <code>.textContent</code>, <code>.value</code>, or <code>.classList</code> on an element updates the page instantly.</li></ul>"
+                        }
+                    ],
+                    "resources": [
+                        {
+                            "title": "MDN: Introduction to the DOM",
+                            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+                        }
+                    ]
+                },
+                {
+                    "title": "Practice: Build an Interactive To-Do List",
+                    "type": "code",
+                    "estimated_minutes": 30,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Practice: Build an Interactive To-Do List</h2><p>Before the coding exercise below, wire up a to-do list in your own <code>index.html</code>/<code>script.js</code>: a text input, an \"Add\" button, and a list that a new item is appended to on click. Use what you learned about <code>querySelector</code> and <code>addEventListener</code> in the previous lesson.</p><p>Once your list works in the browser, complete the logic exercise below — it isolates the core algorithm (deciding which items are still pending) away from the DOM, which is a useful skill on its own: most real bugs are easier to fix once the logic is separated from the UI.</p>"
                         }
                     ],
                     "code_exercise": {
-                        "title": "Sum of squares of even numbers",
-                        "description": "Write a function `sumOfSquaresOfEvens(numbers)` that returns the sum of the squares of the even numbers in the input array.",
+                        "title": "Filter pending to-do items",
+                        "description": "Write a function `pendingTitles(todos)` that takes an array of todo objects — each shaped like `{ title: string, done: boolean }` — and returns an array of just the titles of the ones that are NOT done, in their original order.",
                         "language": "javascript",
-                        "starter_code": "function sumOfSquaresOfEvens(numbers) {\n  // your code here\n}\n",
-                        "solution_code": "function sumOfSquaresOfEvens(numbers) {\n  return numbers.filter(n => n % 2 === 0).reduce((sum, n) => sum + n * n, 0);\n}\n",
+                        "starter_code": "function pendingTitles(todos) {\n  // your code here\n}\n",
+                        "solution_code": "function pendingTitles(todos) {\n  return todos.filter(todo => !todo.done).map(todo => todo.title);\n}\n",
                         "test_cases": [
-                            { "stdin": "[1,2,3,4]", "expected_stdout": "20" },
-                            { "stdin": "[5,7,9]", "expected_stdout": "0" },
-                            { "stdin": "[2,4,6]", "expected_stdout": "56" }
+                            { "stdin": "[{\"title\":\"Buy milk\",\"done\":false},{\"title\":\"Walk dog\",\"done\":true}]", "expected_stdout": "[\"Buy milk\"]" },
+                            { "stdin": "[{\"title\":\"A\",\"done\":true},{\"title\":\"B\",\"done\":true}]", "expected_stdout": "[]" },
+                            { "stdin": "[{\"title\":\"A\",\"done\":false},{\"title\":\"B\",\"done\":false}]", "expected_stdout": "[\"A\",\"B\"]" }
                         ],
                         "time_limit_seconds": 5,
-                        "memory_limit_mb": 128
+                        "memory_limit_mb": 64
                     }
                 },
                 {
-                    "title": "Mini Project: Todo CLI",
-                    "type": "assignment",
-                    "estimated_minutes": 60,
-                    "assignment": {
-                        "kind": "assignment",
-                        "title": "Build a Todo list CLI",
-                        "description": "Build a small command-line todo list application using Node.js.",
-                        "instructions": "Build a Node.js CLI that can add, list, complete, and delete todo items, persisting them to a local JSON file between runs.",
-                        "requirements": "- Runs with `node todo.js <command>`\n- Supports add/list/complete/delete\n- Persists state to disk\n- Includes a short README",
-                        "max_score": 100,
-                        "difficulty": "beginner",
-                        "estimated_minutes": 60
-                    }
+                    "title": "Events and Form Validation",
+                    "type": "text",
+                    "estimated_minutes": 12,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Events and Form Validation</h2><pre><code>const form = document.querySelector(\"form\");\n\nform.addEventListener(\"submit\", (event) =&gt; {\n  event.preventDefault();\n\n  const email = document.querySelector(\"#email\").value;\n  if (!email.includes(\"@\")) {\n    alert(\"Please enter a valid email address.\");\n    return;\n  }\n\n  console.log(\"Submitting:\", email);\n});</code></pre><p><code>event.preventDefault()</code> stops the browser's default full-page-reload form submission, so JavaScript can validate and handle the data itself — the foundation of every dynamic form you'll build going forward.</p>"
+                        },
+                        {
+                            "body": "<blockquote>Client-side validation like this is about user experience, not security — a determined user can always bypass JavaScript. Real applications validate again on the server, which you'll see in later courses on this platform.</blockquote>"
+                        }
+                    ]
                 },
                 {
-                    "title": "Capstone: Weather Dashboard",
+                    "title": "JavaScript Knowledge Check",
+                    "type": "quiz",
+                    "estimated_minutes": 12,
+                    "quiz": {
+                        "title": "JavaScript Knowledge Check",
+                        "description": "Covers variables, functions, arrays/objects, the DOM, and events.",
+                        "time_limit_minutes": 15,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which keyword declares a variable that cannot be reassigned?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "let", "is_correct": false },
+                                    { "text": "var", "is_correct": false },
+                                    { "text": "const", "is_correct": true },
+                                    { "text": "static", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these are JavaScript primitive types?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "string", "is_correct": true },
+                                    { "text": "boolean", "is_correct": true },
+                                    { "text": "number", "is_correct": true },
+                                    { "text": "Array", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "document.querySelector returns every matching element, not just the first one.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "short_answer",
+                                "prompt": "Which array method returns a new array containing only the elements that pass a test function?",
+                                "expected_answer": "filter",
+                                "points": 1
+                            },
+                            {
+                                "type": "short_answer",
+                                "prompt": "Which method call, run inside a form's submit handler, stops the browser's default full-page-reload submission?",
+                                "expected_answer": "event.preventDefault()",
+                                "points": 1
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Publishing Your Project",
+            "description": "Track your work with Git, deploy it to a real URL, and pull everything together into a capstone project.",
+            "lessons": [
+                {
+                    "title": "Version Control with Git & GitHub",
+                    "type": "text",
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Version Control with Git & GitHub</h2><p><strong>Git</strong> tracks the history of your project on your own machine; <strong>GitHub</strong> hosts a copy of that history online so you can back it up, share it, and deploy from it. The core workflow you'll use constantly:</p><pre><code>git init\ngit add .\ngit commit -m \"Initial commit\"\ngit remote add origin https://github.com/you/my-first-site.git\ngit push -u origin main</code></pre>"
+                        },
+                        {
+                            "body": "<h3>Key habits</h3><ul><li>Commit often, with a message that explains <em>why</em>, not just what changed.</li><li><code>git status</code> before every commit — know exactly what you're about to save.</li><li>A <code>README.md</code> at the root of your project explains what it is and how to run it — write one for every project from here on.</li></ul>"
+                        }
+                    ],
+                    "resources": [
+                        {
+                            "title": "GitHub's official Git handbook",
+                            "url": "https://guides.github.com/introduction/git-handbook/"
+                        },
+                        {
+                            "title": "Create a free GitHub account",
+                            "url": "https://github.com/join"
+                        }
+                    ]
+                },
+                {
+                    "title": "Deploying Your Site",
+                    "type": "video",
+                    "estimated_minutes": 15,
+                    "video": {
+                        "url": "https://www.youtube.com/watch?v=ChoS6ijTo4M",
+                        "duration_seconds": 660
+                    },
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Video notes</h2><p>This walkthrough pushes a static HTML/CSS/JS site to GitHub, then connects it to a free static hosting provider (GitHub Pages) so it's reachable at a real public URL within minutes.</p>"
+                        },
+                        {
+                            "body": "<h3>Key takeaways</h3><ul><li>Static hosting (no server-side code) is enough for everything you've built in this course so far.</li><li>Every push to your main branch can automatically redeploy the live site — there's no separate manual \"upload\" step once it's connected.</li><li>Keep secrets (API keys, passwords) out of anything you push to a public repository — treat every commit as public by default.</li></ul>"
+                        }
+                    ],
+                    "resources": [
+                        {
+                            "title": "GitHub Pages documentation",
+                            "url": "https://docs.github.com/en/pages"
+                        }
+                    ]
+                },
+                {
+                    "title": "Capstone: Personal Portfolio Website",
                     "type": "project",
-                    "estimated_minutes": 180,
+                    "estimated_minutes": 90,
                     "assignment": {
                         "kind": "project",
-                        "title": "Weather Dashboard",
-                        "description": "A capstone project that pulls together everything from this course into one deployed app.",
-                        "instructions": "Build a small web app that fetches current weather for a city the user searches for and displays it with a clean UI. Handle loading and error states.",
-                        "requirements": "- Vanilla JavaScript (no framework required)\n- Calls a public weather API\n- Handles the 'city not found' case gracefully\n- Deployed somewhere publicly reachable (a link in your submission)",
+                        "title": "Personal Portfolio Website",
+                        "description": "A capstone project that combines every skill from this course into one deployed, public website: semantic HTML, styled with CSS (including Flexbox and a media query), and made interactive with JavaScript.",
+                        "instructions": "Build a personal portfolio site with at least three sections:\n\n1. **About** — a short bio and a photo (with meaningful alt text).\n2. **Projects** — a card for each project you've built in this course (recipe page, to-do list, etc.), each with a title, short description, and a link.\n3. **Contact** — a form with at least name, email, and message fields, validated with JavaScript before showing a \"Thanks, I'll be in touch\" confirmation message (no real backend needed — this is front-end only).\n\nUse Flexbox for at least one layout section, and at least one media query so the page is usable on both mobile and desktop widths. Push the finished project to a public GitHub repository and deploy it with GitHub Pages (or any static host of your choice).",
+                        "requirements": "- Semantic HTML throughout (header/nav/main/footer, correct heading hierarchy)\n- A linked external stylesheet using Flexbox and at least one media query\n- A working, validated contact form using JavaScript event handling\n- Pushed to a public GitHub repository with a README\n- Deployed to a public URL\n- Submission includes both the GitHub repository link and the live site link",
                         "max_score": 100,
                         "difficulty": "intermediate",
-                        "estimated_minutes": 180
+                        "estimated_minutes": 90
                     }
+                },
+                {
+                    "title": "Course Wrap-Up & Next Steps",
+                    "type": "text",
+                    "estimated_minutes": 8,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Course Wrap-Up & Next Steps</h2><p>You've gone from an empty folder to a deployed, interactive website — structured with semantic HTML, styled with a responsive Flexbox layout, and brought to life with JavaScript. That's the same core toolkit every professional front-end developer uses daily.</p><h3>Where to go from here</h3><ul><li>Revisit the capstone project and polish one section further — real portfolios are never \"finished,\" they're iterated on.</li><li>Submit your portfolio link to the course-wide <strong>Portfolio Review & Mentor Feedback</strong> assignment for individual feedback.</li><li>Look for this platform's next courses on JavaScript frameworks and back-end development — everything you just learned is the foundation for both.</li></ul>"
+                        },
+                        {
+                            "body": "<blockquote>Keep building. The fastest way to get better at web development is to keep shipping small, real projects — not to wait until you feel ready.</blockquote>"
+                        }
+                    ]
                 }
             ]
         }
     ],
     "quizzes": [
         {
-            "title": "Final Assessment",
-            "description": "A cumulative check across the whole course, independent of any single lesson.",
-            "time_limit_minutes": 20,
-            "passing_score_percentage": 75,
+            "title": "Final Certification Exam",
+            "description": "A cumulative exam across HTML, CSS, and JavaScript — independent of any single lesson, covering the whole course.",
+            "time_limit_minutes": 30,
+            "passing_score_percentage": 80,
             "max_attempts": 2,
-            "shuffle_questions": false,
+            "shuffle_questions": true,
             "questions": [
                 {
                     "type": "multiple_choice",
-                    "prompt": "What does the `await` keyword do inside an `async` function?",
+                    "prompt": "Which HTML element is the correct choice for the primary navigation links of a site?",
+                    "points": 1,
+                    "options": [
+                        { "text": "<nav>", "is_correct": true },
+                        { "text": "<div class=\"nav\">", "is_correct": false },
+                        { "text": "<links>", "is_correct": false },
+                        { "text": "<menu-bar>", "is_correct": false }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "In the CSS box model, which property adds space OUTSIDE an element's border, between it and its neighbors?",
+                    "points": 1,
+                    "options": [
+                        { "text": "padding", "is_correct": false },
+                        { "text": "margin", "is_correct": true },
+                        { "text": "border-width", "is_correct": false },
+                        { "text": "gap", "is_correct": false }
+                    ]
+                },
+                {
+                    "type": "multiple_select",
+                    "prompt": "Which of the following are valid ways to select an element with CSS?",
                     "points": 2,
                     "options": [
-                        { "text": "Pauses execution until the Promise settles", "is_correct": true },
-                        { "text": "Converts a function into a generator", "is_correct": false },
-                        { "text": "Runs the expression on a separate thread", "is_correct": false },
-                        { "text": "Blocks the entire browser tab permanently", "is_correct": false }
+                        { "text": "By tag name, e.g. p", "is_correct": true },
+                        { "text": "By class, e.g. .card", "is_correct": true },
+                        { "text": "By ID, e.g. #main-nav", "is_correct": true },
+                        { "text": "By file extension, e.g. .html", "is_correct": false }
                     ]
                 },
                 {
                     "type": "true_false",
-                    "prompt": "A JavaScript Promise can settle more than once.",
+                    "prompt": "JavaScript's === operator checks both type and value, unlike ==.",
                     "points": 1,
                     "options": [
-                        { "text": "True", "is_correct": false },
-                        { "text": "False", "is_correct": true }
+                        { "text": "True", "is_correct": true },
+                        { "text": "False", "is_correct": false }
                     ]
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "What is the browser API called that lets JavaScript read and modify the structure of an HTML page?",
+                    "expected_answer": "DOM",
+                    "points": 1
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "What free GitHub feature was used in this course to deploy a static site to a public URL?",
+                    "expected_answer": "GitHub Pages",
+                    "points": 1
                 }
             ]
         }
@@ -217,10 +706,10 @@
     "assignments": [
         {
             "kind": "assignment",
-            "title": "Portfolio Review",
-            "description": "Submit a link to your public GitHub profile containing the work from this course.",
-            "instructions": "Push your Todo CLI and Weather Dashboard projects to public GitHub repositories and submit the profile link.",
-            "requirements": "- Both projects pushed to GitHub\n- Each repo has a README",
+            "title": "Portfolio Review & Mentor Feedback",
+            "description": "Submit your deployed capstone portfolio for individual review — separate from automatic grading, this is read by a real mentor.",
+            "instructions": "Submit the GitHub repository link and the live deployed URL for the portfolio you built in the capstone project. A mentor will review your HTML structure, CSS layout choices, and JavaScript form handling, and leave written feedback.",
+            "requirements": "- A public GitHub repository link\n- A live, publicly reachable deployed URL\n- The site loads without console errors",
             "max_score": 20,
             "difficulty": "beginner",
             "estimated_minutes": 20
@@ -228,16 +717,15 @@
     ],
     "code_exercises": [
         {
-            "title": "Warm-up: FizzBuzz",
-            "description": "The classic warm-up exercise, made available course-wide rather than tied to a single lesson.",
+            "title": "Warm-up Challenge: Palindrome Checker",
+            "description": "A short, self-contained logic exercise made available course-wide rather than tied to a single lesson — good extra practice with strings and control flow after Module 4.",
             "language": "javascript",
-            "starter_code": "function fizzbuzz(n) {\n  // return 'Fizz', 'Buzz', 'FizzBuzz', or the number as a string\n}\n",
-            "solution_code": "function fizzbuzz(n) {\n  if (n % 15 === 0) return 'FizzBuzz';\n  if (n % 3 === 0) return 'Fizz';\n  if (n % 5 === 0) return 'Buzz';\n  return String(n);\n}\n",
+            "starter_code": "function isPalindrome(text) {\n  // return true if `text` reads the same forwards and backwards,\n  // ignoring case and spaces\n}\n",
+            "solution_code": "function isPalindrome(text) {\n  const normalized = text.toLowerCase().replace(/\\s/g, '');\n  return normalized === normalized.split('').reverse().join('');\n}\n",
             "test_cases": [
-                { "stdin": "3", "expected_stdout": "Fizz" },
-                { "stdin": "5", "expected_stdout": "Buzz" },
-                { "stdin": "15", "expected_stdout": "FizzBuzz" },
-                { "stdin": "7", "expected_stdout": "7" }
+                { "stdin": "\"racecar\"", "expected_stdout": "true" },
+                { "stdin": "\"Was it a car or a cat I saw\"", "expected_stdout": "true" },
+                { "stdin": "\"hello\"", "expected_stdout": "false" }
             ],
             "time_limit_seconds": 5,
             "memory_limit_mb": 64

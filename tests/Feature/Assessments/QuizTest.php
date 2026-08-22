@@ -72,3 +72,70 @@ test('an enrolled user can take a quiz over HTTP', function () {
         ->post(route('quizzes.submit', $quiz), ['answers' => $answers])
         ->assertRedirect(route('quizzes.show', $quiz));
 });
+
+test('revisiting the quiz page after submitting shows the result instead of a blank new attempt', function () {
+    $user = User::factory()->learner()->create();
+    $course = Course::factory()->create();
+    app(EnrollUserInCourse::class)->handle($user, $course);
+    $quiz = makeQuizWithQuestions($course);
+    $quiz->update(['max_attempts' => 3]);
+
+    $answers = $quiz->questions->mapWithKeys(fn ($q) => [
+        $q->id => $q->options->where('is_correct', true)->first()->id,
+    ])->all();
+
+    // Visiting the quiz page is what actually starts the attempt — matches
+    // the real learner flow of opening the quiz before answering it.
+    $this->actingAs($user)->get(route('quizzes.show', $quiz));
+    $this->actingAs($user)->post(route('quizzes.submit', $quiz), ['answers' => $answers]);
+
+    // The bug: show() unconditionally called StartQuizAttempt, which
+    // silently created attempt #2 and rendered a blank quiz form here
+    // instead of the result of attempt #1 that was just submitted.
+    // (QUEUE_CONNECTION=sync in testing, so grading has already finished
+    // by the time this request runs — the result page reads "Passed!"
+    // rather than "Grading in progress".)
+    $this->actingAs($user)
+        ->get(route('quizzes.show', $quiz))
+        ->assertOk()
+        ->assertSee('Passed!')
+        ->assertDontSee('Submit quiz');
+
+    expect($quiz->attempts()->where('user_id', $user->id)->count())->toBe(1);
+});
+
+test('a learner can explicitly retake a quiz that allows more attempts', function () {
+    $user = User::factory()->learner()->create();
+    $course = Course::factory()->create();
+    app(EnrollUserInCourse::class)->handle($user, $course);
+    $quiz = makeQuizWithQuestions($course);
+    $quiz->update(['max_attempts' => 3]);
+
+    $attempt = app(StartQuizAttempt::class)->handle($user, $quiz);
+    app(SubmitQuizAttempt::class)->handle($attempt, []);
+
+    $this->actingAs($user)
+        ->get(route('quizzes.show', $quiz).'?retake=1')
+        ->assertOk()
+        ->assertSee('Submit quiz');
+
+    expect($quiz->attempts()->where('user_id', $user->id)->count())->toBe(2);
+});
+
+test('the result page offers no retake link once max_attempts is exhausted', function () {
+    $user = User::factory()->learner()->create();
+    $course = Course::factory()->create();
+    app(EnrollUserInCourse::class)->handle($user, $course);
+    $quiz = makeQuizWithQuestions($course);
+    $quiz->update(['max_attempts' => 1]);
+
+    $attempt = app(StartQuizAttempt::class)->handle($user, $quiz);
+    app(SubmitQuizAttempt::class)->handle($attempt, []);
+
+    $this->actingAs($user)
+        ->get(route('quizzes.show', $quiz))
+        ->assertOk()
+        ->assertDontSee('Retake quiz');
+
+    expect($quiz->attempts()->where('user_id', $user->id)->count())->toBe(1);
+});

@@ -10,6 +10,11 @@
             <p class="text-body-md text-on-surface-variant">Refresh in a moment — your result will appear here shortly.</p>
         @endif
 
-        <a href="{{ route('courses.show', $quiz->course->slug) }}" class="inline-block px-6 py-3 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Back to course</a>
+        <div class="flex items-center justify-center gap-3">
+            <a href="{{ route('courses.show', $quiz->course->slug) }}" class="inline-block px-6 py-3 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Back to course</a>
+            @if ($canRetake ?? false)
+                <a href="{{ route('quizzes.show', $quiz) }}?retake=1" class="inline-block px-6 py-3 border border-outline-variant text-on-background rounded font-label-caps text-label-caps uppercase hover:bg-surface-container-highest transition-colors">Retake quiz</a>
+            @endif
+        </div>
     </div>
 </x-layouts.app>

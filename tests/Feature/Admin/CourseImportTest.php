@@ -19,51 +19,69 @@ test('an administrator can import a full course from the shipped sample file', f
         'course_file' => $file,
     ]);
 
-    $course = Course::where('title', 'Full-Stack JavaScript: From Fundamentals to Deployment')->first();
+    $course = Course::where('title', 'Introduction to Web Development')->first();
 
     expect($course)->not->toBeNull()
         ->and($course->created_by)->toBe($admin->id)
         ->and($course->status->value)->toBe('published')
         ->and($course->level->value)->toBe('beginner')
         ->and($course->is_free)->toBeFalse()
-        ->and($course->price_cents)->toBe(1500000)
+        ->and($course->price_cents)->toBe(1200000)
         ->and($course->category?->name)->toBe('Web Development')
         ->and($course->track?->title)->toBe('Full-Stack Web Development')
-        ->and($course->tags()->pluck('name')->all())->toContain('javascript');
+        ->and($course->tags()->pluck('name')->all())->toContain('html');
 
     $response->assertRedirect(route('admin.courses.builder', $course->slug));
 
-    expect($course->modules()->count())->toBe(2);
+    expect($course->modules()->count())->toBe(5);
 
     $firstModule = $course->modules()->orderBy('order')->first();
-    expect($firstModule->lessons()->count())->toBe(5);
+    expect($firstModule->title)->toBe('Getting Started with the Web')
+        ->and($firstModule->lessons()->count())->toBe(4);
 
     $textLesson = $firstModule->lessons()->where('type', 'text')->first();
     expect($textLesson->is_preview)->toBeTrue()
         ->and($textLesson->contentBlocks()->count())->toBe(2);
 
-    $videoLesson = $firstModule->lessons()->where('type', 'video')->where('title', 'Variables and Types')->first();
+    // Video lessons carry their own written content_blocks alongside the
+    // video itself, not just a bare video with nothing else.
+    $videoLesson = $firstModule->lessons()->where('type', 'video')->with('video')->first();
     expect($videoLesson->video)->not->toBeNull()
-        ->and($videoLesson->video->provider)->toBe('youtube');
-
-    $resourceLesson = $firstModule->lessons()->where('type', 'resource')->first();
-    expect($resourceLesson->resources()->count())->toBe(2);
+        ->and($videoLesson->video->provider)->toBe('youtube')
+        ->and($videoLesson->contentBlocks()->count())->toBeGreaterThan(0);
 
     $quizLesson = $firstModule->lessons()->where('type', 'quiz')->first();
     $quiz = $quizLesson->quiz;
     expect($quiz)->not->toBeNull()
-        ->and($quiz->questions()->count())->toBe(4);
+        ->and($quiz->questions()->count())->toBe(3);
 
     $mcQuestion = $quiz->questions()->where('type', 'multiple_choice')->first();
     expect($mcQuestion->options()->where('is_correct', true)->count())->toBe(1);
 
-    $secondModule = $course->modules()->orderBy('order')->skip(1)->first();
-    $codeLesson = $secondModule->lessons()->where('type', 'code')->first();
-    expect(CodeExercise::where('lesson_id', $codeLesson->id)->exists())->toBeTrue();
+    $cssModule = $course->modules()->where('title', 'Styling with CSS')->first();
+    $assignmentLesson = $cssModule->lessons()->where('type', 'assignment')->first();
+    $assignment = Assignment::where('lesson_id', $assignmentLesson->id)->first();
+    expect($assignment)->not->toBeNull()
+        ->and($assignment->kind->value)->toBe('assignment');
 
-    $projectLesson = $secondModule->lessons()->where('type', 'project')->first();
+    $jsModule = $course->modules()->where('title', 'JavaScript Essentials')->first();
+    $codeLesson = $jsModule->lessons()->where('type', 'code')->first();
+    expect(CodeExercise::where('lesson_id', $codeLesson->id)->exists())->toBeTrue()
+        ->and($codeLesson->contentBlocks()->count())->toBeGreaterThan(0);
+
+    $publishingModule = $course->modules()->where('title', 'Publishing Your Project')->first();
+    $projectLesson = $publishingModule->lessons()->where('type', 'project')->first();
     $project = Assignment::where('lesson_id', $projectLesson->id)->first();
     expect($project->kind->value)->toBe('project');
+
+    // Every video lesson across the whole course has supplementary
+    // written content, not just a bare embed.
+    $videoLessons = $course->lessons()->where('type', 'video')->with('video')->get();
+    expect($videoLessons)->not->toBeEmpty();
+    foreach ($videoLessons as $lesson) {
+        expect($lesson->video)->not->toBeNull()
+            ->and($lesson->contentBlocks()->count())->toBeGreaterThan(0);
+    }
 
     // Course-wide quiz/assignment/code exercise (no lesson_id) are also created.
     expect(Quiz::where('course_id', $course->id)->whereNull('lesson_id')->exists())->toBeTrue()
@@ -95,7 +113,7 @@ test('an administrator can attach a thumbnail while importing a course', functio
         'thumbnail' => UploadedFile::fake()->image('cover.jpg'),
     ])->assertRedirect();
 
-    $course = Course::where('title', 'Full-Stack JavaScript: From Fundamentals to Deployment')->firstOrFail();
+    $course = Course::where('title', 'Introduction to Web Development')->firstOrFail();
 
     expect($course->thumbnail_path)->not->toBeNull();
 });
