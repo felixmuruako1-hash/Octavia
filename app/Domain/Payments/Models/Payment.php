@@ -16,7 +16,7 @@ class Payment extends Model
 
     protected $fillable = [
         'user_id', 'payable_type', 'payable_id', 'reference', 'amount_cents', 'currency',
-        'status', 'gateway', 'gateway_response', 'paid_at',
+        'status', 'gateway', 'gateway_response', 'paid_at', 'confirmed_by', 'manually_confirmed_at',
     ];
 
     protected function casts(): array
@@ -25,6 +25,7 @@ class Payment extends Model
             'status' => PaymentStatus::class,
             'gateway_response' => 'array',
             'paid_at' => 'datetime',
+            'manually_confirmed_at' => 'datetime',
         ];
     }
 
@@ -36,5 +37,10 @@ class Payment extends Model
     public function payable(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    public function confirmedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'confirmed_by');
     }
 }

@@ -52,6 +52,7 @@ Route::middleware(['auth', 'verified', 'role:administrator'])->prefix('admin')->
     Route::get('/mentorship', [AdminMentorshipController::class, 'index'])->name('mentorship.index');
 
     Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');
+    Route::post('/payments/{payment:ulid}/confirm', [AdminPaymentController::class, 'confirm'])->name('payments.confirm');
 
     Route::get('/subscription-plans', [AdminSubscriptionPlanController::class, 'index'])->name('subscription-plans.index');
     Route::get('/subscription-plans/{plan:interval}/edit', [AdminSubscriptionPlanController::class, 'edit'])->name('subscription-plans.edit');
