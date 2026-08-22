@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminAnalyticsController;
 use App\Http\Controllers\Admin\AdminCourseCategoryController;
 use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\AdminCourseImportController;
 use App\Http\Controllers\Admin\AdminLessonController;
 use App\Http\Controllers\Admin\AdminMentorshipController;
 use App\Http\Controllers\Admin\AdminPaymentController;
@@ -24,6 +25,8 @@ Route::middleware(['auth', 'verified', 'role:administrator'])->prefix('admin')->
     Route::get('/courses', [AdminCourseController::class, 'index'])->name('courses.index');
     Route::get('/courses/create', [AdminCourseController::class, 'create'])->name('courses.create');
     Route::post('/courses', [AdminCourseController::class, 'store'])->name('courses.store');
+    Route::get('/courses/import', [AdminCourseImportController::class, 'create'])->name('courses.import.create');
+    Route::post('/courses/import', [AdminCourseImportController::class, 'store'])->name('courses.import.store');
     Route::get('/courses/{course:slug}/edit', [AdminCourseController::class, 'edit'])->name('courses.edit');
     Route::put('/courses/{course:slug}', [AdminCourseController::class, 'update'])->name('courses.update');
     Route::put('/courses/{course:slug}/status', [AdminCourseController::class, 'updateStatus'])->name('courses.status');

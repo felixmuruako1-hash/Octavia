@@ -56,5 +56,11 @@
         </p>
     @endif
 
+    @if (session('status') === 'course-imported')
+        <p class="flex items-center gap-2 text-body-sm text-primary bg-primary-container/10 border border-primary/20 rounded-lg px-4 py-3">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span> Course imported from file — review the modules, lessons, quizzes, and assignments below, then publish from the status menu above when ready.
+        </p>
+    @endif
+
     <livewire:admin.course-builder :course="$course" />
 </x-layouts.app>

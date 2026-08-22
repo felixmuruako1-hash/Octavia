@@ -1,7 +1,10 @@
 <x-layouts.app :title="'Courses'">
     <header class="flex items-center justify-between gap-4">
         <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-background">Courses</h1>
-        <a href="{{ route('admin.courses.create') }}" class="px-6 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Add course</a>
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.courses.import.create') }}" class="px-6 py-2 border border-outline-variant text-on-background rounded font-label-caps text-label-caps uppercase hover:bg-surface-container-highest transition-colors">Import course</a>
+            <a href="{{ route('admin.courses.create') }}" class="px-6 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors">Add course</a>
+        </div>
     </header>
 
     <div class="bg-surface-container border border-outline-variant rounded-xl overflow-x-auto">

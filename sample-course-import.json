@@ -1,0 +1,246 @@
+{
+    "course": {
+        "title": "Full-Stack JavaScript: From Fundamentals to Deployment",
+        "subtitle": "Learn modern JavaScript by building real, working software",
+        "description": "A mastery-focused path through core JavaScript, asynchronous programming, and shipping a finished project. Every module pairs short lessons with hands-on practice — quizzes to check understanding, a code exercise to apply it, and a project to prove it.",
+        "category": "Web Development",
+        "track": "Full-Stack Web Development",
+        "level": "beginner",
+        "status": "published",
+        "is_free": false,
+        "price_cents": 1500000,
+        "currency": "NGN",
+        "excluded_from_subscription": false,
+        "estimated_minutes": 480,
+        "tags": ["javascript", "web-development", "beginner-friendly"],
+        "prerequisites": []
+    },
+    "modules": [
+        {
+            "title": "JavaScript Fundamentals",
+            "description": "The core language: values, variables, control flow, and how the browser runs your code.",
+            "lessons": [
+                {
+                    "title": "Why JavaScript",
+                    "type": "text",
+                    "is_preview": true,
+                    "estimated_minutes": 8,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why JavaScript</h2><p>JavaScript is the only language that runs natively in every web browser, which makes it the backbone of the interactive web. In this course you'll go from core syntax to a deployed project.</p><ul><li>Runs in the browser and on the server (Node.js)</li><li>One of the most in-demand languages for web roles</li><li>A huge ecosystem of frameworks and tools</li></ul>"
+                        },
+                        {
+                            "body": "<blockquote>By the end of this course you will have written, tested, and shipped real JavaScript — not just read about it.</blockquote>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Variables and Types",
+                    "type": "video",
+                    "estimated_minutes": 15,
+                    "video": {
+                        "url": "https://www.youtube.com/watch?v=W6NZfCO5SIk",
+                        "duration_seconds": 900
+                    }
+                },
+                {
+                    "title": "Control Flow Walkthrough",
+                    "type": "video",
+                    "estimated_minutes": 12,
+                    "video": {
+                        "url": "https://cdn.example.com/videos/control-flow-walkthrough.mp4",
+                        "duration_seconds": 720
+                    }
+                },
+                {
+                    "title": "Reference Sheets",
+                    "type": "resource",
+                    "estimated_minutes": 5,
+                    "resources": [
+                        {
+                            "title": "MDN: JavaScript Guide",
+                            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+                        },
+                        {
+                            "title": "Operator Precedence Cheat Sheet",
+                            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence"
+                        }
+                    ]
+                },
+                {
+                    "title": "Fundamentals Check",
+                    "type": "quiz",
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Fundamentals Check",
+                        "description": "A short knowledge check on variables, types, and control flow.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which keyword declares a block-scoped variable that can be reassigned?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "var", "is_correct": false },
+                                    { "text": "let", "is_correct": true },
+                                    { "text": "const", "is_correct": false },
+                                    { "text": "def", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of the following are primitive types in JavaScript?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "string", "is_correct": true },
+                                    { "text": "boolean", "is_correct": true },
+                                    { "text": "Array", "is_correct": false },
+                                    { "text": "symbol", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "In JavaScript, `NaN === NaN` evaluates to `true`.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "short_answer",
+                                "prompt": "Name the array method that creates a new array by transforming every element.",
+                                "expected_answer": "map",
+                                "points": 1
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Functions, Async Code, and a Capstone",
+            "description": "Apply the fundamentals: write functions that operate on data, work with asynchronous code, and ship two graded pieces of work.",
+            "lessons": [
+                {
+                    "title": "Practice: Array Methods",
+                    "type": "code",
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h3>Array methods in practice</h3><p>Use <code>map</code>, <code>filter</code>, and <code>reduce</code> to solve the exercise below. Your function receives an array of numbers and must return the sum of the squares of the even numbers.</p>"
+                        }
+                    ],
+                    "code_exercise": {
+                        "title": "Sum of squares of even numbers",
+                        "description": "Write a function `sumOfSquaresOfEvens(numbers)` that returns the sum of the squares of the even numbers in the input array.",
+                        "language": "javascript",
+                        "starter_code": "function sumOfSquaresOfEvens(numbers) {\n  // your code here\n}\n",
+                        "solution_code": "function sumOfSquaresOfEvens(numbers) {\n  return numbers.filter(n => n % 2 === 0).reduce((sum, n) => sum + n * n, 0);\n}\n",
+                        "test_cases": [
+                            { "stdin": "[1,2,3,4]", "expected_stdout": "20" },
+                            { "stdin": "[5,7,9]", "expected_stdout": "0" },
+                            { "stdin": "[2,4,6]", "expected_stdout": "56" }
+                        ],
+                        "time_limit_seconds": 5,
+                        "memory_limit_mb": 128
+                    }
+                },
+                {
+                    "title": "Mini Project: Todo CLI",
+                    "type": "assignment",
+                    "estimated_minutes": 60,
+                    "assignment": {
+                        "kind": "assignment",
+                        "title": "Build a Todo list CLI",
+                        "description": "Build a small command-line todo list application using Node.js.",
+                        "instructions": "Build a Node.js CLI that can add, list, complete, and delete todo items, persisting them to a local JSON file between runs.",
+                        "requirements": "- Runs with `node todo.js <command>`\n- Supports add/list/complete/delete\n- Persists state to disk\n- Includes a short README",
+                        "max_score": 100,
+                        "difficulty": "beginner",
+                        "estimated_minutes": 60
+                    }
+                },
+                {
+                    "title": "Capstone: Weather Dashboard",
+                    "type": "project",
+                    "estimated_minutes": 180,
+                    "assignment": {
+                        "kind": "project",
+                        "title": "Weather Dashboard",
+                        "description": "A capstone project that pulls together everything from this course into one deployed app.",
+                        "instructions": "Build a small web app that fetches current weather for a city the user searches for and displays it with a clean UI. Handle loading and error states.",
+                        "requirements": "- Vanilla JavaScript (no framework required)\n- Calls a public weather API\n- Handles the 'city not found' case gracefully\n- Deployed somewhere publicly reachable (a link in your submission)",
+                        "max_score": 100,
+                        "difficulty": "intermediate",
+                        "estimated_minutes": 180
+                    }
+                }
+            ]
+        }
+    ],
+    "quizzes": [
+        {
+            "title": "Final Assessment",
+            "description": "A cumulative check across the whole course, independent of any single lesson.",
+            "time_limit_minutes": 20,
+            "passing_score_percentage": 75,
+            "max_attempts": 2,
+            "shuffle_questions": false,
+            "questions": [
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does the `await` keyword do inside an `async` function?",
+                    "points": 2,
+                    "options": [
+                        { "text": "Pauses execution until the Promise settles", "is_correct": true },
+                        { "text": "Converts a function into a generator", "is_correct": false },
+                        { "text": "Runs the expression on a separate thread", "is_correct": false },
+                        { "text": "Blocks the entire browser tab permanently", "is_correct": false }
+                    ]
+                },
+                {
+                    "type": "true_false",
+                    "prompt": "A JavaScript Promise can settle more than once.",
+                    "points": 1,
+                    "options": [
+                        { "text": "True", "is_correct": false },
+                        { "text": "False", "is_correct": true }
+                    ]
+                }
+            ]
+        }
+    ],
+    "assignments": [
+        {
+            "kind": "assignment",
+            "title": "Portfolio Review",
+            "description": "Submit a link to your public GitHub profile containing the work from this course.",
+            "instructions": "Push your Todo CLI and Weather Dashboard projects to public GitHub repositories and submit the profile link.",
+            "requirements": "- Both projects pushed to GitHub\n- Each repo has a README",
+            "max_score": 20,
+            "difficulty": "beginner",
+            "estimated_minutes": 20
+        }
+    ],
+    "code_exercises": [
+        {
+            "title": "Warm-up: FizzBuzz",
+            "description": "The classic warm-up exercise, made available course-wide rather than tied to a single lesson.",
+            "language": "javascript",
+            "starter_code": "function fizzbuzz(n) {\n  // return 'Fizz', 'Buzz', 'FizzBuzz', or the number as a string\n}\n",
+            "solution_code": "function fizzbuzz(n) {\n  if (n % 15 === 0) return 'FizzBuzz';\n  if (n % 3 === 0) return 'Fizz';\n  if (n % 5 === 0) return 'Buzz';\n  return String(n);\n}\n",
+            "test_cases": [
+                { "stdin": "3", "expected_stdout": "Fizz" },
+                { "stdin": "5", "expected_stdout": "Buzz" },
+                { "stdin": "15", "expected_stdout": "FizzBuzz" },
+                { "stdin": "7", "expected_stdout": "7" }
+            ],
+            "time_limit_seconds": 5,
+            "memory_limit_mb": 64
+        }
+    ]
+}
