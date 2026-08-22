@@ -1,8 +1,8 @@
 <x-layouts.app :title="$lesson->title">
     <div
         x-data="{
-            syllabusOpen: (localStorage.getItem('octavia-lesson-syllabus-open') ?? 'true') === 'true',
-            mentorOpen: (localStorage.getItem('octavia-lesson-mentor-open') ?? 'true') === 'true',
+            syllabusOpen: (localStorage.getItem('octavia-lesson-syllabus-open') ?? 'false') === 'true',
+            mentorOpen: (localStorage.getItem('octavia-lesson-mentor-open') ?? 'false') === 'true',
             init() {
                 this.$watch('syllabusOpen', (value) => localStorage.setItem('octavia-lesson-syllabus-open', value));
                 this.$watch('mentorOpen', (value) => localStorage.setItem('octavia-lesson-mentor-open', value));
