@@ -222,62 +222,65 @@
 }
 
 /*
- * Light palette — Confident Green primary, White/near-white neutrals, per
- * the green-and-white brand direction. The primary-fixed/secondary-fixed/
+ * Light palette — "Kinetic Credibility" (see cohort/DESIGN.md): a refined
+ * pass on the green-and-white direction, generated for the Cohort 1
+ * landing page in Stitch and adopted here as the site-wide light palette
+ * so the rest of the app matches it exactly rather than running a
+ * slightly-different green next to it. The primary-fixed/secondary-fixed/
  * tertiary-fixed family is intentionally identical to the dark palette
  * above — "fixed" roles are meant to stay constant across themes (e.g.
  * brand chips that must not invert).
  */
 [data-theme='light'] {
-    --octavia-surface: #ffffff;
-    --octavia-surface-dim: #dde8dd;
-    --octavia-surface-bright: #ffffff;
+    --octavia-surface: #f8f9ff;
+    --octavia-surface-dim: #ccdbf3;
+    --octavia-surface-bright: #f8f9ff;
     --octavia-surface-container-lowest: #ffffff;
-    --octavia-surface-container-low: #f3f8f3;
-    --octavia-surface-container: #edf5ed;
-    --octavia-surface-container-high: #e7f0e7;
-    --octavia-surface-container-highest: #dce8dc;
-    --octavia-on-surface: #14201a;
-    --octavia-on-surface-variant: #3d4a3f;
-    --octavia-inverse-surface: #29372c;
-    --octavia-inverse-on-surface: #f0faf1;
-    --octavia-outline: #6c7a6e;
-    --octavia-outline-variant: #bccbbe;
-    --octavia-surface-tint: #1a8f4c;
-    --octavia-primary: #1a8f4c;
+    --octavia-surface-container-low: #eff4ff;
+    --octavia-surface-container: #e6eeff;
+    --octavia-surface-container-high: #dce9ff;
+    --octavia-surface-container-highest: #d5e3fc;
+    --octavia-on-surface: #0d1c2e;
+    --octavia-on-surface-variant: #3e4a3f;
+    --octavia-inverse-surface: #233144;
+    --octavia-inverse-on-surface: #eaf1ff;
+    --octavia-outline: #6e7a6e;
+    --octavia-outline-variant: #bdcabc;
+    --octavia-surface-tint: #006d36;
+    --octavia-primary: #006a34;
     --octavia-on-primary: #ffffff;
-    --octavia-primary-container: #c3f2cf;
-    --octavia-on-primary-container: #00210f;
-    --octavia-inverse-primary: #7fdb9e;
-    --octavia-secondary: #4c6350;
+    --octavia-primary-container: #068644;
+    --octavia-on-primary-container: #f6fff3;
+    --octavia-inverse-primary: #71dc90;
+    --octavia-secondary: #3f674a;
     --octavia-on-secondary: #ffffff;
-    --octavia-secondary-container: #cee9d1;
-    --octavia-on-secondary-container: #0a1f0f;
-    --octavia-tertiary: #3d6a60;
+    --octavia-secondary-container: #beebc6;
+    --octavia-on-secondary-container: #436b4f;
+    --octavia-tertiary: #545c72;
     --octavia-on-tertiary: #ffffff;
-    --octavia-tertiary-container: #bfece1;
-    --octavia-on-tertiary-container: #00201a;
+    --octavia-tertiary-container: #6c748b;
+    --octavia-on-tertiary-container: #fefcff;
     --octavia-error: #ba1a1a;
     --octavia-on-error: #ffffff;
     --octavia-error-container: #ffdad6;
-    --octavia-on-error-container: #410002;
-    --octavia-primary-fixed: #c3f2cf;
-    --octavia-primary-fixed-dim: #7fdb9e;
-    --octavia-on-primary-fixed: #00210f;
-    --octavia-on-primary-fixed-variant: #0c5b30;
-    --octavia-secondary-fixed: #d3e5d5;
-    --octavia-secondary-fixed-dim: #b7ccbb;
-    --octavia-on-secondary-fixed: #101f13;
-    --octavia-on-secondary-fixed-variant: #3a4c3c;
-    --octavia-tertiary-fixed: #c0ece3;
-    --octavia-tertiary-fixed-dim: #a4d0c8;
-    --octavia-on-tertiary-fixed: #002019;
-    --octavia-on-tertiary-fixed-variant: #1f4f46;
-    --octavia-background: #ffffff;
-    --octavia-on-background: #14201a;
-    --octavia-surface-variant: #dce8dc;
+    --octavia-on-error-container: #93000a;
+    --octavia-primary-fixed: #8ef9aa;
+    --octavia-primary-fixed-dim: #71dc90;
+    --octavia-on-primary-fixed: #00210c;
+    --octavia-on-primary-fixed-variant: #005227;
+    --octavia-secondary-fixed: #c0edc9;
+    --octavia-secondary-fixed-dim: #a5d1ae;
+    --octavia-on-secondary-fixed: #00210e;
+    --octavia-on-secondary-fixed-variant: #274f34;
+    --octavia-tertiary-fixed: #dae2fd;
+    --octavia-tertiary-fixed-dim: #bec6e0;
+    --octavia-on-tertiary-fixed: #131b2e;
+    --octavia-on-tertiary-fixed-variant: #3f465c;
+    --octavia-background: #f8f9ff;
+    --octavia-on-background: #0d1c2e;
+    --octavia-surface-variant: #d5e3fc;
 
-    --octavia-glass-bg: rgba(255, 255, 255, 0.6);
+    --octavia-glass-bg: rgba(248, 249, 255, 0.7);
 }
 
 @layer base {
@@ -308,10 +311,10 @@
     }
 
     [data-theme='light'] .glow-btn {
-        box-shadow: 0 0 16px rgba(26, 143, 76, 0.25);
+        box-shadow: 0 0 16px rgba(0, 106, 52, 0.25);
     }
     [data-theme='light'] .glow-btn:hover {
-        box-shadow: 0 0 24px rgba(26, 143, 76, 0.35);
+        box-shadow: 0 0 24px rgba(0, 106, 52, 0.35);
     }
 
     .step-glow {
