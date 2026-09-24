@@ -1,0 +1,1337 @@
+{
+  "course": {
+    "title": "Frontend Forge: Build Websites & Apps People Love",
+    "subtitle": "A 6-week, beginner-friendly path from zero to shipped: HTML, CSS, JavaScript, Git, APIs, and real projects.",
+    "description": "Frontend Forge takes you from complete beginner to confident builder in six weeks. You will learn how the web actually works, write semantic and accessible HTML, style fully responsive layouts with Flexbox and Grid, and bring pages to life with JavaScript and real APIs. Along the way you will adopt a professional Git and GitHub workflow and learn how to use AI coding tools quickly without switching off your own judgment. By the end you will have published a portfolio site, a responsive business website, and an interactive JavaScript app that you built and deployed yourself.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 582,
+    "tags": [
+      "html",
+      "css",
+      "javascript",
+      "web-development",
+      "frontend",
+      "cohort"
+    ],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Week 1: How the Web Works & Your First Web Page",
+      "description": "Understand what actually happens between a browser and a server, set up a real developer workflow, and write your first semantic, accessible HTML page.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "How the Internet and the Web Actually Work",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>From a Click to a Page on Your Screen</h2><p>Every time you type a web address and hit enter, a small miracle of engineering happens in a fraction of a second. Your browser needs to find the right computer somewhere on the planet, ask it for a specific file, and display the answer. Understanding this journey is the single most useful mental model you can build in your first week, because everything else you learn about frontend development sits on top of it.</p><p>The web runs on a <strong>client-server model</strong>. Your laptop or phone is the <em>client</em>: it makes requests. Somewhere else, a <em>server</em> is a computer that stays switched on, waiting to answer those requests. When you visit a site, your browser (the client) sends a request across the internet to a server, and the server sends back the files needed to build the page: HTML, CSS, JavaScript, images, and so on.</p><p>The internet itself is just a huge network of interconnected networks, all agreeing to speak the same basic languages so that a request from a phone in Lagos can reach a server in Frankfurt or Virginia without either side needing to know anything special about the other. That shared agreement is what lets the web work the same way everywhere.</p>"
+            },
+            {
+              "body": "<h2>Domains, DNS, and IP Addresses</h2><p>Every device connected to the internet has an <strong>IP address</strong>, a numeric label like <code>192.0.2.10</code> that identifies it on the network. Typing a string of numbers to visit a website would be miserable, so we use <strong>domain names</strong> instead, like <code>example.com</code>. A domain name is a human-friendly nickname that always needs to be translated back into an IP address before your browser can actually connect to anything.</p><p>That translation job belongs to the <strong>Domain Name System (DNS)</strong>, which works like a phone book for the internet. When you type a domain into your browser, your computer asks a DNS server, in effect, \"what is the IP address for this name?\" The DNS server replies with the correct IP address, and only then can your browser open a connection to the actual web server.</p><p>This lookup happens constantly and mostly invisibly, but it explains a lot of real-world behaviour: why a newly registered domain can take a little time to \"go live\" everywhere (DNS records propagating), and why site owners manage domains and DNS as a separate step from building the actual website.</p>"
+            },
+            {
+              "body": "<h2>HTTP: The Language Browsers and Servers Speak</h2><p><strong>HTTP</strong> (HyperText Transfer Protocol) is the set of rules that browsers and servers use to talk to each other. When your browser has an IP address, it opens a connection and sends an HTTP <em>request</em>. A typical request says, in effect: \"<code>GET</code> me the page at this address.\" The server processes that request and sends back an HTTP <em>response</em>, which includes a <strong>status code</strong> telling the browser what happened: <code>200</code> means success, <code>404</code> means the page was not found, <code>500</code> means the server hit an error, and <code>301</code> means the page has permanently moved.</p><p><strong>HTTPS</strong> is HTTP with an extra layer of encryption (TLS), so that data traveling between browser and server cannot be easily read or tampered with by anyone in between. You will see a padlock icon in the address bar for HTTPS sites; as a developer, you should always deploy your projects over HTTPS, and most modern hosts (including free ones) provide it automatically.</p><p>Once your browser has the response, it reads the HTML, discovers it needs CSS and JavaScript and images too, and fires off more requests for each of those, then assembles everything into the page you see. This whole request-and-response cycle is the foundation every website you will ever build sits on top of.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Setting Up Your Developer Environment",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Your Toolkit: Editor, Browser, Terminal</h2><p>Before writing a single line of code, it pays to set up a comfortable workspace, because you will live in these three tools every day: a <strong>code editor</strong>, a modern <strong>browser</strong>, and a <strong>terminal</strong> (command line). We recommend Visual Studio Code as your editor: it is free, runs on Windows, macOS, and Linux, and has excellent built-in support for HTML, CSS, and JavaScript along with thousands of extensions.</p><p>Install a current version of a Chromium-based browser (Chrome or Edge) or Firefox, and make sure it is up to date. You will use it not just to view pages but to actively debug them using its built-in <strong>Developer Tools</strong>, which you can open with a right-click on any page and choosing \"Inspect\" (or the F12 key on Windows).</p><p>The terminal is simply a text-based way to give your computer instructions instead of clicking icons. On Windows, VS Code ships with an integrated terminal that can run PowerShell or Git Bash directly inside the editor, which saves you from constantly switching windows.</p>"
+            },
+            {
+              "body": "<h2>Folders, Files, and Naming Conventions</h2><p>A website is, at its core, just a folder of files that a server can hand out. Get into the habit of organizing every project the same way from day one: a project folder containing an <code>index.html</code> file (the homepage every server looks for by default), a <code>css</code> folder for stylesheets, a <code>js</code> folder for scripts, and an <code>images</code> folder for pictures.</p><p>File and folder names matter more on the web than they might seem to. Always use lowercase letters, and separate words with hyphens rather than spaces or underscores, for example <code>contact-us.html</code> rather than <code>Contact Us.html</code>. Many web servers are case-sensitive, so a link to <code>About.html</code> will fail to find a file actually named <code>about.html</code>. Consistent naming from the start avoids a whole category of broken-link bugs later.</p>"
+            },
+            {
+              "body": "<h2>Useful VS Code Extensions and Habits</h2><p>A handful of free VS Code extensions will make your first weeks noticeably smoother: <strong>Live Server</strong> lets you preview your HTML file in a browser that automatically refreshes every time you save; <strong>Prettier</strong> automatically formats your code consistently so you never argue with yourself about indentation; and the built-in <strong>Emmet</strong> support (already installed) lets you type a shorthand like <code>ul>li*3</code> and press Tab to expand it into a full unordered list with three items.</p><p>Build the habit of saving your file (Ctrl+S) and immediately looking at the result in the browser after every small change. This tight feedback loop, change, save, look, is the single habit that will accelerate your learning the most over the next six weeks, far more than reading about a concept without trying it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Semantic HTML: Structuring Your First Page",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>What HTML Actually Is</h2><p>HTML (HyperText Markup Language) is not a programming language; it is a <strong>markup language</strong> that describes the structure and meaning of content on a page. You wrap pieces of content in <strong>elements</strong>, made up of an opening tag, the content, and a closing tag, like <code>&lt;p&gt;Hello&lt;/p&gt;</code> for a paragraph. Every HTML document needs a minimum skeleton:</p><pre><code>&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;\n    &lt;meta charset=\"UTF-8\"&gt;\n    &lt;title&gt;My First Page&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Hello, world!&lt;/h1&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</code></pre><p>The <code>&lt;!DOCTYPE html&gt;</code> line tells the browser to use modern HTML rules. The <code>&lt;head&gt;</code> holds information about the page that is not shown directly, like its title and linked stylesheets. The <code>&lt;body&gt;</code> holds everything a visitor actually sees.</p>"
+            },
+            {
+              "body": "<h2>Choosing Semantic Elements Over Generic Ones</h2><p>Early HTML pages, and many beginners today, lean heavily on generic <code>&lt;div&gt;</code> elements for everything. Modern HTML gives you far more descriptive alternatives: <code>&lt;header&gt;</code> for introductory content, <code>&lt;nav&gt;</code> for navigation links, <code>&lt;main&gt;</code> for the primary content of the page (use it exactly once), <code>&lt;section&gt;</code> for a thematic grouping of content, <code>&lt;article&gt;</code> for self-contained content like a blog post, <code>&lt;aside&gt;</code> for tangential content like a sidebar, and <code>&lt;footer&gt;</code> for closing information.</p><p>Choosing these <strong>semantic elements</strong> over generic <code>&lt;div&gt;</code>s everywhere is not just a style preference. Screen readers use them to help blind and low-vision users navigate a page by landmark; search engines use them to understand which part of your page is the real content worth ranking; and other developers (including future you) can understand your markup at a glance instead of decoding a soup of nested divs.</p><p>Headings (<code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>) should be used in order to represent a nested outline of the page, not chosen for their default font size. A page should have exactly one <code>&lt;h1&gt;</code>, its main title, followed by <code>&lt;h2&gt;</code>s for major sections and <code>&lt;h3&gt;</code>s for subsections within those.</p>"
+            },
+            {
+              "body": "<h2>Lists, Links, and Images</h2><p>Most real content fits into a small set of remaining building blocks. Use <code>&lt;ul&gt;</code> (unordered list) with <code>&lt;li&gt;</code> items for groups of related items with no inherent order, like navigation links, and <code>&lt;ol&gt;</code> (ordered list) when sequence matters, like step-by-step instructions.</p><p>Links use the <code>&lt;a&gt;</code> tag with an <code>href</code> attribute: <code>&lt;a href=\"about.html\"&gt;About&lt;/a&gt;</code>. Images use the self-closing <code>&lt;img&gt;</code> tag with a <code>src</code> attribute pointing to the file, and always an <code>alt</code> attribute describing the image in words: <code>&lt;img src=\"team.jpg\" alt=\"Our five-person team standing outside the office\"&gt;</code>. The <code>alt</code> text is read aloud by screen readers and shown if the image fails to load, so treat it as required, not optional, on every meaningful image.</p><p>As you build your first page this week, resist the urge to reach for a <code>&lt;div&gt;</code> as a default. Ask yourself what a piece of content actually <em>is</em>, a section, a list, a navigation menu, a quote, and choose the element that says so.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Accessibility and SEO Foundations in HTML",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Accessibility Starts in Your HTML</h2><p>Web accessibility means building sites that people with disabilities, including visual, motor, auditory, and cognitive disabilities, can actually use. The good news is that most of the work happens automatically the moment you write good semantic HTML: a screen reader can announce headings, landmarks, and lists correctly only if you used real <code>&lt;h2&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;ul&gt;</code> elements instead of styled <code>&lt;div&gt;</code>s and <code>&lt;span&gt;</code>s pretending to be them.</p><p>A few habits make an outsized difference: keep your heading levels in strict order without skipping (do not jump from <code>&lt;h2&gt;</code> straight to <code>&lt;h4&gt;</code>), write meaningful link text (\"Read our shipping policy\" rather than a bare \"click here\"), and always pair form inputs with a <code>&lt;label&gt;</code> element so a screen reader user knows what each field is for. Every interactive element should also be reachable and operable using only a keyboard, since not everyone can use a mouse or touchscreen; you can test this yourself by unplugging your mouse and navigating your own page with only the Tab and Enter keys.</p>"
+            },
+            {
+              "body": "<h2>Meta Tags and the &lt;head&gt;</h2><p>The <code>&lt;head&gt;</code> section carries information that browsers and search engines use even though visitors never see it directly rendered on the page. The <code>&lt;title&gt;</code> element sets the text shown in the browser tab and, importantly, is usually the clickable headline shown in search results. A <code>&lt;meta name=\"description\" content=\"...\"&gt;</code> tag supplies the short summary text search engines often display beneath that headline.</p><p>Always include <code>&lt;meta charset=\"UTF-8\"&gt;</code> so the browser correctly displays special characters, and <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;</code>, which tells mobile browsers to render the page at the device's actual width rather than zoomed out as if it were a desktop screen. Without this single line, every responsive CSS technique you learn next week will fail to work correctly on phones.</p>"
+            },
+            {
+              "body": "<h2>Accessibility and SEO Are the Same Habit</h2><p>It is worth internalizing early that accessible HTML and search-engine-friendly HTML are, to a large extent, the same practice viewed from two angles. Search engine crawlers cannot see or interpret a page visually; they read the structure of your HTML much like a screen reader does, using headings to understand hierarchy, <code>alt</code> text to understand images, and link text to understand where a link leads.</p><p>This means that when you write clean, semantic, well-labelled HTML for a human using assistive technology, you are simultaneously producing HTML that ranks better and previews better when shared. There is no trade-off to manage here; getting the fundamentals right up front pays off in both dimensions at once, and it is far cheaper to build this way from the start than to retrofit it onto a finished site later.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "How the Web Works & Semantic HTML",
+            "description": "Check your understanding of the client-server model, HTTP, DNS, and semantic, accessible HTML structure.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main job of DNS?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Translating human-readable domain names into IP addresses",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Encrypting traffic between a browser and a server",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Compressing images before they are sent to a browser",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Storing a website's HTML files permanently",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "An HTTP response with status code 404 means:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The request succeeded",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The requested page could not be found",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "The server crashed with an internal error",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The page was permanently moved",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are semantic HTML elements?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "<nav>",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "<article>",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "<div>",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "<footer>",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "<span>",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "HTTPS adds an encryption layer on top of HTTP so data cannot be easily read in transit.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "It is good practice to skip heading levels, for example going from an <h2> directly to an <h4>, whenever it makes the text a convenient size.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why should every meaningful <img> tag include an alt attribute?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "It makes the image load faster",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It is read by screen readers and shown if the image fails to load",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "It is required for the CSS box model to work",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It changes the image's file format",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 2: CSS, Layout & Responsive Design",
+      "description": "Master CSS selectors and the box model, then build fully responsive layouts using Flexbox and Grid that work beautifully on any screen size.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "CSS Fundamentals: Selectors, the Box Model, and Styling",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 24,
+          "content_blocks": [
+            {
+              "body": "<h2>What CSS Does and How Rules Are Written</h2><p>If HTML is the skeleton of a page, CSS (Cascading Style Sheets) is everything about how it looks: colors, fonts, spacing, borders, and layout. A CSS rule is made of a <strong>selector</strong>, which chooses which HTML elements to target, and a block of <strong>declarations</strong> in curly braces, each a property and a value separated by a colon and ended with a semicolon:</p><pre><code>p {\n  color: #222222;\n  font-size: 18px;\n  line-height: 1.6;\n}</code></pre><p>You link a stylesheet to an HTML page with <code>&lt;link rel=\"stylesheet\" href=\"css/style.css\"&gt;</code> inside the <code>&lt;head&gt;</code>. Selectors can target an element by tag name (<code>p</code>), by class (<code>.card</code>, matching <code>class=\"card\"</code> in your HTML), or by id (<code>#main-nav</code>, matching <code>id=\"main-nav\"</code>). Classes are reusable across many elements and should be your default choice; ids are unique per page and are mostly reserved for page anchors or JavaScript hooks.</p>"
+            },
+            {
+              "body": "<h2>The Box Model</h2><p>Every single HTML element is rendered as a rectangular box, and CSS's <strong>box model</strong> describes what that box is made of, from the inside out: <code>content</code> (the text or image itself), <code>padding</code> (space between the content and the border), <code>border</code> (a visible or invisible edge), and <code>margin</code> (space outside the border, separating the box from its neighbours).</p><p>By default, when you set <code>width: 200px</code> on an element, that width applies only to the content, and padding and border are added on top, which can make sizing unpredictable. The fix that nearly every professional stylesheet applies is:</p><pre><code>* {\n  box-sizing: border-box;\n}</code></pre><p>This makes <code>width</code> and <code>height</code> include padding and border, so an element you set to <code>width: 200px</code> stays exactly 200px wide no matter how much padding you add. Add this rule near the top of every stylesheet you write from now on; it will save you from a whole class of layout confusion.</p>"
+            },
+            {
+              "body": "<h2>Cascading, Specificity, and Inheritance</h2><p>CSS is \"cascading\" because when multiple rules could apply to the same element, the browser follows predictable rules to decide which one wins. Later rules in the same stylesheet generally override earlier ones, but <strong>specificity</strong> matters more than order: an id selector (<code>#header</code>) beats a class selector (<code>.header</code>), which beats a tag selector (<code>header</code>). If you find a style \"not working,\" the most common cause is another, more specific rule quietly overriding it elsewhere in your file.</p><p>Some properties, like <code>color</code> and <code>font-family</code>, are <strong>inherited</strong> automatically by an element's children unless overridden, which is why setting a base font on <code>body</code> affects the whole page. Others, like <code>border</code> and <code>padding</code>, are never inherited. Understanding this distinction explains a lot of CSS behaviour that otherwise looks mysterious to beginners.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Flexbox: One-Dimensional Layouts",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 24,
+          "content_blocks": [
+            {
+              "body": "<h2>Turning On Flexbox</h2><p>Flexbox is a CSS layout mode built for arranging items in a single row or column and distributing space between them predictably. You activate it by setting <code>display: flex;</code> on a parent element, which instantly turns that element's direct children into a flexible row:</p><pre><code>.nav-list {\n  display: flex;\n  gap: 16px;\n}</code></pre><p>The parent with <code>display: flex</code> is called the <strong>flex container</strong>, and its direct children are <strong>flex items</strong>. By default, items line up left-to-right and shrink to fit their content. The <code>gap</code> property adds consistent spacing between items without needing margin hacks, and is supported in all modern browsers.</p>"
+            },
+            {
+              "body": "<h2>Controlling Direction, Alignment, and Wrapping</h2><p><code>flex-direction: column;</code> switches the container to stack items vertically instead of horizontally. Two properties control alignment along the flex container: <code>justify-content</code> controls spacing along the <strong>main axis</strong> (horizontal, by default), with common values <code>flex-start</code>, <code>center</code>, <code>space-between</code>, and <code>space-around</code>; <code>align-items</code> controls alignment along the <strong>cross axis</strong> (vertical, by default), with values like <code>flex-start</code>, <code>center</code>, and <code>stretch</code>.</p><pre><code>.card-row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}</code></pre><p>By default, flex items try to fit on one line and shrink to do so, which breaks down on narrow screens. Adding <code>flex-wrap: wrap;</code> lets items that no longer fit drop onto a new line instead of being squeezed, which is essential for building navigation bars and card grids that need to work on phones.</p>"
+            },
+            {
+              "body": "<h2>Sizing Individual Items with flex-grow and flex-shrink</h2><p>Sometimes you want individual items, not just the container, to control how space is shared. The shorthand <code>flex</code> property (commonly written as <code>flex: 1;</code>) tells an item to grow and fill available leftover space equally with its siblings that also have <code>flex: 1</code>. This single line is behind an enormous number of real-world layouts: equal-width columns, a sidebar next to a main content area, and evenly spaced navigation links.</p><p>A practical pattern you will use constantly this week is a simple navigation bar: a flex container with <code>justify-content: space-between</code> holding a logo on one side and a flex row of links on the other, each wrapped for small screens. Practice building this pattern from memory rather than copying it, since it recurs in nearly every website you will ever build professionally.</p>"
+            }
+          ]
+        },
+        {
+          "title": "CSS Grid: Two-Dimensional Layouts",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>When to Reach for Grid Instead of Flexbox</h2><p>Flexbox excels at arranging items along a single row or column. CSS <strong>Grid</strong> is built for genuinely two-dimensional layouts, rows and columns at the same time, which makes it the right tool for full page layouts, image galleries, and dashboards. You turn an element into a grid container with <code>display: grid;</code>, then define its columns and rows explicitly:</p><pre><code>.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}</code></pre><p>Here, <code>repeat(3, 1fr)</code> creates three columns of equal width (<code>1fr</code> means \"one fraction of the available space\"). Grid items are placed into cells left-to-right, top-to-bottom automatically, without you needing to manually position each one.</p>"
+            },
+            {
+              "body": "<h2>Responsive Grids Without Media Queries</h2><p>One of Grid's most powerful features is combining <code>repeat()</code> with <code>auto-fit</code> or <code>auto-fill</code> and <code>minmax()</code> to build a grid that reflows automatically as the screen shrinks, with zero media queries:</p><pre><code>.gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 20px;\n}</code></pre><p>This single rule says: fit as many columns as possible, each at least 220px wide, and let them stretch to share any remaining space. On a wide monitor you might get five columns; on a phone, the same rule collapses to one column automatically. This is one of the most valuable patterns in modern CSS and is worth memorizing.</p>"
+            },
+            {
+              "body": "<h2>Placing Items and Building Full Page Layouts</h2><p>You can name and position areas explicitly using <code>grid-template-areas</code>, which reads almost like a diagram of your layout:</p><pre><code>.page {\n  display: grid;\n  grid-template-columns: 250px 1fr;\n  grid-template-areas:\n    \"sidebar header\"\n    \"sidebar main\";\n}\n.sidebar { grid-area: sidebar; }\n.header  { grid-area: header; }\n.main    { grid-area: main; }</code></pre><p>A common beginner mistake is trying to force Grid to do everything Flexbox already does well, or vice versa. A practical rule of thumb: use Flexbox for components (a navbar, a button group, a card's internal layout) and Grid for the overall page structure and multi-column content areas. Many real layouts, including the ones you will build this week, use both together, Grid for the page skeleton and Flexbox inside individual components.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Responsive Design: Mobile-First and Media Queries",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Designing Mobile-First</h2><p><strong>Responsive design</strong> means a single page that adapts its layout to whatever screen it is viewed on, phone, tablet, or desktop, rather than requiring a separate mobile site. The recommended approach is <strong>mobile-first</strong>: write your base CSS for small screens first, then add rules that adjust the layout for larger screens as needed, rather than the reverse.</p><p>Mobile-first has a practical benefit beyond design philosophy: it forces you to prioritize content, since a small screen has no room for anything unnecessary, and that discipline usually produces a better experience at every screen size, not just small ones. Remember last week's <code>&lt;meta name=\"viewport\"&gt;</code> tag: without it, mobile browsers render at a fake desktop-sized viewport and none of your responsive CSS will behave as expected.</p>"
+            },
+            {
+              "body": "<h2>Media Queries</h2><p>A <strong>media query</strong> lets you apply CSS rules only when certain conditions are true, most commonly a minimum viewport width:</p><pre><code>.card-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 16px;\n}\n\n@media (min-width: 768px) {\n  .card-grid {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n@media (min-width: 1024px) {\n  .card-grid {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}</code></pre><p>Reading this mobile-first: by default the grid is a single column (correct for phones), then at 768px and wider (roughly tablets) it becomes two columns, and at 1024px and wider (typical laptops) it becomes three. Choose breakpoints based on where your own content actually starts to look cramped or overly sparse, rather than copying exact pixel values from somewhere else without checking.</p>"
+            },
+            {
+              "body": "<h2>Responsive Images and Typography</h2><p>Images should never be allowed to overflow their container on a small screen. A near-universal rule handles this:</p><pre><code>img {\n  max-width: 100%;\n  height: auto;\n}</code></pre><p>This lets an image shrink to fit its container while keeping its natural aspect ratio, and it costs nothing on larger screens where the image already fits.</p><p>For typography, prefer relative units. Setting a base <code>font-size</code> on <code>html</code> or <code>body</code> and then sizing other text in <code>rem</code> units (relative to that base) lets a user who has increased their browser's default font size for accessibility reasons see your whole page scale accordingly, something fixed <code>px</code> sizing does not respect. Test every layout you build this week by actually resizing your browser window slowly from wide to narrow, watching for the exact point where text or elements start to break, rather than only testing at one fixed width.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "CSS Layout & Responsive Design",
+            "description": "Check your understanding of the box model, Flexbox, Grid, and mobile-first responsive design.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Setting box-sizing: border-box on an element means its declared width includes:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Only the content",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Content and padding and border",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Only the margin",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Content and margin only",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which display value turns an element's children into flex items?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "display: block;",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "display: grid;",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "display: flex;",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "display: inline;",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are valid uses of CSS Grid's repeat(auto-fit, minmax(...)) pattern?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Building a responsive card grid without writing media queries",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Letting columns reflow automatically as the viewport shrinks",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Encrypting a page's CSS",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Fitting as many equally sized columns as will fit the available width",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Mobile-first CSS means writing base styles for small screens and using min-width media queries to adjust for larger screens.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Without the viewport meta tag, mobile browsers will correctly apply your responsive CSS breakpoints.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "In Flexbox, which property controls alignment along the main axis?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "align-items",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "justify-content",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "flex-wrap",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "grid-template-columns",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 3: JavaScript Fundamentals",
+      "description": "Learn the core building blocks of JavaScript: variables, functions, control flow, arrays and objects, and how to read and manipulate the DOM.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "Variables, Data Types, and Operators",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>What JavaScript Is For</h2><p>HTML gives a page structure and CSS gives it style, but neither can make a page <em>do</em> anything: react to a click, validate a form, or update content without reloading. That is JavaScript's job. It runs directly inside the browser, and you attach it to a page with <code>&lt;script src=\"js/app.js\"&gt;&lt;/script&gt;</code>, usually placed right before the closing <code>&lt;/body&gt;</code> tag so the HTML has already loaded by the time your script runs.</p><p>JavaScript programs are built from <strong>variables</strong>, named containers that hold a value. Modern JavaScript prefers <code>let</code> for a variable whose value may change, and <code>const</code> for one that should never be reassigned:</p><pre><code>const siteName = \"Frontend Forge\";\nlet ticketCount = 12;\nticketCount = ticketCount - 1;</code></pre><p>Prefer <code>const</code> by default and switch to <code>let</code> only when you know a value needs to change; this small habit prevents a surprising number of bugs where a value is accidentally overwritten elsewhere in a large file.</p>"
+            },
+            {
+              "body": "<h2>Core Data Types</h2><p>JavaScript has a small set of basic data types you will use constantly: <strong>strings</strong> for text (<code>\"hello\"</code>), <strong>numbers</strong> for both integers and decimals (<code>42</code>, <code>3.14</code>), <strong>booleans</strong> for true/false values (<code>true</code>, <code>false</code>), and two special values, <code>null</code> (an intentional \"nothing\") and <code>undefined</code> (a variable that has not been given a value yet). You can check a value's type at any time with the <code>typeof</code> operator, for example <code>typeof \"hello\"</code> returns <code>\"string\"</code>.</p><p>Modern JavaScript also gives you <strong>template literals</strong>, strings wrapped in backticks that let you embed variables directly using <code>${...}</code> syntax, which is far more readable than joining strings with plus signs:</p><pre><code>const name = \"Ada\";\nconst greeting = `Hello, ${name}! Welcome back.`;</code></pre>"
+            },
+            {
+              "body": "<h2>Operators and Comparisons</h2><p>Arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) work as you would expect on numbers, and <code>+</code> also joins strings together. Comparison operators produce a boolean result: always prefer the strict equality operator <code>===</code> over the loose <code>==</code>, because <code>===</code> checks both value and type without silently converting one side, avoiding surprising results like <code>\"5\" == 5</code> being true. The same logic applies to <code>!==</code> over <code>!=</code> for \"not equal.\"</p><p>Logical operators combine boolean expressions: <code>&amp;&amp;</code> (and) is true only when both sides are true, <code>||</code> (or) is true when either side is true, and <code>!</code> negates a value. These become essential the moment you start writing conditions like \"if the user is logged in <em>and</em> has items in their cart.\" Get comfortable typing small snippets directly into your browser's DevTools Console this week; it is the fastest possible feedback loop for testing how an expression behaves.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Functions and Control Flow",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Writing Reusable Functions</h2><p>A <strong>function</strong> packages up a piece of logic so you can reuse it by name instead of retyping it. You can declare one with the <code>function</code> keyword, or write it as a compact <strong>arrow function</strong>, which is now the more common style in day-to-day JavaScript:</p><pre><code>function addTax(price) {\n  return price * 1.075;\n}\n\nconst addTax2 = (price) => price * 1.075;</code></pre><p>Both do the same thing: they accept an input (a <strong>parameter</strong>) and produce an output using <code>return</code>. A function that never calls <code>return</code> simply produces <code>undefined</code>. Naming functions clearly, using a verb that describes the action (<code>calculateTotal</code>, <code>formatDate</code>, <code>toggleMenu</code>), pays off enormously as your programs grow past a few dozen lines.</p>"
+            },
+            {
+              "body": "<h2>Making Decisions with Conditionals</h2><p>An <code>if</code>/<code>else</code> statement lets a program take different paths depending on a condition:</p><pre><code>function getDiscount(cartTotal) {\n  if (cartTotal > 50000) {\n    return 0.15;\n  } else if (cartTotal > 20000) {\n    return 0.10;\n  } else {\n    return 0;\n  }\n}</code></pre><p>Conditions are evaluated top to bottom, and the first one that is true wins; the final <code>else</code> catches everything not already handled. For simple two-way choices assigned to a variable, the <strong>ternary operator</strong> (<code>condition ? valueIfTrue : valueIfFalse</code>) is a concise alternative worth learning, for example <code>const label = isLoggedIn ? \"Log out\" : \"Log in\";</code>.</p>"
+            },
+            {
+              "body": "<h2>Repeating Work with Loops</h2><p>Loops let you repeat an action without duplicating code. A <code>for</code> loop is the classic choice when you know how many times to repeat, or need an index:</p><pre><code>for (let i = 0; i < 5; i++) {\n  console.log(`Iteration ${i}`);\n}</code></pre><p>A <code>while</code> loop repeats as long as a condition stays true, useful when you do not know the exact number of repetitions in advance. When looping over arrays specifically, you will soon prefer array methods like <code>forEach</code> and <code>map</code> (covered in the next lesson), which are more readable than a manual <code>for</code> loop for most everyday tasks, though understanding the basic <code>for</code> loop first makes those methods much easier to understand later.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Arrays, Objects, and Loops Over Data",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Arrays: Ordered Lists of Values</h2><p>An <strong>array</strong> holds an ordered list of values, written in square brackets:</p><pre><code>const skills = [\"HTML\", \"CSS\", \"JavaScript\"];\nconsole.log(skills[0]); // \"HTML\"\nconsole.log(skills.length); // 3</code></pre><p>Items are accessed by a zero-based <strong>index</strong>, so the first item is <code>skills[0]</code>, not <code>skills[1]</code>. Common array methods you will use constantly: <code>.push(item)</code> adds an item to the end; <code>.map(fn)</code> builds a new array by transforming every item; <code>.filter(fn)</code> builds a new array keeping only items that pass a test; and <code>.forEach(fn)</code> runs a function once for every item without building a new array.</p><pre><code>const prices = [1000, 2500, 500];\nconst withTax = prices.map(p => p * 1.075);\nconst expensive = prices.filter(p => p > 800);</code></pre>"
+            },
+            {
+              "body": "<h2>Objects: Grouping Related Data</h2><p>An <strong>object</strong> groups related values together under named keys, written in curly braces:</p><pre><code>const student = {\n  name: \"Chidinma\",\n  age: 24,\n  skills: [\"HTML\", \"CSS\"]\n};\n\nconsole.log(student.name); // \"Chidinma\"\nstudent.age = 25;</code></pre><p>You read and write a property with dot notation (<code>student.name</code>) or bracket notation (<code>student[\"name\"]</code>), the latter being useful when the property name is stored in a variable. Objects and arrays are frequently combined: an array of student objects is how you would realistically represent a class roster, and you will practice exactly that pattern this week, since it mirrors how real APIs structure data, which you will see again in Module 5.</p>"
+            },
+            {
+              "body": "<h2>Looping Over Arrays of Objects</h2><p>Combining everything so far, a very common real-world task is transforming a list of objects into something displayable:</p><pre><code>const students = [\n  { name: \"Ada\", score: 88 },\n  { name: \"Bayo\", score: 74 },\n  { name: \"Chika\", score: 95 }\n];\n\nconst passed = students.filter(s => s.score >= 75);\nconst names = passed.map(s => s.name);\nconsole.log(names); // [\"Ada\", \"Chika\"]</code></pre><p>Read this chain from left to right: first keep only students who passed, then pull out just their names. Practicing this style of \"filter, then map\" on small arrays of objects is one of the highest-leverage exercises you can do this week, because it is exactly the pattern you will use constantly once you start rendering real data fetched from APIs onto a page.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Introduction to the DOM",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>What the DOM Is</h2><p>When a browser loads your HTML, it builds an in-memory, tree-shaped representation of the page called the <strong>Document Object Model (DOM)</strong>. JavaScript does not edit your HTML file directly; instead, it reads and modifies this live DOM tree, and the browser instantly redraws whatever changed. This is how a page can update without a full reload: a script changes the DOM, and the browser reflects that change on screen.</p><p>The global <code>document</code> object is your entry point into the DOM from JavaScript. You will use it to find elements already on the page and then read or change them.</p>"
+            },
+            {
+              "body": "<h2>Selecting Elements</h2><p>The most flexible and widely used selection method is <code>document.querySelector()</code>, which accepts any CSS selector and returns the first matching element, and <code>document.querySelectorAll()</code>, which returns all matching elements as a list you can loop over:</p><pre><code>const heading = document.querySelector(\"h1\");\nconst cards = document.querySelectorAll(\".card\");\n\ncards.forEach(card => {\n  console.log(card.textContent);\n});</code></pre><p>Because it accepts the exact same selectors you already know from CSS (tag names, <code>.classes</code>, <code>#ids</code>), <code>querySelector</code> is usually the only selection method you need to learn well; older methods like <code>getElementById</code> still work but are less flexible.</p><p>One subtlety worth remembering: <code>querySelector</code> and <code>querySelectorAll</code> only find elements that already exist in the DOM at the moment you call them. If your <code>&lt;script&gt;</code> tag runs before the HTML below it has been parsed, the element will not be found yet and you will get <code>null</code> back instead. This is exactly why placing your script tag just before the closing <code>&lt;/body&gt;</code> tag, as recommended earlier, matters in practice, not just as a convention: it guarantees every element above it has already been added to the DOM by the time your JavaScript runs and starts querying for elements.</p>"
+            },
+            {
+              "body": "<h2>Reading and Changing Content and Styles</h2><p>Once you have a reference to an element, a handful of properties let you change what is on the page: <code>.textContent</code> gets or sets an element's plain text, <code>.innerHTML</code> gets or sets its HTML content (use with care, and never with untrusted user input, since it can introduce security risks), <code>.style.property</code> sets an individual inline CSS property, and <code>.classList.add()</code> / <code>.classList.remove()</code> / <code>.classList.toggle()</code> add, remove, or flip a CSS class.</p><pre><code>const banner = document.querySelector(\".banner\");\nbanner.textContent = \"Welcome back!\";\nbanner.classList.add(\"banner--highlighted\");</code></pre><p>In professional code, toggling a CSS class to change appearance (as above) is almost always preferred over setting individual <code>.style</code> properties directly from JavaScript, because it keeps your visual design centralized in CSS rather than scattered across script files. You will lean on this pattern heavily starting next week when you make elements respond to real user interaction.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "JavaScript Fundamentals",
+            "description": "Check your understanding of variables, functions, control flow, arrays, objects, and the DOM.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which keyword should you use by default for a variable that will never be reassigned?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "var",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "let",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "const",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "static",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why is === generally preferred over == in JavaScript?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "It runs faster in every browser",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It checks both value and type without converting either side",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "It only works on numbers",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It is required inside arrow functions",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are built-in array methods used to transform or filter data?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": ".map()",
+                    "is_correct": true
+                  },
+                  {
+                    "text": ".filter()",
+                    "is_correct": true
+                  },
+                  {
+                    "text": ".querySelector()",
+                    "is_correct": false
+                  },
+                  {
+                    "text": ".forEach()",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "document.querySelector() accepts the same kinds of selectors you already use in CSS, such as .card or #main-nav.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Arrays in JavaScript are indexed starting at 1, so the first item is array[1].",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What does the DOM represent?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The original HTML text file on the server",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The browser's in-memory, tree-shaped model of the current page",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A database used to store user accounts",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The list of CSS files linked to a page",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 4: JavaScript in the Browser",
+      "description": "Bring pages to life by handling events, validating forms, building a stateful interactive app, and debugging JavaScript with confidence.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Handling Events",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Making Pages Respond to People</h2><p>An <strong>event</strong> is something that happens in the browser: a click, a key press, a form submission, a page finishing loading. JavaScript lets you \"listen\" for these events and run code in response using <code>addEventListener</code>:</p><pre><code>const button = document.querySelector(\".like-button\");\n\nbutton.addEventListener(\"click\", () => {\n  button.classList.toggle(\"liked\");\n});</code></pre><p>The first argument is the event name as a string (<code>\"click\"</code>, <code>\"submit\"</code>, <code>\"keydown\"</code>, <code>\"mouseover\"</code>, and many more), and the second is a function, often written as an arrow function, that runs every time the event fires. This pattern, select an element, attach a listener, is the backbone of nearly every interactive feature you will build.</p>"
+            },
+            {
+              "body": "<h2>The Event Object</h2><p>The function you pass to <code>addEventListener</code> automatically receives an <strong>event object</strong> describing what happened, conventionally named <code>event</code> or <code>e</code>:</p><pre><code>const form = document.querySelector(\"form\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  console.log(\"Form submitted without reloading the page\");\n});</code></pre><p><code>event.preventDefault()</code> is one of the most important lines you will write this week: it stops the browser's default behaviour, most commonly a full page reload when a form is submitted, so you can handle the submission yourself in JavaScript instead. <code>event.target</code> tells you exactly which element triggered the event, which is invaluable when one listener needs to handle clicks on many similar elements, such as every button in a list.</p>"
+            },
+            {
+              "body": "<h2>Event Delegation</h2><p>Rather than attaching a separate listener to every single item in a list (which also fails for items added later), a common professional pattern is <strong>event delegation</strong>: attach one listener to a shared parent element, and use <code>event.target</code> inside it to figure out which child was actually clicked:</p><pre><code>const list = document.querySelector(\".todo-list\");\n\nlist.addEventListener(\"click\", (event) => {\n  if (event.target.matches(\".delete-btn\")) {\n    event.target.closest(\"li\").remove();\n  }\n});</code></pre><p>This works because events \"bubble up\" from the element they occurred on through its ancestors. Delegation is more efficient and, crucially, automatically works for elements you add to the page later with JavaScript, since the listener lives on the stable parent, not on each individual item.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Working with Forms and Validation",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Reading Form Input with JavaScript</h2><p>Every form input has a <code>.value</code> property holding whatever the user has typed or selected. Combined with the submit-handling pattern from the previous lesson, you can read every field the moment a form is submitted:</p><pre><code>form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const name = document.querySelector(\"#name\").value;\n  const email = document.querySelector(\"#email\").value;\n  console.log(name, email);\n});</code></pre><p>Always pair every <code>&lt;input&gt;</code> with a <code>&lt;label for=\"name\"&gt;</code> matching its <code>id=\"name\"</code>, both for accessibility (screen readers announce the label when the input receives focus) and because clicking the label text will then focus the input automatically, which is a small but meaningful usability win, especially on touchscreens.</p>"
+            },
+            {
+              "body": "<h2>Built-In HTML Validation</h2><p>Before writing any custom validation logic, use HTML's own built-in validation attributes, which work with zero JavaScript: <code>required</code> prevents submission of an empty field, <code>type=\"email\"</code> checks for a plausible email shape, <code>minlength</code> and <code>maxlength</code> constrain text length, and <code>pattern</code> accepts a custom regular expression. Modern browsers show a native error message and stop submission automatically when these fail.</p><p>Treat these as your first line of defense, not your only one: they are excellent for catching obvious mistakes cheaply, but real applications still need JavaScript (and, in a full application, server-side checks too) for anything more nuanced, like confirming two password fields match, or checking a username is not already taken.</p>"
+            },
+            {
+              "body": "<h2>Custom Validation and Helpful Feedback</h2><p>When you need logic beyond what HTML attributes provide, read the relevant values on submit, check your own conditions, and show clear, specific feedback near the field that failed rather than a single generic alert:</p><pre><code>const password = document.querySelector(\"#password\").value;\nconst confirm = document.querySelector(\"#confirm-password\").value;\nconst errorBox = document.querySelector(\"#password-error\");\n\nif (password !== confirm) {\n  errorBox.textContent = \"Passwords do not match.\";\n} else {\n  errorBox.textContent = \"\";\n}</code></pre><p>Good validation feedback is specific (\"Password must be at least 8 characters\" rather than \"Invalid input\"), appears close to the field it concerns, and disappears once the issue is fixed. This week's interactive app project is a natural place to practice this end-to-end: built-in HTML validation for the basics, and a little custom JavaScript for anything more specific to your app.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Building an Interactive App: Project Walkthrough",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>Planning Before You Code</h2><p>A classic, genuinely useful first interactive project is a task list app: users can add a task, mark it complete, and delete it. Before writing any JavaScript, sketch the plan in plain language: what state does the app need to track (an array of task objects, each with text and a completed flag), what HTML structure will display it (a form to add tasks, a <code>&lt;ul&gt;</code> to list them), and what user actions need handlers (submitting the form, clicking a checkbox, clicking delete).</p><p>This habit, planning your data and your events before touching the keyboard, is what separates confident builders from people who paste code fragments together and hope. It is also exactly how you should approach your own portfolio and business site projects this week and next.</p>"
+            },
+            {
+              "body": "<h2>State, Rendering, and Re-Rendering</h2><p>The core loop of an interactive app is: keep your data (\"state\") in a JavaScript array, write one function that clears and rebuilds the visible list from that array, and call that function again every time the data changes:</p><pre><code>let tasks = [];\n\nfunction renderTasks() {\n  const list = document.querySelector(\".task-list\");\n  list.innerHTML = \"\";\n  tasks.forEach((task, index) => {\n    const item = document.createElement(\"li\");\n    item.textContent = task.text;\n    if (task.completed) item.classList.add(\"completed\");\n    list.appendChild(item);\n  });\n}</code></pre><p><code>document.createElement()</code> builds a new element in memory, and <code>appendChild()</code> inserts it into the page. This \"rebuild the display from the data\" pattern (rather than manually patching individual DOM elements every time something changes) is simpler to reason about and is the same fundamental idea behind every major modern JavaScript framework, so mastering it here pays off well beyond this course.</p>"
+            },
+            {
+              "body": "<h2>Wiring Up Add, Complete, and Delete</h2><p>With rendering in place, each user action follows the same shape: update the <code>tasks</code> array, then call <code>renderTasks()</code> again:</p><pre><code>form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const input = document.querySelector(\"#task-input\");\n  tasks.push({ text: input.value, completed: false });\n  input.value = \"\";\n  renderTasks();\n});</code></pre><p>Using event delegation on the list (as covered earlier this module) lets one click listener handle both \"toggle complete\" and \"delete\" for every task, including ones added after the page first loaded. Build this project incrementally: get adding tasks working and visible first, then completing, then deleting, testing in the browser after every small step rather than writing all the logic at once and debugging it as a whole.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Debugging JavaScript Effectively",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Reading Errors Instead of Fearing Them</h2><p>Every developer, at every level, spends a large share of their time debugging; the skill that separates beginners from experienced developers is not writing bug-free code, it is debugging efficiently. Your browser's DevTools <strong>Console</strong> (open with F12 or right-click, Inspect) is your primary tool: JavaScript errors appear there in red, with a message and a file name and line number telling you exactly where the problem was detected.</p><p>Learn to actually read the error message rather than skimming past it: <code>\"Cannot read properties of null (reading 'addEventListener')\"</code> specifically means <code>querySelector</code> returned <code>null</code>, almost always because the selector typo'd or the script ran before that element existed in the HTML. <code>\"X is not a function\"</code> usually means a typo in a method name or calling something that is not actually a function. Recognizing these common messages will resolve a large share of your bugs in seconds rather than minutes.</p>"
+            },
+            {
+              "body": "<h2>console.log as Your Primary Debugging Tool</h2><p>Sprinkling <code>console.log()</code> statements through your code to print the value of variables at key moments is not a beginner's crutch, it is a genuinely effective, widely used technique at every experience level:</p><pre><code>function addTask(text) {\n  console.log(\"addTask called with:\", text);\n  tasks.push({ text, completed: false });\n  console.log(\"tasks is now:\", tasks);\n  renderTasks();\n}</code></pre><p>When something is not working, the productive question is not \"why is this broken?\" but \"at which exact point does the value stop being what I expect?\" Add logs before and after suspect lines, reload, and read the console output top to bottom to narrow down precisely where reality diverges from your expectation.</p>"
+            },
+            {
+              "body": "<h2>Using Breakpoints</h2><p>For trickier bugs, the DevTools <strong>Sources</strong> panel lets you set a <strong>breakpoint</strong> by clicking a line number in your script; when execution reaches that line, the browser pauses entirely, letting you inspect every variable's current value and step through your code one line at a time. This is more powerful than <code>console.log</code> for understanding the exact order events fire in, especially in code involving multiple event listeners.</p><p>Finally, get comfortable reading error messages that reference a stack trace, the chain of function calls that led to the error, from the line that failed at the top down to where execution originally started. Debugging is a learnable skill that improves quickly with deliberate practice, and this week's interactive app project will give you plenty of real opportunities to practice it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Events, Forms, and Interactivity",
+            "description": "Check your understanding of event handling, form validation, state-driven rendering, and debugging.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What does event.preventDefault() do when called inside a form's submit handler?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Deletes the form from the page",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Stops the browser's default full-page reload on submission",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Prevents the event from ever being logged",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Clears all form field values",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is event delegation?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Attaching a separate listener to every individual child element",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Attaching one listener to a shared parent and using event.target to identify the actual source",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Disabling events on a page entirely",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A way to prevent forms from submitting",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which HTML attributes provide built-in form validation without any JavaScript?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "required",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "type=\"email\"",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "minlength",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "onclick",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Event delegation automatically works for elements added to the page later with JavaScript, as long as the listener is on a stable parent element.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "console.log statements are only useful for beginners and are not used by experienced developers.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A console error reading \"Cannot read properties of null (reading 'addEventListener')\" most commonly means:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The internet connection dropped",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "querySelector returned null, often due to a typo'd selector or running the script too early",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "The CSS file failed to load",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The form was submitted twice",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 5: Working with APIs, Git & GitHub",
+      "description": "Fetch and render real data from APIs using JSON and async/await with solid error handling, and adopt a professional Git and GitHub workflow.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "Understanding JSON and the Fetch API",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>JSON: The Language of APIs</h2><p><strong>JSON</strong> (JavaScript Object Notation) is a lightweight, text-based data format used almost universally to exchange data between a browser and a server. It looks deliberately similar to JavaScript object and array syntax, which is why it is easy to pick up once you know objects and arrays:</p><pre><code>{\n  \"name\": \"Ada Lovelace\",\n  \"skills\": [\"HTML\", \"CSS\", \"JavaScript\"],\n  \"isEnrolled\": true\n}</code></pre><p>A few strict rules distinguish JSON from a plain JavaScript object literal: property names must be wrapped in double quotes, trailing commas are not allowed, and values are limited to strings, numbers, booleans, <code>null</code>, arrays, and other JSON objects, functions and dates are not valid JSON values. When your JavaScript receives JSON as text, it needs to be parsed into a real JavaScript object before you can use it; when sending JavaScript data to a server as JSON, it needs to be converted the other way, most commonly using <code>JSON.stringify()</code>.</p>"
+            },
+            {
+              "body": "<h2>The Fetch API: Requesting Data from JavaScript</h2><p>The <code>fetch()</code> function lets JavaScript make its own HTTP requests to a server, exactly the request-and-response cycle you learned about in Module 1, but triggered by your code instead of by navigating to a new page:</p><pre><code>fetch(\"https://api.example.com/students\")\n  .then(response => response.json())\n  .then(data => {\n    console.log(data);\n  })\n  .catch(error => {\n    console.error(\"Something went wrong:\", error);\n  });</code></pre><p><code>fetch()</code> returns a <strong>Promise</strong>, an object representing a value that is not ready yet but will be at some point. The first <code>.then()</code> converts the raw response into usable JSON; the second does something with the resulting data; <code>.catch()</code> handles network failures, like the user losing their internet connection. This chain of <code>.then()</code> calls is the classic way to work with promises, and you will see an alternative, often clearer syntax in the next lesson.</p>"
+            },
+            {
+              "body": "<h2>Why Requests Are Asynchronous</h2><p>Fetching data over a network can take anywhere from a few milliseconds to several seconds, and JavaScript in the browser cannot simply freeze the whole page while it waits, or the entire tab would become unresponsive. This is why <code>fetch()</code> is <strong>asynchronous</strong>: it starts the request, immediately hands control back to the rest of your program, and runs your <code>.then()</code> callback later, whenever the response actually arrives.</p><p>This has a very common beginner pitfall: code written directly after a <code>fetch()</code> call, but outside its <code>.then()</code>, will run <em>before</em> the data has arrived, not after. Any code that depends on the fetched data must live inside the callback (or, as you will see next, after an <code>await</code>). Keeping this ordering straight in your head is the single biggest conceptual jump this week, and it is worth re-reading this paragraph slowly if it does not click immediately.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Working with Real APIs: Async/Await and Error Handling",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>async/await: Cleaner Asynchronous Code</h2><p><code>async</code>/<code>await</code> is modern syntax that lets you write asynchronous code that reads top-to-bottom like ordinary synchronous code, while behaving exactly the same as the <code>.then()</code> chains from the previous lesson underneath. Mark a function <code>async</code>, then use <code>await</code> in front of any promise-returning call to pause that function (only that function, not the whole page) until the promise resolves:</p><pre><code>async function loadStudents() {\n  const response = await fetch(\"https://api.example.com/students\");\n  const data = await response.json();\n  console.log(data);\n}\n\nloadStudents();</code></pre><p><code>await</code> can only be used inside a function declared <code>async</code>. For most learners, this style is significantly easier to read and debug than chained <code>.then()</code> calls once you have practiced it a few times, and it is the style used in the great majority of modern JavaScript code you will encounter.</p>"
+            },
+            {
+              "body": "<h2>Handling Errors Gracefully</h2><p>Networks fail, servers go down, and users lose connectivity, so production-quality code always assumes a request might fail. Wrap <code>await</code> calls in a <code>try</code>/<code>catch</code> block:</p><pre><code>async function loadStudents() {\n  try {\n    const response = await fetch(\"https://api.example.com/students\");\n    if (!response.ok) {\n      throw new Error(`Request failed with status ${response.status}`);\n    }\n    const data = await response.json();\n    renderStudents(data);\n  } catch (error) {\n    console.error(\"Could not load students:\", error);\n    showErrorMessage(\"We could not load the student list. Please try again.\");\n  }\n}</code></pre><p>Notice the explicit <code>response.ok</code> check: <code>fetch()</code> only rejects (triggering <code>catch</code>) on a genuine network failure, not on an HTTP error status like 404 or 500, so you must check <code>response.ok</code> yourself and throw your own error when it is false. Always show the user something meaningful when a request fails, a loading spinner that never resolves or a silently broken page is a poor experience that erodes trust quickly.</p>"
+            },
+            {
+              "body": "<h2>Loading States and Real-World Polish</h2><p>A polished data-driven feature manages three distinct states: loading (show a spinner or skeleton while the request is in flight), success (render the actual data), and error (show a clear, actionable message). A simple pattern:</p><pre><code>async function loadStudents() {\n  const list = document.querySelector(\".student-list\");\n  list.textContent = \"Loading...\";\n  try {\n    const response = await fetch(\"https://api.example.com/students\");\n    if (!response.ok) throw new Error(\"Request failed\");\n    const data = await response.json();\n    renderStudents(data);\n  } catch (error) {\n    list.textContent = \"Something went wrong. Please refresh the page.\";\n  }\n}</code></pre><p>This week, practice fetching from any small public test API you already trust and have used before, and pay close attention to shaping the response into exactly the array of objects your rendering function expects, reusing the filter-then-map patterns from Module 3.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Version Control with Git",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Version Control Matters</h2><p><strong>Git</strong> is a version control system: it tracks every change made to a project over time, lets you review exactly what changed and when, and lets you safely revert to an earlier state if something breaks. Without it, developers are reduced to manually copying folders named things like <code>project-final-v3-actually-final</code>, which becomes unmanageable the moment more than one person touches a project, or even for a single person working across several days.</p><p>Git organizes work into a <strong>repository</strong> (a project folder Git is tracking) and a sequence of <strong>commits</strong>, each one a saved snapshot of the project at a specific point, with a message describing what changed and why. You initialize a new repository once per project with <code>git init</code>, and from then on Git watches every file inside that folder for changes.</p>"
+            },
+            {
+              "body": "<h2>The Core Everyday Workflow</h2><p>The everyday Git loop has three steps you will repeat constantly: check <code>git status</code> to see what files have changed, <code>git add</code> to choose which changes to include in the next snapshot, and <code>git commit</code> to actually save that snapshot with a message:</p><pre><code>git status\ngit add index.html css/style.css\ngit commit -m \"Add responsive navigation bar\"</code></pre><p><code>git add .</code> stages every changed file at once, which is convenient but worth using deliberately rather than as a reflex, since it is easy to accidentally commit files you did not mean to include. Write commit messages in the present tense, describing what the commit does (\"Fix broken image path\" rather than \"fixed stuff\"), since you and any collaborator will read this history later trying to understand why a change was made.</p>"
+            },
+            {
+              "body": "<h2>Branches and .gitignore</h2><p>A <strong>branch</strong> is an independent line of development; the default branch is usually called <code>main</code>. Creating a new branch with <code>git branch feature-name</code> and switching to it with <code>git checkout feature-name</code> (or the combined <code>git checkout -b feature-name</code>) lets you build a new feature or experiment without touching the working <code>main</code> branch until you are confident it is ready, at which point you merge it back in.</p><p>Not everything in a project folder belongs in version control: dependency folders, build output, and files containing secrets should be excluded using a <code>.gitignore</code> file, a plain text file listing patterns Git should ignore, one per line. Get into the habit of creating a <code>.gitignore</code> at the very start of a project, before your first commit, rather than trying to remove already-committed files later, which is considerably more awkward.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Collaborating with GitHub",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Git vs. GitHub</h2><p>Git is the version control tool that runs on your own computer; <strong>GitHub</strong> is a website that hosts Git repositories online, giving you a backup off your machine, a shareable link to your code, and tools for collaborating with other people. They are related but distinct: you could use Git your whole career without ever touching GitHub, but in professional practice, almost everyone pairs the two together.</p><p>To connect a local repository to GitHub, you create an empty repository on GitHub's website, then link your local project to it as a <strong>remote</strong>: <code>git remote add origin &lt;repository-url&gt;</code>. From then on, <code>git push</code> uploads your local commits to GitHub, and <code>git pull</code> downloads and merges any commits made there (by you on another machine, or by a collaborator) into your local copy.</p>"
+            },
+            {
+              "body": "<h2>A Realistic Collaboration Workflow</h2><p>A dependable pattern for working with others (or just keeping a clean history on your own solo projects) is: create a new branch for each distinct feature or fix, commit your work on that branch, push the branch to GitHub, and open a <strong>pull request</strong>, a formal proposal to merge your branch into <code>main</code>, which shows exactly what changed, line by line, and gives you or a teammate a chance to review it before it becomes part of the main project.</p><pre><code>git checkout -b add-contact-form\n# ...make your changes and commit them...\ngit push -u origin add-contact-form</code></pre><p>Even working entirely solo, this discipline is worth building now: reviewing your own diff before merging catches mistakes (a stray <code>console.log</code>, a commented-out block you meant to delete) far more often than you would expect, and it is a workflow every professional engineering team expects new hires to already be comfortable with.</p>"
+            },
+            {
+              "body": "<h2>GitHub as a Portfolio</h2><p>Beyond backup and collaboration, your public GitHub profile functions as a visible record of your work, something recruiters and hiring managers routinely check. A clean, readable commit history, a well-organized set of public repositories, and a clear <code>README.md</code> file at the root of each project explaining what it is and how to run it all communicate professionalism before anyone even reads your code.</p><p>Starting this week, push every project you build in this course, including your portfolio site, your business website, and your interactive app, to its own public GitHub repository with a short, honest README. This single habit, applied consistently, becomes one of the most persuasive things you can point an employer to.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "APIs, Git & GitHub",
+            "description": "Check your understanding of JSON, fetch, async/await, error handling, and the Git/GitHub workflow.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "true_false",
+                "prompt": "fetch() automatically rejects and triggers .catch() whenever the server responds with a 404 or 500 status.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What must a function be marked as in order to use the await keyword inside it?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "public",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "async",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "static",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "global",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are valid JSON values?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "A string",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A number",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A JavaScript function",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "An array",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the correct order of the everyday Git workflow to save a snapshot of your work?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "git commit, then git add, then git status",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "git status, then git add, then git commit",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "git push, then git init, then git add",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "git branch, then git commit, then git status",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "GitHub and Git are the same tool; GitHub is simply the newer name for Git.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is a pull request?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "A command that deletes a branch",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A proposal to merge one branch into another, allowing review before merging",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A way to download a repository for the first time",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A type of commit message",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 6: Building, Deploying & Polishing Real Projects",
+      "description": "Plan and build a portfolio site and a responsive business website, deploy them live, polish for accessibility and SEO, and learn to use AI coding tools critically.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Planning and Building Your Portfolio Site",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>What a Portfolio Site Needs to Do</h2><p>A portfolio site has one job: convince a visitor, in under a minute, that you can do the work they need done. That means every portfolio needs, at minimum, a clear headline stating who you are and what you do, two or three real projects with a short description of the problem each one solved and the technologies used, and a simple, working way to contact you, an email link or a contact form.</p><p>Resist the temptation to over-decorate a first portfolio with animations or effects that are not yet solid; a fast, clean, easy-to-read, mobile-friendly site with two genuinely good projects consistently outperforms a flashy one with rough edges. Recruiters and hiring managers frequently browse portfolios on their phones between meetings, so your mobile layout deserves at least as much attention as desktop.</p>"
+            },
+            {
+              "body": "<h2>Structuring the Page</h2><p>Apply everything from the last five weeks directly here: semantic sections (<code>&lt;header&gt;</code>, a <code>&lt;section id=\"projects\"&gt;</code>, a <code>&lt;section id=\"about\"&gt;</code>, a <code>&lt;footer&gt;</code> with contact links), a responsive Flexbox or Grid layout for your project cards that reflows cleanly to a single column on phones, and at least one small piece of genuine JavaScript interactivity, a mobile navigation menu that toggles open and closed, or a \"copy my email\" button, is enough to demonstrate real frontend skill without over-engineering a simple site.</p><p>Write your project descriptions from the reader's point of view: what problem did the project solve, what did you specifically build, and what would you improve if you kept working on it. That last, honest detail is a small but effective signal of real engineering judgment, since it shows you can evaluate your own work critically rather than just presenting it as finished and perfect.</p>"
+            },
+            {
+              "body": "<h2>Content Before Polish</h2><p>Write the actual text content of your portfolio, your bio, your project descriptions, before spending time on visual polish. A beautifully styled page with vague, generic copy (\"I am a passionate developer who loves to code\") persuades no one; a plainly styled page with specific, concrete project write-ups is far more compelling. Once your content is solid, apply the responsive layout skills from Weeks 1 and 2, and treat this project as the anchor piece of the public GitHub profile you started building in Week 5.</p><p>It also helps to look at your portfolio the way a stranger would: open it in a private browser window with no context, and see whether it answers \"who is this and can they help me\" within the first few seconds of scrolling. If a visitor has to hunt for what you actually do or click around to find a single working project link, tighten the layout and the copy before adding anything new. A short, honest, well-organized portfolio will consistently beat a longer one padded with unfinished or vaguely described work.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Building a Responsive Business Website",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Thinking Like a Client's Visitor</h2><p>A business website serves a different goal than a personal portfolio: a visitor typically arrives wanting to answer one of a small number of questions quickly, what does this business offer, where are they, how do I contact or buy from them. A strong business site structure reflects that directly: a hero section stating what the business does in one sentence, a section describing services or products, a section building trust (testimonials, team, or credentials), and clear contact information or a call-to-action button, repeated near the top and the bottom of the page.</p><p>Navigation should be simple and predictable: a handful of clearly labelled links (Home, Services, About, Contact) in a Flexbox navbar that collapses sensibly on mobile, exactly the pattern you practiced in Week 2. Avoid cleverness in navigation labelling; a confused visitor leaves rather than exploring further.</p>"
+            },
+            {
+              "body": "<h2>Layout Techniques in Practice</h2><p>This is the project where Grid and Flexbox work together most visibly: use Grid for the overall page sections and for any multi-column content area like a services grid or pricing table (<code>repeat(auto-fit, minmax(...))</code> from Week 2 is ideal here), and Flexbox inside individual components like the navbar, a testimonial card's internal layout, or a row of social icons in the footer.</p><p>Test the layout at every width as you build, not only at the end: resize your browser slowly from desktop width down to a narrow phone width and fix any awkward wrapping, overflowing text, or images that lose their aspect ratio as you go, rather than treating mobile responsiveness as a final pass. This project should also include at least one working form, even if it only logs input to the console for now, since forms appear on nearly every real business site.</p>"
+            },
+            {
+              "body": "<h2>Bringing In a Small Interactive Feature</h2><p>The brief for this course calls for an interactive JavaScript app in addition to the portfolio and business site; a natural way to satisfy both projects with one build is to embed a genuinely useful interactive feature directly into your business website: a pricing calculator, a simple booking-availability toggle, an FAQ accordion built with <code>classList.toggle()</code>, or a filterable list of services using the array methods from Week 3. Choose one feature you can build solidly rather than several built halfway; a single polished interactive element demonstrates your JavaScript skills far better than three broken ones.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Deploying Your Site to the Web",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>From Local Files to a Public URL</h2><p>A site sitting only in a folder on your own laptop is not yet a website anyone else can visit; it needs to be hosted on a server that is reachable over the internet, exactly the client-server model from Module 1. For static sites built with HTML, CSS, and JavaScript (no server-side code), several reputable providers offer free hosting that deploys directly from a GitHub repository: pushing a commit to your repository automatically triggers a new deployment of your live site within a minute or two.</p><p>The general workflow across these providers is consistent: connect your GitHub account, choose the repository to deploy, confirm the folder containing your <code>index.html</code> (often the repository root), and the provider gives you a live URL. From then on, every <code>git push</code> to your main branch republishes the site automatically, which is precisely why the Git and GitHub habits from Week 5 matter beyond just backup and collaboration.</p>"
+            },
+            {
+              "body": "<h2>Pre-Deployment Checklist</h2><p>Before sharing a live link with anyone, walk through a short but important checklist: confirm every internal link and image path works correctly using lowercase, hyphenated filenames (recall Module 1's note that many servers are case-sensitive, even if your own machine is not); check the page on an actual phone, not just a resized browser window, since real touchscreens and real mobile browsers occasionally reveal issues a resized desktop browser does not; and run your page through your browser's Lighthouse audit (built into Chrome DevTools, under the \"Lighthouse\" tab) which scores performance, accessibility, and SEO and lists specific, actionable fixes.</p><p>Fix at least the accessibility and SEO issues Lighthouse flags before calling a project finished; most of them, a missing <code>alt</code> attribute, a missing <code>&lt;meta name=\"description\"&gt;</code>, low text contrast, are quick fixes that directly reinforce the Module 1 lesson that accessible HTML and search-friendly HTML are the same underlying discipline.</p>"
+            },
+            {
+              "body": "<h2>A Habit, Not a One-Time Event</h2><p>Treat deployment as something you do early and often, not a final step reserved for a \"finished\" project. Deploy your portfolio site as soon as it has a working homepage, even with only one project listed, then keep improving it with regular commits and pushes. This gives you a real, shareable link to put on a CV or LinkedIn profile immediately, and it means you are never caught without a live example of your work when an opportunity comes up, which happens more often, and with less warning, than most beginners expect.</p><p>Get comfortable with the rhythm of small, frequent deployments rather than one big launch: commit a change, push it, watch the automatic redeploy succeed, and move on to the next improvement. This is the same workflow used by professional teams shipping production software many times a day, just at a much smaller scale, and building the habit now on your own projects means it will feel completely ordinary by the time you are doing it as part of a job.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Using AI Tools Critically for Frontend Work",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>What AI Coding Tools Are Genuinely Good At</h2><p>AI assistants integrated into modern editors, and chat-based AI tools, can meaningfully speed up frontend work: generating a first draft of a repetitive HTML structure, suggesting a CSS approach to a layout problem you can describe in words, explaining an unfamiliar error message, or writing a boilerplate function you can then adapt. Used this way, they act like a fast, occasionally wrong junior collaborator, not an authority whose output is automatically correct.</p><p>The speed gain is real and worth using deliberately. The habit worth building alongside that speed is treating every suggestion as a first draft you are responsible for, never as a finished answer you paste in and move on from.</p>"
+            },
+            {
+              "body": "<h2>Reviewing Every Line Before You Accept It</h2><p>Generated code fails in specific, recognizable ways: it can be subtly wrong (a Flexbox property that almost, but not quite, produces the intended layout), outdated (using an older pattern when a simpler modern one now exists), insecure (inserting user-controlled text into <code>innerHTML</code> without any thought to what a malicious visitor could do with that), or simply irrelevant to your actual file structure and naming conventions. None of these mistakes look obviously wrong at a glance; they look like ordinary code, which is exactly why blind acceptance is risky.</p><p>Before accepting any generated snippet, apply the same standard you would to your own code: read every line and confirm you understand what it does and why, run it and actually check the result matches what you asked for and looks right at multiple screen widths, and check that it matches the patterns you have learned this course, semantic HTML, <code>const</code> by default, <code>===</code>, event delegation, rather than an unfamiliar style you cannot yet evaluate. If you cannot explain a line of generated code to someone else, do not ship it yet.</p>"
+            },
+            {
+              "body": "<h2>Where to Draw the Line</h2><p>A useful personal rule: use AI tools freely for scaffolding, boilerplate, and explaining concepts, but write the core logic of anything you are specifically trying to learn yourself first, then compare it against a suggestion afterward if you want a second opinion. This course's projects are exactly where that logic-writing muscle gets built; leaning on AI to generate the interactive features of your business site's calculator or your portfolio's mobile menu skips the exact practice that makes you capable of debugging, extending, or explaining that code later, in an interview or on the job.</p><p>As you finish this course, treat AI tools the way you would treat a fast, sometimes-wrong collaborator: valuable for speed, never a substitute for understanding your own code well enough to defend every line of it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Deployment, Accessibility, SEO & Using AI Critically",
+            "description": "Check your understanding of planning real sites, deployment, pre-launch checks, and using AI coding tools responsibly.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What should a portfolio site prioritize above visual flourishes?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Animated backgrounds",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Clear, specific project descriptions and fast, mobile-friendly performance",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "As many projects as possible, regardless of quality",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A unique custom font on every page",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Once a static site is deployed from a GitHub repository, pushing a new commit to the main branch typically triggers an automatic redeploy.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Chrome DevTools' Lighthouse audit evaluates a page's:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Git commit history",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Performance, accessibility, and SEO, among other categories",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Database schema",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Domain registration status",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which practices reflect using AI coding tools critically rather than blindly?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Reading and understanding every generated line before accepting it",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Testing generated code at multiple screen widths before trusting it",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Pasting in suggestions without running them",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Checking that generated code matches patterns you actually understand",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Inserting untrusted, user-controlled text directly into innerHTML without any consideration is a safe, standard practice.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why is it recommended to deploy a portfolio site early, even before it feels finished?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Because free hosting providers delete inactive sites",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Because it gives you a real, shareable link and keeps you from being caught without a live example",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Because deployment is only possible once per project",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Because Lighthouse audits require a live URL to run at all",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Build Your Personal Portfolio Site",
+      "description": "A responsive, semantic, accessible personal portfolio site showcasing your skills and at least two projects, deployed to a live public URL.",
+      "instructions": "Using only HTML and CSS (with one small piece of genuine JavaScript interactivity, such as a mobile menu toggle or a copy-email button), build and deploy a personal portfolio site. Start by writing your actual bio and project descriptions before touching layout. Structure the page with semantic HTML (header, nav, main, section, footer). Build the layout mobile-first, using Flexbox and/or Grid so the page looks good from a narrow phone width up to a wide desktop. Push your work to a public GitHub repository with a short README, and deploy the site to a live URL using a static hosting provider connected to that repository. Submit the live URL and the GitHub repository link.",
+      "requirements": "- Uses semantic HTML5 elements (header, nav, main, section or article, footer) rather than only divs\n- Includes a clear headline stating who you are and what you do\n- Showcases at least two real projects, each with a short description of the problem solved and technologies used\n- Includes a working way to contact you (email link or contact form)\n- Fully responsive: no horizontal scrolling or broken layout at phone, tablet, and desktop widths\n- Uses Flexbox and/or CSS Grid for layout (not floats or manual positioning)\n- Every image has a meaningful alt attribute\n- Includes at least one small working JavaScript interaction\n- Code is committed to a public GitHub repository with a README explaining the project\n- Deployed to a live, publicly accessible URL",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 240
+    },
+    {
+      "kind": "project",
+      "title": "Build a Responsive Business Website with an Interactive Feature",
+      "description": "A responsive, multi-section business website for a fictional or real small business, including one genuinely useful interactive JavaScript feature and data fetched from a public API where relevant.",
+      "instructions": "Choose a small business concept (real or fictional): a cafe, a tutoring service, a repair shop, anything with a plausible set of services and customers. Build a multi-section business website (hero, services or products, trust/testimonials, contact) with a responsive navigation bar that collapses sensibly on mobile. Include at least one working form (e.g. a contact or booking form) with both HTML validation attributes and at least one piece of custom JavaScript validation. Build one genuinely interactive JavaScript feature relevant to the business, for example a pricing calculator, an FAQ accordion, or a filterable services list, using DOM manipulation and event handling from Weeks 3 and 4. If relevant to your business concept, fetch and render at least one set of data from a public API using fetch and async/await, with a loading state and a graceful error message on failure. Deploy the finished site to a live URL and push all code to a public GitHub repository.",
+      "requirements": "- Multi-section layout (hero, services/products, trust section, contact) built with a sensible combination of Grid and Flexbox\n- Responsive navigation that adapts cleanly to mobile screens\n- At least one working form with both HTML validation attributes and custom JavaScript validation logic\n- At least one genuinely interactive JavaScript feature built with DOM manipulation and event listeners (not copy-pasted without understanding it)\n- If applicable, at least one fetch() call using async/await with a visible loading state and a handled error case\n- Passes a Chrome Lighthouse check with no major flagged accessibility issues (missing alt text, missing form labels, poor contrast)\n- Code committed to a public GitHub repository with a clear README\n- Deployed to a live, publicly accessible URL\n- Every generated or AI-assisted line of code can be explained by the student in their own words if asked",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 300
+    }
+  ]
+}

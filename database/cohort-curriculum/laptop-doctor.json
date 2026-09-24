@@ -1,0 +1,764 @@
+{
+  "course": {
+    "title": "Laptop Doctor: Diagnose, Repair & Restore",
+    "subtitle": "A hands-on, 6-week path from curious beginner to confident laptop repair technician",
+    "description": "Learn to open, diagnose, and fix real laptops with a repeatable, professional method. Over six weeks you will master the anatomy of a laptop, build a fault-finding checklist, replace RAM, storage, keyboards, screens and batteries, reinstall operating systems safely, and learn how to run a trustworthy repair business. No prior electronics or IT experience is assumed.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 477,
+    "tags": ["hardware-repair", "laptops", "computer-engineering", "IT", "cohort"],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Week 1: Laptop Anatomy, Tools & Safe Disassembly",
+      "description": "Get to know every major component inside a laptop, assemble a proper repair toolkit, and learn the safety rules that protect you and the machine.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "Meet the Patient: Laptop Anatomy 101",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Why Anatomy Comes First</h2><p>You cannot fix what you cannot name. Every experienced technician diagnoses faster than a beginner for one simple reason: they already have a mental map of the machine before they remove a single screw. When a customer says \"my laptop is slow\" or \"it won't turn on,\" that map lets you immediately narrow the search to a handful of likely components instead of guessing randomly. This lesson builds that map. We will walk through the major subsystems of a typical laptop from the outside in, in the same order you will usually encounter them during a real repair: the case and battery, the motherboard and its attached components, and the display assembly. Keep in mind that laptops from different brands and price points arrange these parts differently, but the underlying subsystems are remarkably consistent across almost every consumer and business laptop built in the last fifteen years. Once you can name a part and describe its job in one sentence, you are ready to start reasoning about failures instead of memorising repair steps by rote.</p>" },
+            { "body": "<h2>The Core Components</h2><ul><li><strong>Motherboard (mainboard):</strong> the central circuit board that everything else plugs into. It carries the CPU, chipset, power circuitry, and connectors for every other part.</li><li><strong>CPU (processor):</strong> usually soldered directly to the motherboard in modern laptops. It executes instructions and generates significant heat, which is why it always sits under a heatsink.</li><li><strong>RAM (memory):</strong> temporary, high-speed working memory the system uses while running. It is volatile, meaning its contents are lost when power is removed. Laptop RAM is usually a SODIMM module that clips into a slot, though some ultrabooks solder RAM to the board.</li><li><strong>Storage (HDD/SSD/NVMe):</strong> where the operating system, programs and files live permanently. Unlike RAM, storage keeps its data with the power off.</li><li><strong>Battery:</strong> a rechargeable lithium-ion or lithium-polymer pack that lets the laptop run without mains power.</li><li><strong>Display assembly:</strong> the screen, its backlight, and the hinge/lid that houses them, connected to the motherboard by a thin ribbon cable.</li><li><strong>Cooling system:</strong> heat pipes, a fan, and thermal paste or pads that move heat away from the CPU and GPU.</li></ul>" },
+            { "body": "<h3>Ports, Peripherals and the Bigger Picture</h3><p>Beyond the core, every laptop also has a keyboard and trackpad (usually one combined assembly under the palm rest), a Wi-Fi/Bluetooth card (a small M.2 or Mini PCIe card near the RAM), speakers wired to the motherboard, a webcam and microphone, and a variety of external ports: USB, HDMI, audio jack, and a DC power jack where the charger plugs in. There is also a small coin-cell CMOS battery that keeps the system clock and basic firmware settings alive when the main battery is removed. Finally, every laptop runs firmware called UEFI or BIOS, stored in a chip on the motherboard, which initialises hardware before the operating system loads. When you open your first laptop in the next lesson, try to physically point out each of these parts before you touch anything. Being able to say \"that is the Wi-Fi card, that is the battery connector\" out loud is the single fastest way to turn textbook knowledge into working diagnostic instinct.</p>" }
+          ]
+        },
+        {
+          "title": "Your Repair Toolkit and Workbench Setup",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Building a Toolkit That Won't Let You Down</h2><p>Using the wrong tool is the single most common cause of avoidable laptop damage: a slightly-too-large Phillips head strips a screw, a metal spudger shorts a circuit, or a kitchen knife cracks a plastic clip that was never meant to flex that far. A proper toolkit is inexpensive and will pay for itself on your very first job. At minimum you need: a precision screwdriver set with Phillips #00 and #0 heads, Torx bits from T3 to T8, and a Pentalobe bit if you plan to service Apple laptops; a nylon or plastic spudger and a set of plastic opening picks for prying panels and disconnecting connectors without scratching the board; anti-static tweezers for handling small screws and cables; a small magnetic parting mat or a set of labelled containers to keep screws organised by removal step; a can of compressed air and a soft anti-static brush for cleaning dust; thermal paste and isopropyl alcohol (90% or higher) with lint-free swabs for cooling system work; and a multimeter for basic electrical checks such as testing a charger's output voltage.</p>" },
+            { "body": "<h3>Setting Up a Safe, Efficient Workbench</h3><p>Your environment matters almost as much as your tools. Work on a hard, flat, well-lit surface, never on a carpet, a bed, or a fabric sofa, all of which generate static electricity and make it easy to lose small parts. Keep the surface clear of clutter and food or drink, since a spilled cup near an open laptop can end a repair before it starts. A head lamp or an adjustable desk lamp is invaluable for seeing inside a case, and a phone or camera on a small tripod is one of the most underrated tools in this list: photograph each disassembly step, especially cable routing and screw positions, before you move to the next one. This single habit will save you more time during reassembly than any physical tool you own. Finally, keep a notepad or a simple spreadsheet nearby to log the model number, the screws removed, and any anomalies you notice, such as a missing screw from a previous repair or a damaged clip. Professional technicians are not necessarily faster because they work harder; they are faster because they never have to backtrack.</p>" }
+          ]
+        },
+        {
+          "title": "Electrostatic Discharge (ESD) and Electrical Safety",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>The Invisible Threat: Electrostatic Discharge</h2><p>The human body can accumulate several thousand volts of static charge simply by walking across a floor or shifting in a chair, yet you will rarely feel a shock below about 3,000 volts. Unfortunately, many electronic components, particularly memory chips, storage controllers, and the CPU, can be permanently damaged by discharges as small as 100 volts, well below what you can feel or hear as a spark. This is why ESD safety is not optional theatre; it is the difference between a component that works for years and one that fails mysteriously days or weeks after a repair, long after you have moved on to another job and lost the chance to learn from the mistake. Before touching any internal component, always ground yourself: wear an anti-static wrist strap clipped to a bare metal part of the laptop's chassis, or to a dedicated ESD mat that the laptop also sits on. If you have no wrist strap available, at minimum touch a large grounded metal object, such as an unpainted radiator or the metal frame of a plugged-in (but switched off) desktop PC, before handling any board or module, and repeat this periodically as you work.</p>" },
+            { "body": "<h3>Working with Power Safely</h3><p>Never open a laptop while it is connected to AC power. Unplug the charger, then remove the battery if it is user-removable, or disconnect the internal battery connector as your very first step once the case is open, before touching any other component. This prevents accidental short circuits and protects you if a fault has left any part of the board live. For laptops with internal, non-removable batteries, disconnect the battery cable from the motherboard immediately after removing the bottom panel, before you do anything else, including cleaning dust. Some residual charge can remain in capacitors on the motherboard for a short time after power is removed; avoid bridging exposed solder points with metal tools, and treat any board as if it might still hold a small charge. Store all antistatic bags that come with replacement parts and reuse them to store the old parts you remove, both to protect the components and to keep your workspace organised. Treat every internal component, even ones you believe are faulty, with the same care you would give a good one; a part you think is dead today might be exactly what a customer needs for a data recovery next week.</p>" },
+            { "body": "<h3>Battery Safety: A Special Danger</h3><p>Lithium-ion and lithium-polymer batteries deserve their own set of rules because, unlike most other laptop parts, a damaged battery can catch fire. Before opening any laptop, look at the battery through any visible gap or once the case is open: a battery that looks puffed, swollen, or has separated from its casing must be handled with extreme caution. Never puncture, bend, crush, or apply heat to a swollen battery. Do not attempt to charge it. Place it in a fireproof metal container or a bag of sand if you must move it, keep it away from other flammable materials, and dispose of it through a proper battery or e-waste recycling channel rather than a normal bin. If a swollen battery is pressing against the keyboard or trackpad, this is often the actual cause of a customer's complaint about a sticky key or unresponsive trackpad, so always check battery condition early in any diagnosis involving those symptoms. Treat every used lithium battery you handle, swollen or not, as a genuine safety component, not just an electronic part.</p>" }
+          ]
+        },
+        {
+          "title": "Safe Disassembly: A Step-by-Step Walkthrough",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>A Repeatable Disassembly Method</h2><p>Most laptop repairs fail not because the technician misdiagnosed the fault, but because something was broken or lost during disassembly or reassembly. A repeatable method turns this risky phase into a routine one. Start by clearing your workbench and gathering your tools, then power the laptop off completely (never sleep or hibernate) and unplug the charger. Close the lid, flip it over, and remove any user-accessible battery. Photograph the underside before removing a single screw, noting the screw layout, since laptops frequently use different screw lengths in different positions; a longer screw forced into a shorter hole can crack the case or pierce a component underneath. Remove the screws into a labelled tray or a printed diagram of the bottom panel where you mark each screw's original position. Many bottom panels also hide one or two screws under rubber feet or under a warranty sticker, so check the manufacturer's service manual or a reputable teardown reference for your exact model if the panel resists after all visible screws are out.</p>" },
+            { "body": "<h3>Opening the Case and Reaching Components</h3><p>Once the visible screws are out, use a plastic opening pick, never a metal screwdriver, to gently release the clips holding the bottom panel, working around the edges rather than prying hard at one spot. If it resists strongly, stop and re-check for a hidden screw rather than forcing it, since cracked plastic clips are a very common and entirely avoidable repair injury. With the panel off, disconnect the battery connector before touching anything else. From here, most repairs (RAM, storage, Wi-Fi card, fan) are directly accessible. To reach the keyboard, screen, or motherboard itself typically requires removing the palm rest or the whole top case, which involves more screws, often from underneath the keyboard as well, and sometimes a small ribbon cable for the trackpad or a fingerprint reader. Take your time here and photograph every ribbon cable's position and orientation before disconnecting it.</p>" },
+            { "body": "<h3>Handling Ribbon Cables and ZIF Connectors</h3><p>Many internal cables use a Zero Insertion Force (ZIF) connector: a small locking flap sits on top of or beside the socket. To release one, gently flip or slide the locking flap open first, usually by about 90 degrees, and only then slide the ribbon cable out. Pulling directly on the cable while the flap is still locked is the most common way beginners tear the delicate copper traces inside a ribbon cable, an expensive and sometimes irreplaceable mistake. When reconnecting, insert the ribbon fully and evenly, check that it is seated straight, not at an angle, and then close the locking flap to clamp it in place. Before fully closing the case at the end of any repair, always do a test power-on with the panel loosely resting in place, confirming the display, keyboard and any replaced component work before you commit to screwing everything shut. This single check habit prevents the frustrating experience of reopening a fully reassembled laptop because one connector was not fully seated.</p>" }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Laptop Anatomy, Tools & Safe Disassembly",
+            "description": "Test your understanding of laptop components, essential tools, ESD safety, and safe disassembly practices.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the primary role of RAM in a laptop?",
+                "points": 1,
+                "options": [
+                  { "text": "Temporary, high-speed working memory used while the system is running", "is_correct": true },
+                  { "text": "Permanent storage for the operating system and files", "is_correct": false },
+                  { "text": "Converting AC power from the charger into DC power", "is_correct": false },
+                  { "text": "Cooling the CPU during heavy workloads", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What should you do first before touching any internal component to protect it from electrostatic discharge?",
+                "points": 1,
+                "options": [
+                  { "text": "Ground yourself using an anti-static wrist strap or by touching a grounded metal object", "is_correct": true },
+                  { "text": "Blow compressed air over the component", "is_correct": false },
+                  { "text": "Rub your hands together quickly", "is_correct": false },
+                  { "text": "Wear rubber gloves", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "It is safe to open and work inside a laptop while it is still plugged into AC power, as long as it is turned off.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are essential items in a basic laptop repair toolkit? (select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Precision screwdriver set (Phillips and Torx)", "is_correct": true },
+                  { "text": "Plastic spudger and opening picks", "is_correct": true },
+                  { "text": "Anti-static wrist strap or ESD mat", "is_correct": true },
+                  { "text": "A flat-blade kitchen knife for prying panels", "is_correct": false },
+                  { "text": "A metal screwdriver for releasing plastic clips", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Before disconnecting a ribbon cable from a ZIF (Zero Insertion Force) connector, what must you do first?",
+                "points": 1,
+                "options": [
+                  { "text": "Flip or slide open the connector's locking flap", "is_correct": true },
+                  { "text": "Pull the cable straight out with firm, steady force", "is_correct": false },
+                  { "text": "Apply isopropyl alcohol to loosen the adhesive", "is_correct": false },
+                  { "text": "Heat the connector gently with a hair dryer", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 2: Building Your Diagnostic Checklist",
+      "description": "Learn a structured method for isolating faults and apply it to the four most common laptop complaints: no power, overheating, slow performance, and dead screens.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "The Diagnostic Mindset: Isolating the Fault",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Think Like a Doctor, Not a Mechanic</h2><p>A good repair technician behaves less like someone following a flowchart and more like a doctor running a differential diagnosis. You gather symptoms, rule out the most likely and easiest-to-test causes first, and narrow down toward the actual fault using evidence rather than guesswork. Start every job the same way: interview the customer. Ask when the problem started, whether anything changed beforehand (a drop, a spill, a software update, exposure to heat or rain), whether the problem is constant or intermittent, and what exactly happens when it fails, in their own words. Customers often bury the most useful clue in a casual sentence, such as \"it's been doing this since I dropped my bag,\" so listen for those details rather than only asking direct yes/no questions. Write these details on your job card immediately; memory is unreliable once you are three repairs deep into your day.</p>" },
+            { "body": "<h3>Isolate Before You Open</h3><p>Before removing a single screw, try to isolate whether the fault is hardware or software, and if hardware, which subsystem. Simple, non-destructive tests come first: try a different, known-good charger and cable; try booting with the battery removed and only AC connected, or vice versa; try an external monitor and keyboard to see whether the fault follows the internal part or disappears; listen for fan noise, beep codes, or drive activity sounds; and check for any diagnostic LEDs on the case, which many manufacturers use to indicate specific fault codes documented in their service manuals. Each of these tests costs you almost nothing and can eliminate entire categories of possible causes in seconds. The golden rule of diagnosis is to change only one variable at a time: if you swap the RAM and the charger simultaneously and the fault disappears, you have not learned which one fixed it. Work methodically, note the result of each test on your job card, and only escalate to full disassembly once the simple, reversible tests have narrowed the search.</p>" },
+            { "body": "<h3>Swap Testing with Known-Good Parts</h3><p>Once you are inside the case, the single most powerful diagnostic technique is swapping a suspected faulty part with one you know works, and observing whether the fault follows the part or stays with the machine. A shop that services many laptops benefits enormously from keeping a small stock of known-good RAM sticks, a spare SATA and NVMe drive with a bootable test operating system, and a couple of spare chargers of common voltages, purely for testing. If you swap in a known-good RAM stick and the no-boot symptom disappears, you have your answer without needing to buy a diagnostic tool. If it persists, you have ruled RAM out entirely and can move to the next suspect with confidence. This approach is faster and more reliable for a beginner than trying to interpret beep codes or POST error screens from memory, and it builds the exact instinct that experienced technicians rely on daily.</p>" }
+          ]
+        },
+        {
+          "title": "No-Power and Won't-Boot Faults",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>Working Through a No-Power Complaint</h2><p>\"It doesn't turn on\" is one of the most common complaints and also one of the most systematically solvable, because the power delivery path is short and testable. First, check the charger itself: use a multimeter to confirm it is outputting its rated voltage at the tip, since a failed charger or a frayed cable is a very frequent and cheap-to-fix cause. Next, inspect the DC jack on the laptop for looseness, bent pins, or a jack that has been pushed loose from its solder points on the motherboard, which happens from years of plugging and unplugging or from the cable being stepped on. If the charger and jack both check out, remove the battery (if removable) and try powering from AC only, then try the reverse, powering from battery only with the charger disconnected; this tells you whether the fault lies in the battery, the charging circuit, or elsewhere. Also perform a \"hard reset\": with the laptop unplugged and the battery removed or disconnected, hold the power button for 30 seconds to drain any residual charge from capacitors, then reconnect power and try again. This resolves a surprising number of no-boot faults caused by a confused power-management state.</p>" },
+            { "body": "<h3>Distinguishing No-Power from Won't-Boot</h3><p>True no-power means absolutely nothing happens: no lights, no fan spin, no sound. Won't-boot means the laptop powers on, fans spin and lights come on, but it never reaches the operating system or even the manufacturer's logo screen. These are different fault families. True no-power most often points to the charger, DC jack, battery, or a motherboard power circuit failure (such as a blown fuse or failed voltage regulator), and if your simple swap tests do not resolve it, the motherboard itself is a common suspect, often requiring board-level repair beyond beginner scope, or replacement. Won't-boot, on the other hand, more often points to RAM, storage, or a corrupted firmware/BIOS setting, and is usually far cheaper and faster to resolve. Reseat the RAM (remove it and reinsert firmly), and if there are two sticks, test with only one installed at a time to rule out a single bad module. Listen for beep codes, which many BIOS firmwares use to signal specific hardware failures, most commonly a repeating pattern that indicates a memory fault.</p>" },
+            { "body": "<h3>When Swelling Batteries Cause Power Faults</h3><p>Do not overlook the battery as a mechanical, not just electrical, cause of no-power symptoms. A swollen battery can physically push against the motherboard or the palm rest hard enough to disconnect an internal cable, misalign a connector, or even crack a solder joint. If a laptop that previously worked fine has developed a no-power fault alongside a palm rest that feels slightly raised or a trackpad that has become stiff, inspect the battery for swelling before you suspect the motherboard. Removing a swollen battery (following the safety precautions from Module 1) and testing the laptop on AC power alone, with the battery connector unplugged, is both a diagnostic step and often the actual fix, once the customer agrees to a battery replacement.</p>" }
+          ]
+        },
+        {
+          "title": "Overheating, Thermal Throttling and Fan Faults",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>Recognising an Overheating Laptop</h2><p>Overheating rarely announces itself directly; customers usually describe it indirectly as \"it's slow,\" \"it shuts down randomly,\" \"the fan is really loud,\" or \"it's too hot to hold.\" All modern CPUs and GPUs include thermal protection that deliberately reduces performance, a behaviour called thermal throttling, once internal temperatures approach unsafe limits, and will force a shutdown entirely if temperatures continue to climb. So a laptop that throttles under load can feel simply \"slow\" during gaming or video editing while behaving normally for light browsing, which is a strong diagnostic clue pointing toward heat rather than a generally weak or failing system. Physically, touch the underside and the exhaust vent area (carefully, since it can be genuinely hot) and listen to the fan: a fan that runs constantly at high speed, or one that makes a grinding or ticking noise, both suggest the cooling system is struggling or its bearing is failing.</p>" },
+            { "body": "<h3>The Two Root Causes: Airflow and Thermal Interface</h3><p>Almost all overheating faults trace back to one of two root causes. The first is blocked airflow: dust and lint accumulate on the intake vents and inside the fan and heatsink fins over months or years of use, especially in dusty environments, and eventually choke off airflow almost completely. The second is a degraded thermal interface: the thermal paste (or, on some models, thermal pads) that transfers heat from the CPU/GPU die to the heatsink dries out and loses its effectiveness over three to five years, or was applied poorly or unevenly during a previous repair. Both causes are fully within a beginner technician's ability to fix. Clean the fan and heatsink fins thoroughly using compressed air (holding the fan blades still while blowing air through them, to avoid over-spinning the bearing) and a soft anti-static brush, working from the exhaust vent inward. Then remove the heatsink assembly, clean off the old, dried thermal paste from both the CPU/GPU die and the heatsink contact plate using isopropyl alcohol and a lint-free cloth, and apply a fresh, thin, even layer of quality thermal paste (roughly a grain-of-rice-sized amount for most laptop dies) before reseating the heatsink and its screws in the correct torque sequence, usually diagonal, as indicated by numbers stamped near each screw.</p>" },
+            { "body": "<h3>When It Isn't Simply Dust and Paste</h3><p>If cleaning and repasting do not resolve the issue, check the fan itself for wear: spin it gently by hand with the laptop off to feel for grinding, or listen for a rattle when the laptop is tilted, which may indicate a failing bearing needing fan replacement. Also confirm the heatsink is making full contact by checking for bent heat pipes or a warped baseplate, both of which can occur after a drop and prevent good thermal transfer even with fresh paste. Finally, check whether the BIOS or firmware's fan curve is configured sensibly; some units allow a \"performance\" or \"quiet\" fan profile in setup that a previous owner may have changed. Always retest under load (a demanding task like a video render or benchmark for ten to fifteen minutes) rather than at idle, since idle temperatures rarely reveal a marginal cooling fault.</p>" }
+          ]
+        },
+        {
+          "title": "Slow Performance and Dead/Damaged Screen Diagnosis",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>Diagnosing \"It's Just Slow\"</h2><p>Slow performance is the vaguest complaint you will receive, but it resolves into a short, testable list of usual suspects. The single most common cause on older laptops is a mechanical hard disk drive (HDD) struggling under a modern operating system; if the laptop still uses a spinning HDD, this is almost always worth checking and addressing first, as covered in Module 3. Beyond storage, check available RAM and how much is in active use; a system regularly running out of free memory will constantly swap data to disk, causing severe slowdowns. Check for excessive startup programs and background processes, malware or unwanted browser extensions, and a drive that is nearly full, since operating systems need free space to manage temporary files and virtual memory efficiently. Also revisit the overheating checklist above: thermal throttling from a dust-clogged cooler is frequently mistaken by customers for \"the computer just got old,\" when in fact cleaning the cooling system restores much of the lost performance.</p>" },
+            { "body": "<h3>Reading Drive Health Before You Blame Something Else</h3><p>A failing drive, whether HDD or SSD, often causes slowness before it causes outright failure, because the drive's controller quietly retries and reallocates bad sectors in the background, adding delay to every read and write. Check the drive's S.M.A.R.T. (Self-Monitoring, Analysis and Reporting Technology) attributes using any standard diagnostic utility; rising reallocated sector counts, pending sector counts, or an increasing count of uncorrectable errors are strong evidence the drive itself is degrading and should be backed up immediately and replaced, rather than simply reinstalling the operating system on the same failing hardware.</p>" },
+            { "body": "<h3>Dead and Damaged Screen Diagnosis</h3><p>When a customer reports a black or damaged screen, your first and most important test is connecting an external monitor via HDMI or the laptop's video output. If the external monitor shows a clear image while the internal screen stays black, the motherboard and GPU are working, and the fault is isolated to the display assembly: most commonly the LCD cable connection at either end, a failed backlight, or a cracked panel. If the external monitor also shows nothing, suspect the motherboard, GPU, or RAM instead, and return to the won't-boot checklist. To tell a backlight failure from a panel failure, shine a bright flashlight at a shallow angle across the \"black\" screen in a dark room; if you can faintly make out a desktop image, the panel itself is working but the backlight or its power circuit has failed, whereas a screen showing no image at all under this test, combined with a working external monitor, usually indicates a failed or disconnected LCD cable rather than the panel itself. Visible cracks, dark ink-like blotches, or a spreading discoloured patch confirm physical panel damage requiring replacement, covered in Module 4.</p>" }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Diagnostic Checklist Fundamentals",
+            "description": "Check your grasp of fault-isolation method and the no-power, overheating, slow-performance and dead-screen diagnostic paths.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "true_false",
+                "prompt": "When diagnosing a laptop, you should always suspect a failed motherboard before checking the charger, battery, or RAM.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A laptop's screen shows nothing, but connecting an external monitor displays a normal image and everything else works fine. What does this most likely indicate?",
+                "points": 1,
+                "options": [
+                  { "text": "The fault is isolated to the display assembly (cable, backlight, or panel)", "is_correct": true },
+                  { "text": "The motherboard has completely failed", "is_correct": false },
+                  { "text": "The RAM needs to be replaced", "is_correct": false },
+                  { "text": "The hard drive has failed", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are common causes of laptop overheating? (select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Dust buildup blocking airflow through vents and fins", "is_correct": true },
+                  { "text": "Dried-out or degraded thermal paste", "is_correct": true },
+                  { "text": "A failing fan bearing", "is_correct": true },
+                  { "text": "Having too much RAM installed", "is_correct": false },
+                  { "text": "Using a newly installed SSD", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is \"thermal throttling\"?",
+                "points": 1,
+                "options": [
+                  { "text": "A protective mechanism that reduces CPU/GPU performance as temperatures approach unsafe limits", "is_correct": true },
+                  { "text": "A setting that permanently disables the cooling fan", "is_correct": false },
+                  { "text": "A type of malware that overheats laptops on purpose", "is_correct": false },
+                  { "text": "A method for testing battery health", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A clicking or grinding noise from a hard disk drive is a normal part of operation and can safely be ignored.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 3: RAM & Storage Diagnosis, Replacement and Upgrades",
+      "description": "Understand memory and storage technologies, diagnose faults, and confidently perform upgrades and replacements.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "Understanding RAM: Types, Speeds and Compatibility",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>RAM Generations and Form Factors</h2><p>Laptop RAM comes in generations, DDR3, DDR4, and DDR5 being the most common you will encounter, each physically keyed so that a module from one generation cannot be inserted into a slot designed for another; the notch position on the module's contact edge lines up only with the matching slot. These modules are called SODIMMs (Small Outline Dual In-line Memory Modules), distinct from the larger DIMMs used in desktop PCs. Some modern ultrabooks solder RAM directly to the motherboard to save space, which means it cannot be upgraded or replaced at all, so always check whether a laptop has an accessible SODIMM slot (often behind a small panel or under the keyboard) before promising a customer a RAM upgrade.</p>" },
+            { "body": "<h3>Speed, Channels and Capacity</h3><p>Each RAM generation also has a speed rating measured in MHz (for example, DDR4-2666 or DDR4-3200), and the motherboard's chipset determines the maximum speed it supports. A faster module inserted into a system with a lower maximum will simply run at the system's supported speed rather than failing to work, but mixing two modules of different speeds together will cause both to run at the slower of the two speeds. Many laptops have two SODIMM slots and support dual-channel operation, meaning two matched modules (same capacity, ideally same speed and brand) installed together give a real, measurable performance improvement over a single module of the same total capacity, particularly for graphics-heavy and multitasking workloads. Before upgrading a customer's RAM, always confirm the motherboard's maximum supported capacity per slot and in total by checking the manufacturer's official specifications or a reputable service manual, since installing a module larger than the chipset supports can cause the system to fail to boot or to recognise only part of the installed capacity.</p>" }
+          ]
+        },
+        {
+          "title": "Diagnosing and Replacing/Upgrading RAM",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Symptoms of Failing RAM</h2><p>Bad RAM produces a distinctive symptom pattern: random blue-screen or kernel-panic crashes with no consistent trigger, failure to complete the boot process (sometimes with a repeating beep code), spontaneous restarts under load, or file and data corruption that appears and reappears inconsistently. These symptoms differ from a failing drive, which tends to cause slow, gradually worsening performance and specific read/write errors, and from overheating, which correlates closely with load and ambient temperature. A dedicated memory-testing utility such as MemTest86, run from a bootable USB drive overnight or for several passes, is the gold-standard way to confirm a RAM fault; genuine memory errors will show up as reported failures during the test, whereas a clean pass across several hours strongly suggests RAM is not the cause.</p>" },
+            { "body": "<h3>The Replacement and Upgrade Procedure</h3><p>To access RAM, follow your Module 1 disassembly method to reach the SODIMM slot, remembering to disconnect the battery first. Each slot has two small retention clips at the sides; gently spread them outward and the module will pop up at roughly a 30-degree angle, at which point you can slide it out. To insert a new or replacement module, align its notch with the slot's key, insert it at the same angle, and press down firmly and evenly until the retention clips snap closed on both sides automatically; never force a module that does not seem to align correctly, as this almost always means the generation or orientation is wrong. If a laptop has a single accessible slot and a second bank soldered to the board, always check the total achievable capacity before quoting a customer an upgrade, since the soldered amount is fixed and only the socketed slot can be changed. Once installed, boot the system and confirm in the firmware setup screen or operating system information panel that the full expected capacity is recognised; a system reporting less than expected usually means a module is not fully seated and should be reseated.</p>" },
+            { "body": "<h3>Advising Customers on RAM Upgrades</h3><p>RAM upgrades are one of the best value-for-money repairs you can offer, particularly for customers on 4GB systems trying to run modern web browsers and office software, where 8GB or 16GB makes a dramatic, immediately noticeable difference. Be honest, however, about diminishing returns: a customer whose real bottleneck is a mechanical hard drive or an overheating CPU will not see the improvement they expect from a RAM upgrade alone, so always diagnose the actual bottleneck (Module 2's checklist) before recommending or selling any single upgrade in isolation.</p>" }
+          ]
+        },
+        {
+          "title": "Storage Fundamentals: HDD vs SSD vs NVMe",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Three Storage Technologies, One Job</h2><p>All three technologies store the operating system, programs and files permanently, but they do it very differently. A hard disk drive (HDD) uses spinning magnetic platters and a moving read/write head, similar in principle to a record player; it is mechanical, relatively cheap per gigabyte, but slow, fragile to drops and shocks while spinning, and the leading cause of the \"my old laptop is unbearably slow\" complaint. A SATA solid-state drive (SSD) uses flash memory chips with no moving parts, fits the same 2.5-inch bay and uses the same SATA interface as most laptop HDDs, making it a very common drop-in upgrade, and is dramatically faster and more shock-resistant. An NVMe SSD also uses flash memory but connects through a much faster PCIe interface via a small M.2 card slot directly on the motherboard, offering the highest performance of the three, though it requires the motherboard to have a compatible M.2 slot.</p>" },
+            { "body": "<h3>Connectors and Compatibility</h3><p>M.2 slots use a keying system that matters for compatibility: a \"B key\" notch position supports SATA-based M.2 drives, an \"M key\" position supports NVMe (PCIe) drives, and some drives and slots support both with a \"B+M\" key. Always check a laptop's exact M.2 slot type in its official specifications before purchasing a replacement or upgrade drive, since a physically compatible connector does not guarantee the interface (SATA vs PCIe) matches; an NVMe-only slot will not run a SATA M.2 drive and vice versa in many designs. When in doubt, check the original drive's own label and part number, which usually states its interface directly, before ordering a replacement.</p>" },
+            { "body": "<h3>Health Monitoring Applies to Both</h3><p>Despite their different mechanisms, both HDDs and SSDs report health through S.M.A.R.T. attributes readable by standard diagnostic tools. For HDDs, watch reallocated sector count and pending sector count, both signs of developing physical media damage. For SSDs, watch the wear-leveling or media-wearout indicator, which estimates the percentage of the drive's rated write endurance consumed; a drive nearing 90-100% of its rated endurance should be flagged for replacement even if it has not yet produced errors. In both cases, a rising error count over successive checks, even a small one, is more meaningful than a single snapshot reading, so where possible, compare a fresh S.M.A.R.T. reading against the drive's history if the customer or a previous technician recorded one.</p>" }
+          ]
+        },
+        {
+          "title": "Diagnosing Storage Faults and Migrating/Upgrading Drives",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Recognising a Failing Drive</h2><p>A failing HDD often announces itself audibly: a repeating clicking sound (sometimes called the \"click of death\") usually means the read/write head is failing to park or read correctly and is a serious warning sign that the drive could stop responding entirely at any moment. Other signs include the operating system freezing for long periods during file operations, folders that suddenly appear empty or corrupted, and increasingly frequent \"disk read error\" messages during boot. SSDs fail less dramatically but no less seriously: a drive nearing its endurance limit may become read-only, refuse to boot, or simply vanish from the system's storage list entirely and unpredictably. In either case, the single most important action once you suspect drive failure is to stop writing new data to it immediately and prioritise backing up whatever is still readable before attempting any repair, reformat, or reinstall, a principle covered in full in Module 5.</p>" },
+            { "body": "<h3>Physically Replacing a Drive</h3><p>Replacing a 2.5-inch SATA HDD or SSD typically involves removing a small caddy or bracket held by two to four screws, sometimes accessible from the bottom panel directly, sometimes requiring fuller disassembly. Slide the old drive out of its connector carefully, straight along the connector's axis rather than at an angle, transfer the mounting bracket to the new drive if it is a separate part, and slide the new drive in the same way. M.2 drives are simpler: a single retention screw holds the far end of the card at a slight angle; remove the screw, lift the card out of its slot at that same angle, then insert the replacement at the same angle and press it flat before replacing the screw.</p>" },
+            { "body": "<h3>Migrating Data: Clone vs Clean Install</h3><p>When upgrading a working drive (for example, HDD to SSD) rather than replacing a failed one, you have two options. Cloning copies the entire drive, operating system, programs, settings and files, to the new drive using cloning software and either a USB-to-SATA/NVMe adapter or a temporary dual-drive setup, letting the customer resume exactly where they left off. This is faster for the customer but can carry over accumulated software issues. A clean install (Module 5) installs a fresh operating system and requires manually reinstalling programs, but produces a faster, more reliable result and is strongly preferred when the old drive showed any sign of corruption or was heavily cluttered. Always discuss both options and their tradeoffs with the customer before starting, and always complete a full backup of the old drive before beginning either process, regardless of which the customer chooses.</p>" }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "RAM & Storage Fundamentals",
+            "description": "Confirm your understanding of RAM compatibility, storage technologies, and drive diagnosis and replacement.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What does the term \"SODIMM\" refer to?",
+                "points": 1,
+                "options": [
+                  { "text": "The small outline memory module form factor used in laptops", "is_correct": true },
+                  { "text": "A type of laptop hard drive connector", "is_correct": false },
+                  { "text": "A wireless networking standard", "is_correct": false },
+                  { "text": "A brand of thermal paste", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Installing two RAM sticks of different speeds together will always cause the system to run at the higher of the two speeds.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which of the following storage types typically offers the fastest performance?",
+                "points": 1,
+                "options": [
+                  { "text": "NVMe SSD connected via M.2/PCIe", "is_correct": true },
+                  { "text": "SATA SSD in a 2.5-inch bay", "is_correct": false },
+                  { "text": "Traditional spinning HDD", "is_correct": false },
+                  { "text": "They all perform identically", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are genuine advantages of SSDs over traditional HDDs? (select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "No moving parts, making them more resistant to shock", "is_correct": true },
+                  { "text": "Significantly faster read/write speeds", "is_correct": true },
+                  { "text": "Always cheaper per gigabyte than HDDs", "is_correct": false },
+                  { "text": "Always available in higher maximum capacities than HDDs", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What does S.M.A.R.T. monitoring on a drive help you assess?",
+                "points": 1,
+                "options": [
+                  { "text": "The drive's health and likelihood of impending failure", "is_correct": true },
+                  { "text": "The laptop's Wi-Fi signal strength", "is_correct": false },
+                  { "text": "The battery's remaining charge cycles", "is_correct": false },
+                  { "text": "The CPU's current clock speed", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 4: Keyboards, Screens & Batteries",
+      "description": "Diagnose and replace the three components customers physically interact with most: the keyboard, the screen, and the battery.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Keyboard Diagnosis and Replacement",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>Common Keyboard Faults</h2><p>Most laptop keyboards use scissor-switch mechanisms beneath each key, connected through a membrane layer to a ribbon cable running to the motherboard. Faults generally fall into three categories: mechanical (one or two keys physically sticking, popped off, or requiring excessive force, usually solvable by cleaning or replacing a single keycap and its scissor clip rather than the whole keyboard), electrical/liquid damage (multiple keys unresponsive or producing the wrong characters, unusual \"ghost\" keypresses that were never pressed, often following a drink spill), and cable/connection faults (the entire keyboard, or one entire row or column of keys, stops responding, usually pointing to the ribbon cable or its ZIF connector at the motherboard). Always test with an external USB keyboard first: if the external keyboard works perfectly while the internal one has issues, you have confirmed the fault is isolated to the internal keyboard hardware or its connection, not the motherboard's input handling more broadly.</p>" },
+            { "body": "<h3>Responding to a Liquid Spill</h3><p>Speed and correct sequence matter enormously with spills. Advise the customer, and act yourself if the laptop is already in your hands, to power off immediately (not sleep or hibernate) and disconnect all power sources, then turn the laptop upside down in a tent shape to let liquid drain away from the motherboard rather than pooling on it, and avoid the temptation to power it on to \"check if it still works,\" which can turn a survivable spill into permanent short-circuit damage. Once safely open, disconnect the battery immediately, then clean any visible sticky residue (especially from sugary drinks) from the keyboard membrane and any exposed board area using isopropyl alcohol (90%+) and a soft brush or lint-free cloth, allowing full drying time, ideally 24-48 hours in a warm, dry, dust-free area, before any power-on attempt. Sugar and other residues left behind can cause corrosion and intermittent shorts for months after a spill even if the laptop appears to work initially, so always warn customers of this risk.</p>" },
+            { "body": "<h3>Replacing the Keyboard</h3><p>Keyboard replacement procedures vary significantly by model; some keyboards are removable from the top after releasing a few small tabs along the top edge, without needing to open the bottom case at all, while others require full disassembly to access screws from underneath. In both cases, the keyboard's ribbon cable typically connects via a ZIF connector on the motherboard, released using the flip/slide method from Module 1. Always order a replacement keyboard matched to the correct region/language layout (for example, US QWERTY versus UK QWERTY, which differ in several key positions and the Enter key shape) and the exact model, since even keyboards that look identical often use incompatible connector pinouts across model revisions.</p>" }
+          ]
+        },
+        {
+          "title": "Screen and Display Panel Diagnosis and Replacement",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Confirming the Diagnosis Before Ordering Parts</h2><p>Building on the dead-screen diagnosis from Module 2, before ordering a replacement panel always reconfirm with the external-monitor test and, where possible, the flashlight test to distinguish a backlight fault from a panel fault from a cable fault, since each requires a different, differently priced repair. A cracked or physically damaged panel, visible discoloured patches that spread over time, or a panel showing normal backlight but scrambled, shifted, or partially missing image data (often a sign of a damaged LCD cable or a panel's own driver board failing) all point toward panel or cable replacement rather than a motherboard fault. If the image is present and correct but very dim, even in a bright room, suspect the backlight or its inverter/driver circuit rather than the panel itself.</p>" },
+            { "body": "<h3>Matching the Correct Replacement Panel</h3><p>LCD panels are not universally interchangeable even within the same laptop model line; the same model may have shipped with panels from different manufacturers with different connector types (LVDS or eDP) and different resolutions or refresh rates. Always record the exact part number printed on a small sticker on the back of the existing panel before ordering a replacement, and cross-reference it against the connector type and resolution, since a panel that physically fits the bezel can still be electrically incompatible if the connector type or pin count differs. When in doubt, purchase from a supplier that lists compatibility by the laptop's exact model and part number rather than by panel size alone.</p>" },
+            { "body": "<h3>The Replacement Procedure</h3><p>Removing a screen assembly generally follows this order: remove the bezel, often held by small rubber-covered screws around its edge and light adhesive clips along the inner border, released by working a plastic pick gently around the perimeter; unscrew the panel from its metal mounting brackets, usually two to four screws per side; carefully lift the panel forward (it typically remains attached by its video cable, running through the hinge, until you disconnect it) and peel back the tape holding the cable connector before disconnecting it; and finally detach the two hinge screws on each side connecting the lid assembly to the base, if you are replacing the entire lid rather than just the panel. When installing the replacement, route the cable through the hinge exactly as the original was routed, since incorrect routing can pinch the cable when the lid is opened and closed repeatedly, causing an intermittent fault weeks later that is far harder to diagnose than the original complaint. Test the display fully, checking for dead pixels, even backlight brightness across the whole panel, and full range of hinge motion, before securing the bezel back in place.</p>" }
+          ]
+        },
+        {
+          "title": "Battery Health, Diagnosis and Safe Replacement",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>Understanding Battery Degradation</h2><p>Lithium-ion and lithium-polymer batteries degrade gradually through normal use, measured in charge cycles (one full cycle equals a complete discharge and recharge, even if spread across several partial charges). Most laptop batteries are rated for several hundred full cycles before capacity noticeably drops, typically to 80% or below of their original capacity, after which the customer usually notices meaningfully shorter runtime. Most operating systems can generate a battery health report showing design capacity versus current full-charge capacity and total cycle count, which is the most reliable, objective way to confirm degradation rather than relying on the customer's subjective sense of \"it doesn't last as long as it used to.\" A battery reporting less than roughly 50-60% of its original design capacity, or one whose reported runtime no longer matches its stated capacity at all (suggesting a cell imbalance or fault rather than simple wear) is a reasonable, defensible threshold for recommending replacement to a customer.</p>" },
+            { "body": "<h3>Recognising a Dangerous Battery</h3><p>Beyond ordinary degradation, always inspect for swelling before any other battery work: a swollen cell will often visibly bulge, push the trackpad or keyboard up unevenly, or cause the bottom panel to no longer sit flush. As covered in Module 1, never charge, puncture, bend, or apply heat to a swollen battery, and remove it as the priority safety task regardless of what other repair the customer originally requested. If a laptop arrives with an unrelated complaint but you discover a swollen battery during disassembly, always flag it to the customer immediately as a safety issue, even if they did not ask about the battery, since a swollen lithium cell is a genuine fire risk that should never be left in service.</p>" },
+            { "body": "<h3>Safe Replacement Procedure</h3><p>Replacement batteries must match the laptop's exact voltage and, ideally, watt-hour (Wh) rating; a significantly higher-capacity aftermarket battery can sometimes be used safely if it uses the same connector and voltage and is designed for the model, but always verify compatibility against the manufacturer's specification rather than assuming based on physical fit alone. For internal (non-user-removable) batteries, follow your Module 1 disassembly method, disconnect the battery connector first as always, then remove the retention screws and, if the battery is adhered with strong tape rather than only screwed down, use gentle, sustained pressure with a plastic spudger, working slowly along the adhesive strips, rather than levering or pulling sharply, which risks puncturing a cell. Dispose of the old battery responsibly through a battery or e-waste recycling program, never in general household waste, and never leave a removed battery, especially a swollen one, sitting unattended on your workbench near other equipment or flammable materials.</p>" }
+          ]
+        },
+        {
+          "title": "Common Repair Pitfalls and When to Refer to a Specialist",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Knowing the Edge of Your Competence</h2><p>Every good technician, at every level of experience, has a clear line beyond which they stop and refer a job elsewhere rather than risk making an expensive mistake worse. As a beginner finishing this module, that line should include: board-level motherboard repair (replacing individual surface-mount components such as a failed voltage regulator or a damaged USB port's solder pads), which requires hot-air rework equipment, a microscope, and specialised soldering skill well beyond this course's scope; data recovery from physically damaged drives (a drive making unusual mechanical noises, such as a hard drive's read/write head physically scraping, needs a clean-room environment to open safely, since dust ingress can destroy any remaining chance of recovery); and any device showing signs of prior water damage with visible corrosion on the motherboard itself, which often requires ultrasonic cleaning and component-level assessment. Recognising these limits and referring the customer to a specialist, rather than attempting a repair likely to fail, protects both your reputation and the customer's device from further, irreversible harm.</p>" },
+            { "body": "<h3>Avoidable Mistakes That Damage a Good Repair</h3><p>Beyond the hard technical limits above, most of the actual damage beginners cause comes from a short list of avoidable habits: forcing a connector or screw that resists rather than stopping to check for a hidden clip or a wrongly threaded screw; skipping the ESD precautions from Module 1 \"just this once\" on a quick job; failing to fully seat a ZIF connector's locking flap, causing an intermittent fault that appears days later; mixing up screws of different lengths during reassembly, which can crack a case or, worse, pierce a battery or a circuit trace on the far side of a mounting point; and rushing a reassembly without the test power-on step, only discovering a loose connection after the case is fully closed and sealed. None of these require advanced skill to avoid, only discipline and the habit of slowing down at exactly the moments where haste feels most tempting, usually the very last step of a long repair.</p>" }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Keyboards, Screens & Batteries",
+            "description": "Verify what you have learned about keyboard, screen, and battery diagnosis, replacement, and safety.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What should you do first if a laptop has just suffered a liquid spill and is still on?",
+                "points": 1,
+                "options": [
+                  { "text": "Power it off immediately and disconnect all power sources", "is_correct": true },
+                  { "text": "Continue using it to see if it still works", "is_correct": false },
+                  { "text": "Put it directly into an oven to dry it quickly", "is_correct": false },
+                  { "text": "Only unplug the charger but leave it powered on", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A swollen battery should be fully charged before removal so it is easier to test.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "During the flashlight test on a black screen, if you can faintly see a desktop image at a shallow angle, what does this most likely indicate?",
+                "points": 1,
+                "options": [
+                  { "text": "The panel itself works, but the backlight or its power circuit has failed", "is_correct": true },
+                  { "text": "The motherboard is completely dead", "is_correct": false },
+                  { "text": "The RAM needs replacement", "is_correct": false },
+                  { "text": "The keyboard ribbon cable is disconnected", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which precautions should be taken when replacing a laptop battery? (select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Match the replacement's voltage and watt-hour rating to the original", "is_correct": true },
+                  { "text": "Disconnect the battery connector before other disassembly steps", "is_correct": true },
+                  { "text": "Dispose of the old battery through proper recycling channels", "is_correct": true },
+                  { "text": "Pry the battery out quickly with a metal screwdriver to save time", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which of these situations should prompt a beginner technician to refer the job to a specialist?",
+                "points": 1,
+                "options": [
+                  { "text": "A hard drive making grinding or scraping mechanical noises that needs clean-room data recovery", "is_correct": true },
+                  { "text": "A single sticky key on an otherwise functional keyboard", "is_correct": false },
+                  { "text": "A dusty fan and dried thermal paste causing overheating", "is_correct": false },
+                  { "text": "A RAM upgrade request from a customer", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 5: OS Installs, Drivers, Backup & Data Recovery",
+      "description": "Safely back up customer data, perform clean operating system installs, configure drivers, and understand the basics of recovering data from failing drives.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "Preparing and Backing Up Data Before Any Repair",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Backup Comes Before Everything Else</h2><p>Before you reinstall an operating system, replace a drive, or perform any repair with even a small chance of affecting stored data, back up the customer's data, and get their explicit, written acknowledgement of what has and has not been backed up on your job card. This is not optional politeness; it is the single most important trust-building and liability-protecting habit in this entire trade, because customers judge a repair shop far more harshly for losing a decade of family photos than for a repair that took an extra day. Explain clearly to every customer, in plain language, that you strongly recommend a backup before work begins, what it will and will not cover, and any cost or time implication, and record their decision either way, including if they decline a backup, since this protects you if data loss occurs during an unrelated repair.</p>" },
+            { "body": "<h3>Backup Methods in Practice</h3><p>The most reliable method is a full disk image, which captures the entire drive, operating system, settings and all, rather than only user files, making a complete restore possible if anything goes wrong. Where a full image is unnecessary or time-prohibitive, copy at minimum the customer's documents, photos, browser bookmarks/passwords (through the browser's own export/sync feature), and any application-specific data they identify as important, onto an external drive or into cloud storage, whichever the customer already trusts and has access to. When backing up from a drive you already suspect is failing, always attempt the copy in order of priority, smallest and most irreplaceable files first (documents and photos before large video libraries, for instance), since a failing drive may only allow a limited amount of further reading before it stops responding entirely, and you want the customer's most valuable data secured first.</p>" }
+          ]
+        },
+        {
+          "title": "Installing and Configuring an Operating System",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Preparing Installation Media</h2><p>A clean operating system install starts with a verified, bootable USB installer created using the operating system publisher's own official media creation tool, written to a USB drive of at least 8GB (16GB is safer for larger images). Always create this on a separate, trusted computer, never on the machine being repaired, and verify the download's integrity where the publisher provides a checksum, to avoid installing from a corrupted or tampered image, an increasingly relevant security concern for any shop repeatedly reinstalling operating systems for many customers.</p>" },
+            { "body": "<h3>BIOS/UEFI Settings and Partitioning</h3><p>Before installing, enter the laptop's firmware setup screen (usually by pressing a specific key such as F2, F10, F12, Esc or Del immediately after power-on) to set the boot order so the USB installer is tried first, and confirm the boot mode: modern systems should generally use UEFI mode with Secure Boot enabled, paired with a GPT (GUID Partition Table) disk layout, which supports drives larger than 2TB and boots faster and more securely than the older legacy BIOS/MBR combination still occasionally required by very old hardware or specific dual-boot needs. Using GPT with a UEFI-mode install (and MBR only with legacy BIOS mode) avoids a common beginner mistake where the installer either refuses to proceed or produces a drive that will not boot due to a mismatched partition style and boot mode.</p>" },
+            { "body": "<h3>Clean Install vs Upgrade, and Post-Install Setup</h3><p>A clean install erases the target drive and installs a fresh copy of the operating system, which is strongly preferred whenever the previous installation showed corruption, malware, or significant clutter, since it guarantees a known-good starting state. An in-place upgrade instead preserves the existing installation, files and programs while updating the operating system version, appropriate only when the existing installation is healthy and the goal is purely to move to a newer OS version without disruption. After any clean install, work through initial setup deliberately: create the appropriate user account type the customer wants, connect to their Wi-Fi network, and proceed immediately to driver installation and Windows/OS updates before considering the job complete, since an operating system fresh off the installer typically lacks full hardware support and several security patches.</p>" }
+          ]
+        },
+        {
+          "title": "Drivers, Updates and Post-Install Optimization",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>Why Drivers Matter</h2><p>A driver is software that lets the operating system communicate correctly with a specific piece of hardware; without the correct driver, a component may work only partially (a Wi-Fi card connecting at a much lower speed than it is capable of, or a touchpad missing multi-finger gestures) or not at all (audio producing no sound, or an external display output remaining blank). Immediately after any clean OS install, check the operating system's own update mechanism first, since it will often source and install many correct drivers automatically, then visit the laptop manufacturer's official support page and search by the exact model number for a chipset driver package, which frequently resolves several smaller issues (USB, power management, card readers) in a single, correctly bundled installation.</p>" },
+            { "body": "<h3>A Sensible Driver Installation Order</h3><p>Install drivers in this order for the smoothest result: chipset drivers first, since these establish the operating system's fundamental communication with the motherboard's core components; then graphics drivers, network (Wi-Fi/Ethernet) drivers, and audio drivers; and finally any less critical peripheral drivers such as card readers, fingerprint sensors, or specific keyboard backlight utilities. Reboot after the chipset driver installation before proceeding with the rest, since some subsequent drivers depend on it being fully applied. Avoid installing drivers from unofficial third-party \"driver update\" websites or bundled installers promising to \"update all drivers automatically,\" since many of these bundle unwanted software or install generic, poorly matched drivers instead of the manufacturer's own tested versions.</p>" },
+            { "body": "<h3>Final Optimization Checklist</h3><p>Before returning a machine to a customer after any OS work, confirm: all drivers installed with no exclamation marks or unknown devices showing in the system's device manager equivalent; all pending operating system security updates applied; the correct time zone, language and region settings configured; power plan settings appropriate to the customer's usage (balanced for most users); and, if you performed a backup earlier, that the customer's files have been correctly restored and verified to open properly, not merely copied. Only mark a job complete on your job card once you have personally confirmed each of these, rather than assuming they succeeded because no error message appeared.</p>" }
+          ]
+        },
+        {
+          "title": "Data Recovery Fundamentals for Failing Drives",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>The First Rule: Stop Writing to the Drive</h2><p>The moment you suspect a drive is failing, whether from S.M.A.R.T. warnings, unusual noises, or files becoming inaccessible, the single most important action is to stop writing any new data to it. Every additional write operation risks overwriting sectors that might still hold recoverable deleted or partially corrupted files, and on a mechanically failing drive, every additional read attempt also carries a real risk of the drive stopping entirely. For a drive that is still detected and mostly readable, the correct approach is to create a full sector-by-sector image of the drive onto a separate, healthy drive as soon as possible, using dedicated imaging software or hardware, and then perform all further recovery work on that image copy rather than on the original failing drive, which should be set aside and touched as little as possible from that point on.</p>" },
+            { "body": "<h3>What Beginners Can Safely Attempt</h3><p>Within this course's scope, you can confidently handle: recovering accidentally deleted files from a drive that is otherwise healthy, using standard file-recovery software, which works by finding file data the operating system has marked as deleted but not yet overwritten; recovering data from a drive that is readable but the operating system on it will no longer boot, by connecting the drive to another working computer via a USB enclosure or adapter and copying files off directly; and cloning a drive showing early S.M.A.R.T. warnings but still fully readable onto a new healthy drive before it degrades further. In all of these cases, always work from a copy or image wherever practical, and always verify recovered files actually open correctly rather than simply confirming they copied without an error message, since a corrupted file can sometimes copy successfully while still being unusable.</p>" },
+            { "body": "<h3>Setting Expectations and Knowing When to Refer</h3><p>Be honest with customers about the limits of software-based recovery: a drive with mechanical damage (unusual noises, not detected by the system at all, or detected but disconnecting repeatedly) needs professional, clean-room-based recovery services, which use specialised hardware and a dust-free environment to physically access the drive's internals, well beyond what a repair shop workbench can safely attempt. Similarly, never promise a guaranteed recovery outcome in advance; reputable data recovery work is normally priced and communicated as \"attempt with no guarantee\" until the drive has been assessed, and customers deserve that same honesty from you rather than false reassurance that risks damaging trust in your business permanently if the recovery ultimately fails.</p>" }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "OS Installs, Drivers & Data Recovery",
+            "description": "Test your knowledge of safe backup practice, OS installation, driver setup, and data recovery fundamentals.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What should always be done before performing an operating system reinstall or a drive replacement?",
+                "points": 1,
+                "options": [
+                  { "text": "Back up the customer's data and document their decision on the job card", "is_correct": true },
+                  { "text": "Immediately format the drive to save time", "is_correct": false },
+                  { "text": "Disable the firmware setup screen", "is_correct": false },
+                  { "text": "Remove all installed drivers first", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A GPT partition table paired with UEFI boot mode is the recommended modern configuration for a clean OS install.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the recommended order for installing drivers after a clean OS install?",
+                "points": 1,
+                "options": [
+                  { "text": "Chipset drivers first, then graphics, network and audio, then minor peripherals", "is_correct": true },
+                  { "text": "Audio drivers first, then everything else in any order", "is_correct": false },
+                  { "text": "Peripheral drivers first, chipset last", "is_correct": false },
+                  { "text": "Order does not matter at all", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are appropriate steps when a drive is showing signs of failure? (select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Stop writing new data to the drive immediately", "is_correct": true },
+                  { "text": "Create a full image of the drive onto a separate healthy drive as soon as possible", "is_correct": true },
+                  { "text": "Continue normal use and installing new software to test if it still works", "is_correct": false },
+                  { "text": "Immediately reformat the drive to \"reset\" it", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A drive makes unusual grinding noises and is not consistently detected by the system. What is the appropriate response?",
+                "points": 1,
+                "options": [
+                  { "text": "Refer it to a professional clean-room data recovery service", "is_correct": true },
+                  { "text": "Keep powering it on repeatedly until it works", "is_correct": false },
+                  { "text": "Open the drive casing yourself on your workbench to inspect the platters", "is_correct": false },
+                  { "text": "Run a standard file-recovery software repeatedly until it succeeds", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 6: Running a Repair Business & Full Supervised Repair",
+      "description": "Learn how to handle customers professionally, document jobs with proper job cards, price repairs fairly, and walk through a complete repair from intake to handover.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Customer Handling and Intake: First Impressions Matter",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>The Intake Conversation</h2><p>Every successful repair business is built on trust established in the first few minutes of contact, well before any technical work begins. When a customer brings in a laptop, greet them and let them fully describe the problem in their own words before asking clarifying questions; interrupting early with technical questions makes customers feel unheard and often causes them to omit the small detail (a drop, a spill, a recent software change) that turns out to be the actual cause. Ask directly and clearly about their expectations: what result would make them satisfied, what their budget range is, and how urgently they need the device back, since these three answers shape which diagnostic and repair path you recommend far more than the technical fault alone.</p>" },
+            { "body": "<h3>Setting Expectations Before You Touch the Device</h3><p>Always explain your diagnostic process and any diagnostic fee policy clearly before starting work, ideally in writing on the job card the customer signs. State plainly that some faults cannot be fully assessed until the device is opened, that a quoted price before diagnosis is always provisional, and that you will contact them with a firm quote before proceeding with any paid repair beyond the agreed diagnostic step. This single habit, confirming cost before committing to a repair, prevents by far the largest single source of customer disputes in this trade: a customer receiving a bill larger than they expected for work they did not explicitly approve. Equally, always ask about and record any existing damage (cracks, missing keys, prior repairs) before you begin, both to protect yourself from a false claim that you caused pre-existing damage and to give the customer an honest picture of the device's overall condition.</p>" },
+            { "body": "<h3>Communicating During and After the Repair</h3><p>Keep customers updated proactively rather than waiting for them to chase you, especially if a repair takes longer than initially estimated or if you discover an additional fault mid-repair that changes the cost. When you hand the device back, briefly demonstrate that the reported problem is resolved in front of the customer wherever practical, explain in plain, non-technical language what was actually wrong and what you did, and mention any preventative advice relevant to their specific fault (for example, reminding a customer whose overheating was caused by using the laptop on a bed to use a hard, ventilated surface instead). This closing conversation is often what turns a one-time customer into a repeat customer who refers others to your business.</p>" }
+          ]
+        },
+        {
+          "title": "Job Cards, Documentation and Repair Tracking",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Why a Job Card Is Non-Negotiable</h2><p>A job card is the single document that protects both you and the customer throughout a repair, and no repair, however small or however well you know the customer, should proceed without one. At minimum it should record: the date and the customer's contact details; the device's make, model and serial number; the customer's own description of the reported fault, in their words; the device's pre-existing physical condition, noted at intake; the diagnostic findings once you have examined it; the agreed repair, parts to be used, and price, with the customer's signature or written acknowledgement; and finally the completion date, parts actually used, labour time, and the customer's signature confirming collection and satisfaction with the result.</p>" },
+            { "body": "<h3>Photographic Evidence</h3><p>Photograph the device at intake, particularly any existing cosmetic damage, screen condition, and the overall exterior, before you begin any work, and again at key stages during disassembly (as covered throughout this course for your own reference) and at handover. This protects you from disputes about pre-existing damage, gives you a reliable visual record to refer back to for a warranty claim later, and, over time, becomes a valuable portfolio you can show prospective customers as evidence of your careful, professional process.</p>" },
+            { "body": "<h3>Warranty Terms and Repair Tracking</h3><p>State your warranty terms clearly on every job card: a common approach is a 30 to 90 day warranty on the specific part replaced and the labour performed, explicitly excluding new, unrelated faults or any damage from further drops, spills or misuse after handover. Keep a simple running log, even a basic spreadsheet, of every job card issued, including the parts used per job, since this record helps you reorder common parts before you run out, spot patterns (for example, a specific laptop model with a recurring hinge fault worth stocking parts for), and quickly locate a customer's repair history if they return with a related issue.</p>" }
+          ]
+        },
+        {
+          "title": "Pricing Repairs and Managing a Repair Business",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            { "body": "<h2>A Simple, Defensible Pricing Method</h2><p>The most common and easiest to explain pricing approach is cost-plus pricing: take the actual cost of the replacement part, add your standard markup percentage (commonly somewhere between 20% and 50%, depending on your local market and how difficult the part is to source), and add a separate labour charge based on your estimated repair time and your hourly rate. Presenting these as two clear line items, parts and labour, on the final invoice, rather than one bundled figure, builds trust because the customer can see exactly what they are paying for and compare it fairly against a competitor's quote. Research what other repair shops in your area charge for common jobs (screen replacement, RAM/SSD upgrade, keyboard replacement) so your own pricing sits within a defensible, competitive range rather than being set purely on guesswork.</p>" },
+            { "body": "<h3>Diagnostic Fees and Fixed vs Estimated Quotes</h3><p>Charge a modest, clearly stated diagnostic fee for jobs that require real investigation time, which can be waived or credited toward the final repair cost if the customer proceeds, since your diagnostic time and expertise still have real value even for a customer who ultimately declines the repair. For well-understood, common jobs (a standard RAM upgrade, a common screen replacement), offer a fixed quote once the part and model are confirmed. For jobs with real uncertainty (an intermittent fault, water damage of unknown extent), be explicit that the price is an estimate that may change once the device is opened, and always recontact the customer with a firm figure before exceeding that estimate.</p>" },
+            { "body": "<h3>Running the Business Day to Day</h3><p>Keep a basic inventory of fast-moving parts and consumables (thermal paste, common screw sets, a few popular RAM/SSD sizes) so you are not waiting on a supplier for every job. Track your turnaround time honestly and communicate realistic timeframes rather than optimistic ones, since a customer told three days who gets their laptop back in two is delighted, while the reverse damages trust badly. Finally, treat every repair, even a small one, as a chance to build a reputation: careful documentation, honest pricing, and clear communication compound over time into the kind of word-of-mouth reputation that fills a repair shop's schedule far more reliably than advertising alone.</p>" }
+          ]
+        },
+        {
+          "title": "Full Supervised Repair Walkthrough: Putting It All Together",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>The Complete End-to-End Process</h2><p>This lesson walks through a full repair job from start to finish, tying together everything from the previous five weeks, using a realistic example: a customer arrives with a laptop that is \"slow and sometimes doesn't turn on.\" Start with intake (Lesson 1 of this module): interview the customer, learn it started after the laptop was dropped roughly two months ago, record the device details and existing condition, and open a job card noting the reported symptoms and your diagnostic fee policy. Move to non-destructive diagnosis (Module 2): the charger tests correctly with a multimeter, but powering on is intermittent and requires wiggling the DC jack area of the case, an early clue pointing toward a loose internal power connector or jack, consistent with the drop the customer mentioned.</p>" },
+            { "body": "<h3>Disassembly, Diagnosis and Repair</h3><p>Following your Module 1 method, photograph the underside, remove the labelled screws, open the case with a plastic pick, and disconnect the battery immediately. Inspect the DC jack's solder points on the motherboard and find one has cracked, consistent with impact from the drop; this explains the intermittent power fault. While inside, also run your full diagnostic checklist rather than stopping at the first fault found: you notice heavy dust in the fan and heatsink (contributing to the reported slowness under load) and, checking S.M.A.R.T. data after briefly booting on a stable connection, a HDD showing early reallocated-sector warnings. You now have three findings, not one: a cracked DC jack solder joint, a dust-clogged cooler, and an aging HDD. Contact the customer with all three findings and a broken-down quote before proceeding further, since the original job card's estimate covered diagnosis only.</p>" },
+            { "body": "<h3>Completing and Closing the Job</h3><p>With the customer's approval, back up their data fully first (Module 5), since the HDD is showing early warning signs. Address the DC jack (a job requiring careful reflow soldering; if this exceeds your current comfort level, this is a legitimate, honest point to refer to a specialist or a more experienced colleague while explaining why). Clean the fan and heatsink and apply fresh thermal paste (Module 2). Clone the HDD to a new SSD and install it (Module 3), then verify the operating system boots correctly and all the customer's files are present and open properly. Reassemble fully, following your photographs, and perform the test power-on before final closure. Update the job card with the parts used, labour time, final price, and a 30 to 90 day warranty on the parts replaced, then demonstrate the working laptop to the customer at handover, explaining plainly what was found and fixed. This complete sequence, intake, non-destructive diagnosis, careful disassembly, full checklist review, customer communication before further cost, backup, repair, and documented handover, is the same rhythm you will repeat on every job for the rest of your career, regardless of which specific component turns out to be at fault.</p>" }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Running a Repair Business",
+            "description": "Test your understanding of customer handling, job cards, pricing, and the full end-to-end repair process.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main purpose of a job card?",
+                "points": 1,
+                "options": [
+                  { "text": "To document the customer's device, reported fault, agreed price and repair details for both parties' protection", "is_correct": true },
+                  { "text": "To advertise the repair shop's services", "is_correct": false },
+                  { "text": "To replace the need for a diagnostic process", "is_correct": false },
+                  { "text": "To track only the technician's working hours", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A verbal agreement on repair price is sufficient, and a written job card is not necessary.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "In cost-plus pricing, how is a repair's price primarily determined?",
+                "points": 1,
+                "options": [
+                  { "text": "Cost of parts plus a markup, plus a separate labour charge", "is_correct": true },
+                  { "text": "Whatever the customer says they are willing to pay", "is_correct": false },
+                  { "text": "A single flat fee regardless of the job", "is_correct": false },
+                  { "text": "The manufacturer's original retail price of the laptop", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "What information should be documented before starting any repair, to protect both technician and customer? (select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Pre-existing physical damage and device condition at intake", "is_correct": true },
+                  { "text": "The customer's reported fault description and contact details", "is_correct": true },
+                  { "text": "An agreed price or estimate, with the customer's acknowledgement", "is_correct": true },
+                  { "text": "Nothing; verbal understanding is always enough", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A customer's device contains irreplaceable personal data and the drive is showing signs of failure. What is the best practice?",
+                "points": 1,
+                "options": [
+                  { "text": "Prioritise backing up the data before any further repair work proceeds", "is_correct": true },
+                  { "text": "Reinstall the operating system immediately to fix the slowness", "is_correct": false },
+                  { "text": "Ignore the drive warnings and proceed with the originally requested repair only", "is_correct": false },
+                  { "text": "Format the drive to test if the warnings disappear", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Build Your Laptop Diagnostic Checklist",
+      "description": "Create a personal, repeatable diagnostic checklist covering the four core fault families from this course: no power, overheating, slow performance, and dead/damaged screens, ready to use on a real customer device.",
+      "instructions": "Using the diagnostic methods from Modules 1 and 2, produce a single-page (or two-page) diagnostic checklist document you could hand to a new technician on day one of the job. For each of the four fault families (no power, overheating, slow performance, dead/damaged screen), list: the intake questions you would ask the customer, the non-destructive tests you would run first and in what order, the tools needed for each test, and the most likely causes ranked from simplest/cheapest to most complex/expensive. Then apply your checklist to a real laptop you have access to (your own, a family member's, or a friend's, with their permission), even if it is currently working normally: walk through every test on your checklist against that machine, record the actual results for each step, and note anything your checklist did not account for that you discovered while doing this. Submit your finished checklist document together with your completed test run notes from the real laptop.",
+      "requirements": "Checklist covers all four fault families: no power, overheating, slow performance, dead/damaged screen\nEach fault family lists intake questions, ordered non-destructive tests, required tools, and ranked likely causes\nChecklist was actually run against a real, physical laptop with the owner's permission\nActual test results from the real laptop are recorded, not just the checklist itself\nAt least one gap or improvement discovered while testing is noted and added back into the checklist\nDocument is clearly organised and could realistically be handed to another new technician to follow",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 180
+    },
+    {
+      "kind": "project",
+      "title": "Supervised Live Repair or Upgrade Log",
+      "description": "Perform a real, hands-on repair or upgrade on a physical laptop, following the full professional process taught in this course from intake through to documented handover.",
+      "instructions": "Source a real laptop needing at least one genuine repair or upgrade covered in this course (for example: a RAM upgrade, an HDD-to-SSD migration, a keyboard replacement, a battery replacement, a screen replacement, thermal paste/fan cleaning for overheating, or a clean OS reinstall with driver setup). This can be your own device, a family member's, or a friend's, but treat it exactly as you would a paying customer's job from start to finish. Complete and submit a full job card (as taught in Module 6) covering: intake notes and the owner's description of the fault; your non-destructive diagnostic steps and findings; the agreed repair plan; a full backup of any important data before you begin (even if you believe the risk is low); step-by-step photographs of your disassembly and the repair itself, including at least one ESD safety precaution visibly followed; the parts used and time taken; and a final handover note confirming the fault is resolved, written as if reporting back to the device's owner. If your repair involves a battery, screen, or storage drive, explicitly note in your log how you applied the relevant safety precautions from this course.",
+      "requirements": "A real, physical repair or upgrade was performed on an actual laptop, not simulated or described hypothetically\nA complete job card is included: intake, diagnosis, agreed plan, parts/time used, and handover notes\nData backup step is documented before any risky work began, or a clear justification is given if genuinely not applicable\nStep-by-step photos of the disassembly and repair are included, showing safe practice (screw organisation, cable handling, ESD precaution)\nAny battery, screen, or storage work explicitly documents the relevant safety precautions followed\nFinal write-up confirms whether the original fault was resolved, written in clear, customer-facing language",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 240
+    }
+  ]
+}

@@ -4,6 +4,7 @@ namespace App\Domain\Courses\Models;
 
 use App\Domain\Assessments\Models\Quiz;
 use App\Domain\Assignments\Models\Assignment;
+use App\Domain\Cohorts\Models\CohortEnrollment;
 use App\Domain\Learning\Models\CourseEnrollment;
 use App\Domain\Learning\Models\CourseProgress;
 use App\Models\User;
@@ -24,7 +25,7 @@ class Course extends Model
     protected $fillable = [
         'track_id', 'path_order', 'category_id', 'created_by', 'title', 'slug', 'subtitle',
         'description', 'thumbnail_path', 'level', 'status', 'price_cents', 'currency', 'is_free',
-        'excluded_from_subscription', 'estimated_minutes', 'published_at',
+        'excluded_from_subscription', 'is_cohort_exclusive', 'estimated_minutes', 'published_at',
     ];
 
     protected function casts(): array
@@ -34,6 +35,7 @@ class Course extends Model
             'level' => CourseLevel::class,
             'is_free' => 'boolean',
             'excluded_from_subscription' => 'boolean',
+            'is_cohort_exclusive' => 'boolean',
             'published_at' => 'datetime',
             'price_cents' => 'integer',
         ];
@@ -114,6 +116,16 @@ class Course extends Model
     public function isEnrolledBy(User $user): bool
     {
         return $this->enrollments()->where('user_id', $user->id)->exists();
+    }
+
+    /**
+     * Null for every non-cohort course, and for any user who isn't
+     * cohort-enrolled in this specific course — a single indexed lookup
+     * that costs nothing for the overwhelming majority of lesson views.
+     */
+    public function cohortEnrollmentFor(User $user): ?CohortEnrollment
+    {
+        return CohortEnrollment::where('user_id', $user->id)->where('course_id', $this->id)->first();
     }
 
     /**

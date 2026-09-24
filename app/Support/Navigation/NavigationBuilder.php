@@ -84,6 +84,8 @@ class NavigationBuilder
             ['route' => 'admin.tracks.index', 'icon' => 'route', 'label' => 'Tracks'],
             ['route' => 'admin.categories.index', 'icon' => 'category', 'label' => 'Categories'],
             ['route' => 'admin.mentorship.index', 'icon' => 'psychology', 'label' => 'Mentorship'],
+            ['route' => 'admin.cohorts.index', 'icon' => 'groups', 'label' => 'Cohorts'],
+            ['route' => 'admin.cohort-enrollments.index', 'icon' => 'how_to_reg', 'label' => 'Cohort Students'],
             ['route' => 'admin.payments.index', 'icon' => 'payments', 'label' => 'Payments'],
             ['route' => 'admin.subscription-plans.index', 'icon' => 'workspace_premium', 'label' => 'Subscription plans'],
             ['route' => 'admin.analytics.index', 'icon' => 'monitoring', 'label' => 'Analytics'],

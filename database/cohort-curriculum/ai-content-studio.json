@@ -1,0 +1,844 @@
+{
+  "course": {
+    "title": "AI Content Studio: Create Scroll-Stopping Videos with AI",
+    "subtitle": "A 6-week cohort for building a real short-form video production pipeline with AI tools",
+    "description": "Learn to plan, script, generate, edit and publish professional short-form video for TikTok, Instagram Reels and YouTube Shorts using today's AI tools. Over six weeks you'll move from platform strategy and AI-assisted scripting into a full production pipeline covering AI-generated visuals, voiceovers and captions, retention-focused editing, and a repeatable posting system. You'll finish with a batch of finished videos, a content calendar, and the knowledge to offer this as a service to clients responsibly and legally.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 310,
+    "tags": ["ai-content", "short-form-video", "social-media", "content-creation", "cohort"],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Short-Form Video Strategy",
+      "description": "Understand why short-form video wins attention, how the major platforms differ, and what actually makes a video scroll-stopping.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "Why Short-Form Video Wins Attention Today",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 10,
+          "content_blocks": [
+            {
+              "body": "<h2>The attention economy has gone vertical</h2><p>TikTok, Instagram Reels and YouTube Shorts have trained hundreds of millions of people to scroll through an endless, algorithmically curated feed of short vertical videos. Unlike a traditional social feed where you mostly see content from people you follow, these feeds are discovery engines: the app decides what to show you next based on how you behave, not who you're connected to. That single design choice is why short-form video has become the fastest way for a new creator or a small business to reach people who have never heard of them. A single well-made video can be shown to thousands of strangers within hours, something that was almost impossible on older, follower-graph-based platforms.</p><p>For creators and businesses, this creates both an opportunity and a discipline. The opportunity is reach without an existing audience. The discipline is that the algorithm is largely indifferent to who you are and ruthlessly responsive to whether your video keeps people watching. Every skill in this course, from scripting to editing to captioning, exists to serve one underlying goal: keep the viewer watching for as long as possible, and give them a reason to watch again.</p>"
+            },
+            {
+              "body": "<h3>What the algorithm actually rewards</h3><p>Short-form recommendation systems are built around behavioral signals: whether someone watches to the end, whether they rewatch, whether they comment, share or follow after watching. Watch-through and rewatch behavior tend to matter more than raw likes, because they are harder to fake and more directly tied to genuine interest. This means a video's first few seconds and its overall pacing matter enormously, because that is where most of the drop-off happens.</p><ul><li>Completion rate: what percentage of viewers watch to the end</li><li>Rewatch rate: how often people watch a second time</li><li>Engagement: comments, shares and saves, which signal a video is worth showing to more people</li><li>Session behavior: whether your video keeps someone on the app rather than causing them to close it</li></ul><p>Understanding this is the foundation for everything else you'll learn: strategy, scripting, generation and editing are all in service of these few measurable behaviors.</p>"
+            },
+            {
+              "body": "<h3>What you will build over six weeks</h3><p>This course is organized as a real production pipeline, not a list of disconnected tips. In weeks one and two you'll learn strategy, scripting and storyboarding. In weeks three through six you'll generate AI visuals, voiceovers and captions, edit for retention, build a consistent brand and posting system, and learn the legal and ethical guardrails around AI-generated media. By the end, you will have produced a batch of finished short videos and a content calendar you can use for your own channel or as the starting point for offering this as a paid service to clients.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Platform Playbook: TikTok, Reels and YouTube Shorts",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Same format, different personalities</h2><p>TikTok, Instagram Reels and YouTube Shorts all use the same basic format: full-screen vertical video, typically under 60-90 seconds, discovered through a swipeable feed. But treating them as identical is a common beginner mistake. Each platform has a different discovery mechanism, a different audience mindset, and rewards slightly different content styles.</p><p>TikTok's feed is almost entirely discovery-driven and leans heavily on trending audio, sounds and formats. Its audience expects raw, fast, culturally current content, and it is often more forgiving of lower production polish if the idea or hook is strong. Instagram Reels sits inside a platform where users also follow accounts deliberately, so Reels benefits from a blend of discovery reach and existing follower relationships, and it tends to reward content that feels slightly more polished or aesthetically consistent with a creator's overall feed. YouTube Shorts benefits from YouTube's search engine and its connection to a creator's long-form catalog; a Short can act as a funnel into a full video, and its discovery also rewards clear, searchable topics and titles.</p>"
+            },
+            {
+              "body": "<h3>Practical differences that change your production choices</h3><ul><li><strong>TikTok</strong>: trend and sound-driven, rewards speed of posting and cultural timing, tolerant of rougher edits if the hook lands</li><li><strong>Instagram Reels</strong>: benefits from visual consistency with your existing profile grid, works well combined with Stories and carousel posts for follow-up context</li><li><strong>YouTube Shorts</strong>: benefits from clear, search-friendly titles and topics, and can drive viewers into your long-form videos if you have any</li></ul><p>None of this means you need three completely different videos. It means you should expect to make small adjustments: trim differently, swap captions or titles, and sometimes hold back the most trend-dependent TikTok edits from platforms where the trend won't be recognized.</p>"
+            },
+            {
+              "body": "<h3>A simple cross-posting workflow</h3><p>Most creators produce once and adapt for each platform rather than filming three separate videos. A practical workflow is to build your core video at a 9:16 aspect ratio with safe zones (keeping important text and faces away from the top and bottom edges, where platform UI elements like captions, usernames and buttons overlap the video). Export a clean master file without any platform watermark, then create small per-platform variants: a punchier caption for TikTok, a more descriptive caption and relevant hashtags for Reels, and a clear, searchable title and description for YouTube Shorts. This single adjustment step is one of the highest-leverage habits you can build early, because it multiplies the reach of every video you produce without multiplying your production time.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Anatomy of a Scroll-Stopping Hook",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>The first three seconds decide everything</h2><p>A hook is whatever happens in the opening moment of your video that interrupts a viewer's scrolling and makes them keep watching. Because feeds are designed for rapid scrolling, a viewer typically makes the decision to stay or scroll away within the first one to three seconds. This is why professional short-form creators obsess over the opening frame and opening line far more than any other part of the video: everything after the hook is wasted if the hook fails.</p><p>A strong hook usually does one of two things: it creates a pattern interrupt (something visually or audibly unexpected that breaks the rhythm of scrolling), or it opens a curiosity gap (it promises information or a payoff the viewer wants but hasn't received yet). Both techniques work because they exploit how attention naturally functions: we notice sudden change, and we feel a mild discomfort when a question is left open, which pulls us forward to resolve it.</p>"
+            },
+            {
+              "body": "<h3>Hook formulas you can reuse</h3><ul><li><strong>Curiosity gap</strong>: \"The mistake almost every beginner makes with...\" — promises a payoff without giving it away immediately</li><li><strong>Problem-agitate</strong>: open by naming a specific, relatable pain point your audience has, before introducing your solution</li><li><strong>Direct address</strong>: speak straight to the viewer's identity or situation, e.g. \"If you're trying to grow a small business page...\"</li><li><strong>Bold or counterintuitive claim</strong>: state something surprising or contrary to common belief, which the rest of the video then justifies</li><li><strong>Wait for it</strong>: show a visual tease of the payoff moment before explaining how you got there</li></ul><p>The strongest hooks combine a visual element (movement, an unexpected image, on-screen text) with an audio element (the first spoken words or sound) so both channels reinforce the same idea at once.</p>"
+            },
+            {
+              "body": "<h3>Common hook mistakes to avoid</h3><p>The most common mistake is starting with a slow, branded introduction: a logo animation, a \"hey guys, welcome back to my channel\" greeting, or a title card before anything interesting happens. On short-form platforms, this is almost always fatal to watch-through. Other frequent mistakes include a hook that is visually static (no motion or change in the opening frame), a hook whose spoken words don't match what's on screen, and a hook that is vague rather than specific: \"here's something cool\" is far weaker than naming the exact benefit or surprise the viewer will get. As you script and storyboard in the next module, you will practice writing and testing hooks before committing to full production, since a mediocre hook is the single most common reason an otherwise well-made video underperforms.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Short-Form Video Strategy Check",
+            "description": "Test your understanding of platform differences, algorithm behavior and hook construction.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is most critical in the first one to three seconds of a short-form video?",
+                "points": 1,
+                "options": [
+                  { "text": "A hook or pattern interrupt that stops the viewer from scrolling", "is_correct": true },
+                  { "text": "Background music at maximum volume", "is_correct": false },
+                  { "text": "The total length of the video", "is_correct": false },
+                  { "text": "A branded logo animation", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "True or False: YouTube Shorts benefits from being connected to a channel's existing long-form content and search discovery.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which metric do short-form recommendation algorithms tend to reward most heavily?",
+                "points": 1,
+                "options": [
+                  { "text": "Watch-through and rewatch behavior", "is_correct": true },
+                  { "text": "Number of followers a creator already has", "is_correct": false },
+                  { "text": "How often the creator posts per day, regardless of quality", "is_correct": false },
+                  { "text": "The number of hashtags used", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are hook techniques described in this module? (Select all that apply.)",
+                "points": 1,
+                "options": [
+                  { "text": "Opening with a curiosity gap", "is_correct": true },
+                  { "text": "Opening with a problem-agitate statement", "is_correct": true },
+                  { "text": "Opening with a slow, branded logo intro", "is_correct": false },
+                  { "text": "Opening with a direct question or statement to the viewer", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What does the term \"scroll-stopping\" primarily refer to?",
+                "points": 1,
+                "options": [
+                  { "text": "Content compelling enough to interrupt a viewer's scrolling behavior", "is_correct": true },
+                  { "text": "A video that is impossible to skip", "is_correct": false },
+                  { "text": "A video that is exactly 60 seconds long", "is_correct": false },
+                  { "text": "A feature that disables the scroll button", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Scripting and Storyboarding with AI",
+      "description": "Structure short-form scripts that hold attention, use AI as a drafting partner without losing your voice, and storyboard before you generate or shoot.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "From Idea to Script: Structuring Short-Form Stories",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Write for the ear, not the eye</h2><p>Short-form scripts are spoken, not read, so they need to sound natural out loud even though you write them down first. This means short sentences, contractions, and a conversational rhythm rather than the formal structure of an essay. A useful rule of thumb is that spoken delivery runs at roughly two to three words per second, so a 30-second script is typically only 60-90 words long. New creators are often surprised by how little text this actually allows, which is exactly why every word needs to earn its place: there is no room for throat-clearing, disclaimers, or slow build-up.</p><p>Before writing a single line, get clear on one idea per video. Short-form video punishes videos that try to cover too much ground, because viewers lose the thread and drop off. If you find yourself wanting to explain three separate points, that is usually a sign you have three videos, not one.</p>"
+            },
+            {
+              "body": "<h3>The four-part structure</h3><p>A reliable structure for short-form scripts has four parts: <strong>hook</strong>, <strong>setup</strong>, <strong>payoff</strong>, and <strong>call-to-action</strong>. The hook is the opening line that stops the scroll, as covered in Module 1. The setup briefly establishes context or the open loop (why this matters, what problem is being solved). The payoff delivers the actual value: the tip, the reveal, the answer to the question the hook raised. The call-to-action closes the video by telling the viewer what to do next, whether that's following for more, commenting an answer, or checking a link.</p><ul><li><strong>Hook</strong> (0-3 seconds): stop the scroll</li><li><strong>Setup</strong> (3-8 seconds): establish why this matters</li><li><strong>Payoff</strong> (the bulk of the video): deliver the value clearly and specifically</li><li><strong>Call-to-action</strong> (final 2-3 seconds): tell the viewer exactly what to do next</li></ul>"
+            },
+            {
+              "body": "<h3>A sample script skeleton</h3><blockquote>Hook: \"Nobody tells beginners this about editing short videos.\"<br>Setup: \"Most people think good editing means fancy transitions.\"<br>Payoff: \"It actually means cutting anything that isn't moving the story forward, every one to three seconds.\"<br>Call-to-action: \"Follow for more editing breakdowns like this one.\"</blockquote><p>Notice how compact this is, and how each line has a clear job. As you draft your own scripts, write the hook first and test several versions before writing the rest, since the hook determines whether the payoff will ever be seen at all.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Using AI as a Drafting Partner for Scripts",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>AI is a brainstorming partner, not an author</h2><p>Generative AI chat tools are genuinely useful for short-form scriptwriting, but they work best as a brainstorming and drafting partner rather than as the final voice of your video. Used well, AI can help you generate many hook variants quickly, restructure a rambling idea into the four-part structure, or suggest angles you hadn't considered. Used poorly, it produces generic, interchangeable scripts that sound like every other AI-assisted video on the platform, which viewers increasingly recognize and scroll past.</p><p>The key to getting useful output is giving the AI clear constraints, the same way you would brief a human collaborator: your platform, your audience, your goal for the video, your tone of voice, and the specific idea or point you want to make. A vague prompt like \"write me a video script about marketing\" will produce a vague, generic result. A specific prompt that names the audience, the platform, the one idea, and the tone will produce something you can actually use as a starting draft.</p>"
+            },
+            {
+              "body": "<h3>An effective drafting workflow</h3><ol><li>Describe your one idea, audience and platform to the AI tool</li><li>Ask for five to ten hook variants rather than one full script, so you can compare options</li><li>Pick the strongest hook and ask the AI to draft the setup, payoff and call-to-action around it</li><li>Read the draft out loud and rewrite anything that doesn't sound like something you would actually say</li><li>Fact-check any claim, statistic or specific detail the AI included before you use it</li></ol><p>This workflow treats AI output as raw material, not a finished product. The rewriting step in particular is not optional: it's where you inject your own experience, opinions and phrasing, which is exactly what separates content that feels authentic from content that feels mass-produced.</p>"
+            },
+            {
+              "body": "<h3>Guardrails for responsible use</h3><p>Two habits will save you from the most common problems with AI-assisted scripting. First, always verify factual claims yourself; AI tools can state incorrect information confidently, and repeating a false claim in a public video damages your credibility and can mislead viewers. Second, never publish an AI draft verbatim without a personal-voice pass; beyond the ethical question of authenticity, audiences and platforms are increasingly attentive to content that reads as generic or automated, and it tends to underperform compared to content with a clear, consistent personal voice. Treat the AI draft the way you would treat a first draft from a junior collaborator: a helpful starting point that still needs your judgment before it ships.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Storyboarding Your Video Before You Shoot or Generate",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Why storyboard for a 30-second video?</h2><p>Storyboarding might sound like overkill for a short clip, but it is one of the highest-leverage habits in this course, especially once you start generating visuals with AI tools in Module 3. A storyboard is a simple beat-by-beat plan that maps your script to specific visuals, on-screen text, and timing before you generate or film anything. Without one, it's easy to generate visuals that don't match your script's pacing, waste time and generation credits on assets you end up not using, or discover during editing that you're missing a shot for a key line.</p><p>A storyboard doesn't need to be elaborate artwork. For short-form video, a simple table is enough: one row per beat, with columns for the approximate timestamp, what's on screen, any on-screen text or caption, the audio or voiceover line, and any production notes.</p>"
+            },
+            {
+              "body": "<h3>A simple storyboard template</h3><ul><li><strong>Time</strong>: e.g. 0:00-0:02</li><li><strong>Visual</strong>: what appears on screen (subject, action, camera framing)</li><li><strong>On-screen text</strong>: any caption or text overlay for this beat</li><li><strong>Audio/voiceover</strong>: the exact line being spoken or heard</li><li><strong>Notes</strong>: style, mood, or technical notes (e.g. \"close-up, warm lighting\")</li></ul><p>Fill this out for every beat of your script from Lesson 1, breaking a 30-45 second script into roughly six to ten beats. This forces you to think concretely about what each moment will actually look like, which is exactly the information you need before you start generating AI visuals.</p>"
+            },
+            {
+              "body": "<h3>How storyboarding saves time and money in AI production</h3><p>Most AI visual and voiceover generation tools charge by generation or limit how many attempts you get in a given plan, and even unlimited tools cost you time per attempt. A clear storyboard means you go into generation already knowing exactly what to prompt for at each beat, rather than generating speculatively and hoping something usable comes out. It also keeps your pacing tight, because you've already decided how many beats fit in your target video length, and it ensures your hook's visual and its spoken line are planned to land at the exact same moment, which is one of the most reliable ways to strengthen a hook's impact.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Scripting and Storyboarding Check",
+            "description": "Test your understanding of short-form script structure, AI-assisted drafting, and storyboarding practice.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "How should short-form video scripts generally be written?",
+                "points": 1,
+                "options": [
+                  { "text": "For the ear, in short, conversational spoken sentences", "is_correct": true },
+                  { "text": "As formal written paragraphs with complex sentence structure", "is_correct": false },
+                  { "text": "As long as possible to maximize information density", "is_correct": false },
+                  { "text": "Exclusively in question form", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "True or False: AI-drafted scripts should always be fact-checked and rewritten in your own voice before publishing.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What are the four parts of the script structure taught in this module?",
+                "points": 1,
+                "options": [
+                  { "text": "Hook, setup, payoff, call-to-action", "is_correct": true },
+                  { "text": "Introduction, body, conclusion, credits", "is_correct": false },
+                  { "text": "Title, disclaimer, content, outro music", "is_correct": false },
+                  { "text": "Greeting, story, sponsor message, goodbye", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "What should a storyboard capture for each beat of a video? (Select all that apply.)",
+                "points": 1,
+                "options": [
+                  { "text": "The visual planned for that moment", "is_correct": true },
+                  { "text": "Any on-screen text for that moment", "is_correct": true },
+                  { "text": "The approximate timing of that moment", "is_correct": true },
+                  { "text": "A client invoice amount", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main benefit of storyboarding before generating AI visuals and voiceovers?",
+                "points": 1,
+                "options": [
+                  { "text": "It ensures you know exactly what to generate, saving time and generation costs", "is_correct": true },
+                  { "text": "It guarantees the AI tool will never make mistakes", "is_correct": false },
+                  { "text": "It replaces the need for a script entirely", "is_correct": false },
+                  { "text": "It is required by every social media platform's terms of service", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Generating Visuals, Voiceovers and Captions with AI",
+      "description": "Use AI tools to generate video visuals, natural-sounding voiceovers and accurate captions, and assemble them into a clean asset kit ready for editing.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "AI Visual Generation for Short-Form Video",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 14,
+          "content_blocks": [
+            {
+              "body": "<h2>The categories of AI visual tools</h2><p>\"AI video generation\" is really a family of different tool categories, and knowing which one to reach for depends on your storyboard. Text-to-video and image-to-video tools generate short original video clips from a written description or a starting image, and are useful for stylized b-roll, illustrative scenes, or visuals you couldn't otherwise film. AI image generators produce still frames useful for thumbnails, backgrounds, or Ken Burns-style panned stills. AI avatar or presenter tools generate a talking digital presenter from a script, useful for explainer-style content without needing to be on camera yourself. Screen recording combined with AI narration is a simpler, often more reliable option for tutorial-style content. None of these replace filming real footage of yourself or your product when that footage communicates authenticity better, and often the strongest videos mix AI-generated elements with real, filmed footage.</p>"
+            },
+            {
+              "body": "<h3>A practical generation workflow</h3><p>Working from your storyboard, generate clips or images beat by beat rather than trying to generate an entire finished video in one pass; current tools are generally more reliable at short, specific clips than at long, complex sequences. For each beat, write a prompt that specifies the subject, the action happening, the camera framing or movement, and the visual style or mood, mirroring the notes column of your storyboard. Generate a small number of variants for the beats that matter most (especially your hook), and select the best one rather than accepting the first result. Keep a consistent visual style across beats, since abrupt style shifts between generated clips are one of the most obvious tells of AI-assisted production and can undercut a polished feel if that's not the intended aesthetic.</p>"
+            },
+            {
+              "body": "<h3>Working around current limitations</h3><p>AI-generated video today commonly has visible limitations: brief unnatural motion artifacts, inconsistent appearance of a character or object across separate clips, and limits on how long a single generated clip can be. Rather than fighting these limitations, plan around them in your editing: use quick cutaways, text overlays, and consistent branding elements to smooth over inconsistencies, and favor shorter generated clips stitched together over relying on one long uninterrupted generation. Always preview generated clips in full before committing them to your storyboard slot, since even a strong result can contain a subtle artifact you'd miss at a glance.</p>"
+            }
+          ]
+        },
+        {
+          "title": "AI Voiceovers and Voice Cloning: Capabilities and Ethics",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 14,
+          "content_blocks": [
+            {
+              "body": "<h2>What AI voiceover tools can do</h2><p>Text-to-speech tools have improved enough that AI-generated voiceovers are now common in professional short-form video, particularly for tutorial, explainer and faceless content. Quality varies significantly between tools and between voice presets, so it's worth generating a short test line from your script and listening for natural pacing, correct emphasis on key words, and whether the tone matches your video's mood before committing a full voiceover. Most tools let you adjust pacing, and some let you add emphasis or pauses using punctuation or simple markup in the input text, which you should use deliberately to match the beats in your storyboard.</p>"
+            },
+            {
+              "body": "<h3>Voice cloning: capability and responsibility</h3><p>Some AI tools also offer voice cloning: creating a synthetic version of a specific voice, including your own, from a short audio sample. Cloning your own voice can be genuinely useful, letting you produce consistent narration without recording every line yourself. It becomes an ethical and legal problem the moment it involves someone else's voice without their clear, informed consent. You should never clone the voice of a real, identifiable person, public figure or otherwise, without their explicit permission, and you should never use a cloned voice to make it sound like someone said something they didn't actually say. This isn't just an ethics guideline; unauthorized voice cloning of real people can expose you to legal liability and can violate the terms of service of the tools themselves, in addition to the harm it can cause the person being impersonated.</p>"
+            },
+            {
+              "body": "<h3>Practical tips for natural-sounding results</h3><p>Write your voiceover script with the same conversational rhythm you used for scripting: short sentences, natural punctuation, and text that reads well out loud. Generate audio in short segments matching your storyboard beats rather than one long block, which makes it easier to regenerate a single problematic line without redoing the whole voiceover. Leave deliberate pauses in your generated audio where on-screen text needs a moment to be read, and always listen to the full generated voiceover against your storyboard timing before moving into editing, adjusting pacing settings if a line rushes past faster than the visual can support.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Automatic Captions and Subtitling for Accessibility and Reach",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Why captions are not optional</h2><p>A very large share of short-form video is watched with the sound off, whether because someone is in a public place, at work, or simply scrolling by habit with their phone muted. A video that depends entirely on audio to convey its hook and payoff will lose a substantial portion of its potential audience before it even has a chance to land. Captions solve this by carrying your video's core message visually, and they also make your content accessible to deaf and hard-of-hearing viewers, which is both good practice and, on some platforms, an increasingly expected standard.</p>"
+            },
+            {
+              "body": "<h3>From auto-generated transcript to reviewed caption</h3><p>Automatic captioning tools generate a text transcript from your voiceover or recorded audio, and this is genuinely one of the biggest time-savers in the modern production pipeline. However, auto-generated captions are a first draft, not a final product: they routinely mis-transcribe names, brand terms, technical jargon and homophones, and their punctuation and line-breaking often need adjustment for readability. Always review and correct the full caption track by watching the video with captions on before publishing, rather than trusting the auto-generated output blindly.</p>"
+            },
+            {
+              "body": "<h3>Styling captions for legibility and engagement</h3><p>Beyond accuracy, caption styling affects both readability and retention. Use a font size and color contrast that stays legible against varied backgrounds, and keep captions within the \"safe zone\" of the frame, away from the platform's own on-screen buttons, usernames and icons near the edges. Many creators also use animated, word-by-word captions with emphasis (color, bold, or size changes) on key words, which can add energy and reinforce your hook and payoff. Use this technique deliberately rather than on every single word, since captions that are too busy become harder to read quickly, which defeats their purpose.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Assembling Your AI-Generated Asset Kit",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Organize before you edit</h2><p>By the time you've generated visuals, voiceover and captions for a video, you'll have a collection of separate files that all need to come together cleanly in your editor. Before opening your editing software, organize these assets using a clear naming convention and folder structure that mirrors your storyboard: a folder per video project, with subfolders or filename prefixes for visuals, audio and captions, and a consistent numbering scheme that matches your storyboard's beat order (e.g. 01_hook_visual, 01_hook_voiceover). This sounds like a small administrative step, but it is what makes editing fast rather than a scavenger hunt through a messy downloads folder, especially once you're producing videos in batches.</p>"
+            },
+            {
+              "body": "<h3>A quality-control checklist</h3><ul><li>Are all visual clips the same resolution and aspect ratio, or will they need reframing?</li><li>Are audio levels roughly consistent across voiceover segments, with no jarring volume jumps?</li><li>Have you removed any watermarks or default branding left over from a generation tool?</li><li>Is the visual style reasonably consistent across clips (lighting, color tone, aesthetic), or does something stand out as jarring?</li></ul><p>Running through this checklist before editing catches problems while they're still cheap to fix, rather than discovering a mismatched clip halfway through your edit.</p>"
+            },
+            {
+              "body": "<h3>Building a reusable brand asset library</h3><p>As you produce more videos, start saving reusable elements separately from individual project folders: your intro stinger or animation, lower-third templates, a small library of licensed music beds and sound effects you return to often, and your caption style presets. This reusable library, which you'll build out further in Module 5, is what turns one-off video production into a repeatable system, and it's exactly the kind of asset a client will expect if you offer this as a service later in the course.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "AI Generation Pipeline Check",
+            "description": "Test your understanding of AI visual generation, voiceover ethics, captioning and asset organization.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why are captions especially important for short-form video?",
+                "points": 1,
+                "options": [
+                  { "text": "Because a large share of viewers watch with the sound off", "is_correct": true },
+                  { "text": "Because platforms require captions to allow uploads", "is_correct": false },
+                  { "text": "Because captions replace the need for a hook", "is_correct": false },
+                  { "text": "Because auto-captions are always perfectly accurate", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "True or False: It is acceptable to clone a real, identifiable person's voice without their consent as long as the video is meant to be entertaining.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What should you always do with auto-generated captions before publishing?",
+                "points": 1,
+                "options": [
+                  { "text": "Review and manually correct them", "is_correct": true },
+                  { "text": "Publish them exactly as generated", "is_correct": false },
+                  { "text": "Delete them and rely on audio only", "is_correct": false },
+                  { "text": "Translate them into a language you don't speak", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these belong in a quality-control checklist before editing AI-generated assets? (Select all that apply.)",
+                "points": 1,
+                "options": [
+                  { "text": "Consistent resolution and aspect ratio across clips", "is_correct": true },
+                  { "text": "Roughly consistent audio levels across voiceover segments", "is_correct": true },
+                  { "text": "No leftover watermarks from generation tools", "is_correct": true },
+                  { "text": "The largest possible file size for every clip", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is a commonly cited limitation of current AI video generation tools?",
+                "points": 1,
+                "options": [
+                  { "text": "Inconsistent appearance of characters or objects across separate generated clips", "is_correct": true },
+                  { "text": "They cannot generate any visual content at all", "is_correct": false },
+                  { "text": "They only work with black-and-white footage", "is_correct": false },
+                  { "text": "They require professional camera equipment", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Editing for Pacing, Hooks and Retention",
+      "description": "Edit your generated and filmed assets into a tightly paced video using cut rhythm, text overlays and sound design that hold attention to the end.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Editing Principles: Pacing and the First Three Seconds",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Editing is where retention is won or lost</h2><p>Scripting and generation give you raw material, but editing is where pacing actually gets decided, and pacing is the single biggest driver of whether viewers watch to the end. Most editing platforms and analytics dashboards show some form of an audience retention graph: a line showing what percentage of viewers are still watching at each second of the video. Learning to read this graph, once you start publishing, is one of the fastest ways to improve, because it shows you exactly where people are dropping off, rather than leaving you to guess.</p><p>Even before you have your own retention data, you can apply the same underlying principle while editing: front-load value, and never let the video go quiet or static for more than a moment. Every cut, every line, and every visual choice should be asked one question: does this earn the viewer's continued attention, or could it be trimmed?</p>"
+            },
+            {
+              "body": "<h3>Cut frequency for short-form video</h3><p>Short-form video generally benefits from a faster cut rhythm than long-form video: many successful short-form edits cut every one to three seconds, changing the shot, the framing, or adding a new visual element regularly enough that the eye always has something new to process. This doesn't mean every video needs frantic, chaotic editing; it means avoiding long static shots where nothing changes, which is where attention drifts and viewers scroll away. Cut on action or on a beat change in your storyboard rather than at arbitrary intervals, so each cut feels motivated rather than random.</p>"
+            },
+            {
+              "body": "<h3>A simple rule of thumb</h3><p>Reinforce your hook visually within the very first frame the viewer sees, not just in the spoken line a beat later. Eliminate dead air: trim silences, false starts, and filler words ruthlessly, since even a half-second of nothing happening is enough time for a viewer's thumb to start moving. As you edit each new project, watch your rough cut once all the way through and mark every point where your own attention wavers even slightly; those are almost always the first cuts to tighten.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Retention Editing Techniques: Jump Cuts, Text Overlays and Sound Design",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 14,
+          "content_blocks": [
+            {
+              "body": "<h2>Jump cuts keep the energy up</h2><p>A jump cut removes a portion of a continuous shot, typically to cut out pauses, filler words (\"um\", \"like\"), or a slow run-up to a point, so what remains flows directly from one useful moment to the next. In short-form video, jump cuts are not a stylistic flaw to be avoided, they are a core technique for compressing a natural, slightly rambling delivery into a tight, high-energy final cut. When editing voiceover or talking-head footage, listen for any moment where the speaker pauses, restarts, or takes an extra beat to find the next word, and cut it out unless the pause is doing deliberate dramatic work.</p>"
+            },
+            {
+              "body": "<h3>Text overlays as a second information channel</h3><p>Text overlays reinforce your key spoken points visually, which matters for two reasons covered earlier in this course: many viewers watch muted, and repetition across both audio and visual channels helps a point land and stick. Use text overlays for your hook line, your key payoff point, and your call-to-action, but avoid overlaying text on every single sentence, since a screen that's constantly covered in changing text becomes harder to read quickly and can undercut the visual you worked to generate or film. Keep overlay text short, on screen long enough to be read comfortably, and positioned within the platform's safe zones.</p>"
+            },
+            {
+              "body": "<h3>Sound design for rhythm and texture</h3><p>Small sound effects, a whoosh on a transition, a subtle pop or click timed to a cut, add texture and reinforce that a cut is happening intentionally rather than by accident. When you have background music, aligning your cuts to the beat of the music creates a satisfying rhythmic quality that viewers register even if they couldn't describe why an edit \"feels good.\" Use these techniques with restraint: sound design should support the pacing you've already built through cutting and text, not substitute for a weak edit or a script that doesn't hold together on its own.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Music, SFX and Emotional Pacing",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Choosing music that serves the video, not the other way around</h2><p>Background music should match the emotional tone of your video and, ideally, feel current for the platform without overwhelming the voiceover that's actually carrying your message. Before choosing a track, be clear about what licensing rights you have: use royalty-free libraries you have commercial rights to, or a platform's own licensed music library where use is permitted within that platform's rules, rather than adding a popular commercial song without checking its usage terms. Using unlicensed music is one of the most common reasons short-form videos get muted, restricted, or taken down, which can undo all the work that went into producing them.</p>"
+            },
+            {
+              "body": "<h3>Mixing levels correctly</h3><p>A common beginner mistake is background music that competes with, rather than supports, the voiceover. As a working rule, your voiceover should always be the clearest and most dominant element in the mix; music should be ducked (lowered in volume) underneath it, especially during any spoken line, and can be allowed to swell slightly during pauses or purely visual moments. Sound effects should sit at a supportive volume, noticeable enough to add texture without pulling attention away from the voiceover or the visual.</p>"
+            },
+            {
+              "body": "<h3>Building an emotional pacing arc</h3><p>Even a 30-second video benefits from a deliberate emotional arc rather than a flat, even tone throughout. Many effective short-form edits build steadily toward the payoff, then include a small \"pattern break\", a sudden visual change, a beat of silence, a tonal shift, roughly midway through to re-engage any viewer whose attention has started to drift. The video then closes on its strongest beat: the payoff and a clear call-to-action, timed so the video ends on energy rather than trailing off. Planning this arc during storyboarding, and protecting it during editing, is what separates a video that merely contains good information from one that feels genuinely satisfying to watch all the way through.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Editing for Retention Check",
+            "description": "Test your understanding of pacing, cut rhythm, text overlays, sound design and music licensing.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which editing approach best sustains viewer retention in short-form video?",
+                "points": 1,
+                "options": [
+                  { "text": "Frequent cuts aligned to action or beat changes", "is_correct": true },
+                  { "text": "Long, uninterrupted static shots", "is_correct": false },
+                  { "text": "Avoiding cuts entirely to preserve realism", "is_correct": false },
+                  { "text": "Cutting at completely random intervals regardless of content", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "True or False: Voiceover audio should generally be mixed louder and clearer than background music.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main purpose of a jump cut in short-form editing?",
+                "points": 1,
+                "options": [
+                  { "text": "Removing pauses and filler words to keep pacing tight", "is_correct": true },
+                  { "text": "Adding a slow-motion effect", "is_correct": false },
+                  { "text": "Increasing the video's total runtime", "is_correct": false },
+                  { "text": "Replacing the need for a voiceover", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are legitimate reasons to use text overlays? (Select all that apply.)",
+                "points": 1,
+                "options": [
+                  { "text": "Reinforcing key spoken points visually", "is_correct": true },
+                  { "text": "Helping muted viewers follow the video", "is_correct": true },
+                  { "text": "Replacing the need for a script entirely", "is_correct": false },
+                  { "text": "Covering every single word spoken regardless of readability", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What licensing consideration applies to background music used in your videos?",
+                "points": 1,
+                "options": [
+                  { "text": "You need commercial rights or a platform-licensed library to use it safely", "is_correct": true },
+                  { "text": "Any music found online can be used freely with no restrictions", "is_correct": false },
+                  { "text": "Licensing only matters for videos longer than ten minutes", "is_correct": false },
+                  { "text": "Music licensing does not apply to short-form video", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Brand Look, Posting Schedule and Content Calendar",
+      "description": "Build a consistent visual brand, design a sustainable posting cadence, and put together a content calendar you can actually maintain.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "Building a Consistent Visual Brand System",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Why consistency builds recognition</h2><p>When a viewer sees several of your videos over time, small consistent visual choices, the same color palette, the same caption font, a recurring intro sting, or a consistent logo placement, help them recognize your content instantly, even before they consciously register whose channel they're on. This recognition builds trust and familiarity, which are exactly the qualities that turn a one-time viewer into a follower and a follower into a returning viewer.</p><p>A visual brand system for short-form video doesn't need to be elaborate. A small, deliberate set of choices, applied consistently, is more effective than an occasional, inconsistent attempt at something more elaborate.</p>"
+            },
+            {
+              "body": "<h3>The core elements worth standardizing</h3><ul><li><strong>Color palette</strong>: two or three colors used consistently in text overlays, backgrounds or graphics</li><li><strong>Caption style</strong>: one consistent font, size and animation style for on-screen text</li><li><strong>Intro/outro elements</strong>: a short, consistent opening sting or closing card (used sparingly so it doesn't slow your hook)</li><li><strong>Logo or watermark placement</strong>: consistent position and size, kept subtle enough not to distract</li></ul><p>Because you're producing a mix of AI-generated and filmed assets, applying this consistent styling layer during editing is also what ties visually varied source material into a single, cohesive-feeling brand, even when individual clips came from different generation tools or sessions.</p>"
+            },
+            {
+              "body": "<h3>Balancing polish with platform-native feel</h3><p>There is a real tension between looking professionally branded and looking native to the platform, particularly on TikTok, where content that feels too polished or advertisement-like can underperform compared to content that feels authentic and slightly raw. The solution isn't to abandon brand consistency, it's to apply it subtly: a consistent caption style and color accent rather than a heavy, ad-like frame around every video. Test different levels of branding polish with your own audience and watch your retention and engagement data over time rather than assuming more polish is always better.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Designing a Sustainable Posting Schedule",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Consistency beats intensity</h2><p>Posting schedules fail most often not because a creator doesn't know how often to post, but because they choose a pace they can't actually sustain. A burst of daily posting for two weeks followed by a month of silence is generally worse for audience building than a steady, moderate cadence maintained for months, because algorithms and audiences both respond to reliability over time. Before committing to a schedule, be honest about your real production capacity, including scripting, generating assets, editing and reviewing each video, not just the time it takes to hit publish.</p>"
+            },
+            {
+              "body": "<h3>Batching as the AI production advantage</h3><p>The biggest practical advantage AI tools give you in this course is the ability to batch-produce content rather than creating one video at a time in real time. A productive rhythm is to dedicate separate blocks of time to separate stages: a scripting session where you draft several scripts at once, a generation session where you produce visuals, voiceovers and captions for that batch, and an editing session where you assemble multiple videos back to back. Batching reduces the mental overhead of context-switching between creative and technical tasks, and it means a single busy week doesn't have to break your posting schedule if you've already produced a backlog.</p>"
+            },
+            {
+              "body": "<h3>Setting your own cadence</h3><p>Rather than copying another creator's exact posting frequency, choose a cadence you can sustain consistently for at least a few months, then observe how your own audience responds using each platform's own analytics. It's generally better to under-promise and reliably deliver, for example three videos a week, every week, than to attempt daily posting and quietly stop after a month. As your batching workflow matures and production time per video drops, you can reassess and increase frequency deliberately, rather than starting at an unsustainable pace.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Building and Using a Content Calendar",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>What a content calendar actually needs to contain</h2><p>A content calendar is the operational tool that turns your posting schedule and your batching workflow into something you can actually manage over time. At a minimum, a useful content calendar tracks, for each planned video: the intended publish date, which platform(s) it's going to, the topic or hook idea, its current production status (scripted, assets generated, edited, ready, published), and a link or reference to where its assets and final file live. This is what prevents the common failure mode of having a folder full of half-finished projects with no clear sense of what's next.</p>"
+            },
+            {
+              "body": "<h3>Content pillars for variety without chaos</h3><p>Most sustainable channels rotate between a small number of recurring content pillars, broad recurring themes or categories, rather than treating every video as a completely unrelated idea. For example, a small business might rotate between behind-the-scenes content, customer questions answered, product tips, and quick wins or case studies. Content pillars give you a repeatable menu of angles to pull from during scripting sessions, which reduces the blank-page problem, while still delivering enough variety to keep your existing audience interested.</p>"
+            },
+            {
+              "body": "<h3>Balancing trends and evergreen content</h3><p>Your calendar should hold a mix of evergreen content, videos whose value doesn't depend on a specific moment, as its steady backbone, with room left to insert timely or trend-driven content reactively when something relevant emerges. Evergreen content is what batching and scheduling in advance works best for; trend-driven content generally needs to be produced and posted quickly, so leave some slack in your calendar rather than filling every slot weeks in advance. Review your calendar and your platform analytics on a regular cadence, weekly or biweekly is common, and use what's actually performing to adjust which pillars and formats you lean into going forward.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Brand, Schedule and Calendar Check",
+            "description": "Test your understanding of visual brand consistency, sustainable posting cadence and content calendar planning.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main production advantage AI tools give creators for scheduling purposes?",
+                "points": 1,
+                "options": [
+                  { "text": "The ability to batch-produce content in advance", "is_correct": true },
+                  { "text": "Guaranteed viral reach for every video", "is_correct": false },
+                  { "text": "Automatic posting without any human review", "is_correct": false },
+                  { "text": "Elimination of the need for a content calendar", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "True or False: Consistent visual branding, such as colors, fonts and intro/outro elements, helps build audience recognition.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What does a content calendar primarily help a creator do?",
+                "points": 1,
+                "options": [
+                  { "text": "Plan publish dates, topics, platforms and production status across videos", "is_correct": true },
+                  { "text": "Automatically generate video scripts", "is_correct": false },
+                  { "text": "Replace the need for editing software", "is_correct": false },
+                  { "text": "Guarantee a fixed number of followers per month", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "What should a sustainable posting schedule prioritize? (Select all that apply.)",
+                "points": 1,
+                "options": [
+                  { "text": "Consistency maintained over a long period of time", "is_correct": true },
+                  { "text": "A cadence that matches your real production capacity", "is_correct": true },
+                  { "text": "Copying a competitor's exact schedule regardless of your own capacity", "is_correct": false },
+                  { "text": "A short burst of daily posts followed by long silence", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What are \"content pillars\" as described in this module?",
+                "points": 1,
+                "options": [
+                  { "text": "Recurring themes or categories that keep content varied while staying on-brand", "is_correct": true },
+                  { "text": "The physical equipment used to film vertical video", "is_correct": false },
+                  { "text": "A platform's specific algorithm ranking factors", "is_correct": false },
+                  { "text": "A type of AI voice cloning tool", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Copyright, Disclosure, Responsible Use and Packaging as a Service",
+      "description": "Understand copyright and disclosure obligations around AI-generated media, use AI responsibly, and package your skills into a client-ready service offering.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Copyright Basics for AI-Assisted Video Creators",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 14,
+          "content_blocks": [
+            {
+              "body": "<h2>Why copyright matters even for short clips</h2><p>Copyright violations are one of the most common, avoidable ways a short-form video creator runs into trouble: using unlicensed music, footage, or images can lead to a video being muted, restricted in reach, demonetized, or removed, and repeated violations can put an entire account at risk. The safest working assumption is that any music, footage or image you did not create yourself, and do not have clear rights to use, should not go into a published video, regardless of how easy it was to find or download.</p><p>Use royalty-free or properly licensed libraries for music and stock footage, or a platform's own built-in licensed music library where your use falls within that platform's stated rules. When working with AI-generated visuals or voiceovers, read the specific tool's terms of service regarding commercial use; some tools restrict commercial use on free tiers, place limits on certain kinds of output, or require attribution.</p>"
+            },
+            {
+              "body": "<h3>The unsettled question of AI-generated content ownership</h3><p>Copyright ownership of purely AI-generated creative output is a genuinely unsettled area of law that varies by jurisdiction and continues to evolve. In some places, content generated with little or no human creative input may not qualify for copyright protection at all, while content where a human has made substantial creative choices, in prompting, selection, arrangement and editing, is more likely to be treated as protectable. Practically, this means you should never assert that an AI-generated asset is \"100% original\" in a legal sense without understanding your specific jurisdiction and tool's terms, and you should be cautious about relying entirely on AI-generated elements for anything where strong, exclusive ownership matters, such as a logo or brand mark you plan to trademark.</p>"
+            },
+            {
+              "body": "<h3>Practical safe habits</h3><ul><li>Default to royalty-free or explicitly licensed music and footage libraries</li><li>Read the commercial-use terms of any AI tool before using its output in monetized or client work</li><li>Keep records of licenses and permissions, especially for any client project</li><li>When in doubt about whether you have rights to use something, don't use it</li></ul>"
+            }
+          ]
+        },
+        {
+          "title": "Disclosure Norms for AI-Generated and Synthetic Media",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 14,
+          "content_blocks": [
+            {
+              "body": "<h2>A growing expectation of transparency</h2><p>Major social platforms have been steadily introducing labels and self-disclosure tools that let creators mark content as AI-generated or containing synthetic media, and this area of platform policy continues to evolve quickly. Rather than memorizing today's specific rules, which change, the durable principle to hold onto is this: when a significant part of what a viewer sees or hears was AI-generated rather than filmed or recorded, especially a synthetic voice or face, disclosing that clearly is both an emerging platform expectation and simply good practice for maintaining trust with your audience.</p>"
+            },
+            {
+              "body": "<h3>Why disclosure matters beyond compliance</h3><p>Disclosure isn't only about following platform rules, it protects the relationship between a creator and their audience. Viewers who discover after the fact that a voice or scene they believed was real was actually synthetic, especially in a context implying real events, real people, or real testimonials, often feel misled, and that reaction can damage trust in everything else a creator has published. This concern is amplified around any content that resembles news, real events, or real people's statements, where realistic synthetic media has the greatest potential to mislead. Regulatory attention to AI transparency is also increasing in multiple jurisdictions, which makes disclosure a sensible default rather than an occasional afterthought.</p>"
+            },
+            {
+              "body": "<h3>Practical disclosure habits</h3><ul><li>Use a platform's built-in AI-generated content label or tool when one is available at the time you publish</li><li>Add a simple on-screen note or caption line when a voice or face in your video is synthetic</li><li>Be explicit with clients about which elements of a deliverable are AI-generated, so they can make their own disclosure decisions with their audience</li><li>When unsure whether disclosure is expected on a specific platform, default to disclosing rather than omitting it</li></ul><p>Building this habit now, while disclosure tools are still developing, positions you well as norms and requirements continue to firm up.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Responsible Use: Deepfakes, Consent and Misinformation",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 12,
+          "content_blocks": [
+            {
+              "body": "<h2>Understanding the misuse risks</h2><p>The same tools that let you generate a voiceover in your own cloned voice or an illustrative AI scene can, if misused, be used to impersonate real people, fabricate statements they never made, or create misleading synthetic depictions of real events. This category of misuse is often referred to as deepfake content, and it represents one of the most serious risks in AI-assisted media, both to the people who can be harmed by it and to creators who might use these tools carelessly without intending harm.</p>"
+            },
+            {
+              "body": "<h3>The consent principle</h3><p>The single clearest rule to hold onto is consent: never generate a synthetic likeness, whether a face, a voice, or a specific mannerism, of a real, identifiable person without their explicit, informed permission. This applies with extra force to public figures, whose likenesses are frequently targeted for synthetic content, and to any content that touches on news events, health claims, or political statements, where the potential for real-world harm from a convincing fake is highest. If a project idea depends on depicting a real person saying or doing something they did not actually say or do, that is a signal to stop and reconsider the approach entirely, not merely to add a disclosure label.</p>"
+            },
+            {
+              "body": "<h3>Guarding against misinformation more broadly</h3><p>Beyond deepfakes specifically, AI-assisted content creators carry a general responsibility to avoid presenting fabricated or unverified claims as fact. Because AI writing and generation tools can produce confident-sounding but incorrect statements, and can generate imagery that looks convincingly real, it is your responsibility as the publisher to fact-check any factual claim in your script before it airs and to avoid deceptive editing or framing that would lead a reasonable viewer to believe something false. Treating this as a core professional standard, not an occasional afterthought, is what will let you build a durable, trusted channel and, later in this module, a credible client-facing service.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Packaging Your Skills as a Client Service",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 14,
+          "content_blocks": [
+            {
+              "body": "<h2>From personal channel to paid service</h2><p>Everything you've built in this course, a scripting and storyboarding process, an AI generation and editing pipeline, a brand system, a posting schedule and content calendar, and a solid grounding in copyright and disclosure, is directly packageable as a service for local businesses, personal brands, or other creators who want professional short-form video without building this pipeline themselves. Many small businesses know they need consistent short-form video but lack the time or skill to produce it, which is exactly the gap your new production pipeline fills.</p>"
+            },
+            {
+              "body": "<h3>Structuring a service offering</h3><p>Rather than pricing by the hour, most successful short-form video services are packaged by deliverable, for example a defined number of finished videos per month plus a content calendar, since this is easier for a client to understand and budget for, and it rewards you for the efficiency your batching workflow provides rather than penalizing you for working quickly. When scoping a package, factor in your real costs, including any AI tool subscriptions, licensed music, and your own time across scripting, generation, editing and revisions, so your pricing reflects the full pipeline rather than just final export time.</p>"
+            },
+            {
+              "body": "<h3>Setting expectations and building your portfolio</h3><p>Be upfront with clients from the start about which elements of their deliverables are AI-generated, and agree together on the disclosure approach they want to take with their own audience, since this is ultimately their brand's relationship with their viewers, not just yours. Use the batch of videos and content calendar you produce as your own course project as the foundation of a portfolio, since concrete finished examples are far more persuasive to a prospective client than a description of your process. As you take on client work, put agreements in writing covering usage rights (who owns and can reuse the final videos), the number of revisions included, and how disclosure of AI-generated elements will be handled, protecting both you and your client.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Copyright, Disclosure and Responsible Use Check",
+            "description": "Test your understanding of copyright basics, AI-content disclosure norms, responsible use, and service packaging.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is a key legal risk of using unlicensed music in your published videos?",
+                "points": 1,
+                "options": [
+                  { "text": "Copyright strikes, content restriction, or demonetization", "is_correct": true },
+                  { "text": "The video will automatically be translated into another language", "is_correct": false },
+                  { "text": "The video will play at the wrong aspect ratio", "is_correct": false },
+                  { "text": "The video will be permanently featured on the platform's homepage", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "True or False: Ownership of purely AI-generated creative output is legally well-settled and identical in every jurisdiction.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why should creators disclose when a video includes significant AI-generated or synthetic elements?",
+                "points": 1,
+                "options": [
+                  { "text": "To maintain viewer trust and align with growing platform and regulatory transparency expectations", "is_correct": true },
+                  { "text": "Because it is required to make a video load faster", "is_correct": false },
+                  { "text": "Because disclosure improves video resolution", "is_correct": false },
+                  { "text": "Because it removes the need for a hook", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these reflect responsible use of AI-generated media? (Select all that apply.)",
+                "points": 1,
+                "options": [
+                  { "text": "Getting explicit consent before creating a synthetic likeness of a real person", "is_correct": true },
+                  { "text": "Fact-checking claims before publishing", "is_correct": true },
+                  { "text": "Fabricating realistic footage of real events for entertainment purposes", "is_correct": false },
+                  { "text": "Impersonating a public figure without their permission", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "When packaging AI-assisted video production as a client service, what should be clearly scoped in a written agreement?",
+                "points": 1,
+                "options": [
+                  { "text": "Deliverables, usage rights, and how disclosure of AI-generated elements will be handled", "is_correct": true },
+                  { "text": "Only the total number of hours worked", "is_correct": false },
+                  { "text": "Nothing, since verbal agreements are always sufficient", "is_correct": false },
+                  { "text": "Only the client's social media password", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Produce a Three-Video AI-Assisted Content Batch",
+      "description": "Apply the full production pipeline from this course, strategy, scripting, storyboarding, AI generation, and retention-focused editing, to produce a small batch of finished, publish-ready short-form videos.",
+      "instructions": "Choose one topic area or niche you want to create content around. For three separate video ideas within that niche, complete the full pipeline taught in this course: write a script using the hook-setup-payoff-call-to-action structure, build a beat-by-beat storyboard, generate or source your visuals, voiceover and captions using AI tools, and edit each video applying the pacing and retention techniques from Module 4. Apply a consistent visual brand (captions style, color accents, intro/outro element) across all three videos. Clearly disclose any AI-generated or synthetic elements in line with the practices covered in Module 6. Submit the three finished video files (or shareable links) along with your scripts and storyboards for each.",
+      "requirements": "Three finished, exportable short-form videos (9:16, publish-ready length)\nEach video has a written script following the hook-setup-payoff-call-to-action structure\nEach video has a completed beat-by-beat storyboard used before generation/editing\nEach video uses at least one AI-generated element (visual, voiceover, or captions)\nAll three videos share a consistent visual brand (captions style, color accents, and/or intro-outro element)\nCaptions are present, reviewed and corrected for accuracy on all three videos\nAny AI-generated or synthetic voice/face content is clearly disclosed\nNo unlicensed music, footage or images are used\nEach video demonstrates deliberate retention editing (cut rhythm, text overlays, sound design)",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 240
+    },
+    {
+      "kind": "project",
+      "title": "Build a 4-Week Content Calendar",
+      "description": "Design a realistic, sustainable four-week content calendar that could support either your own channel or a first client engagement, applying the brand, scheduling and content-pillar principles from Module 5.",
+      "instructions": "Define two to four content pillars relevant to your chosen niche or a hypothetical client's business. Build a four-week content calendar that plans one video per planned publish slot, including the intended publish date, target platform(s), the content pillar it belongs to, a working title or hook idea, and its production status. Set a posting cadence you could realistically sustain using a batching workflow, and briefly explain your reasoning for that cadence. Include a short section describing your visual brand system (colors, caption style, intro/outro elements) that all calendar entries should follow, and a short note on how you would handle AI-content disclosure across the calendar's videos.",
+      "requirements": "Two to four clearly defined content pillars with a short description of each\nA four-week calendar with at least one planned entry per publish slot\nEach calendar entry includes publish date, platform, content pillar, working title/hook, and production status\nA stated posting cadence with a short written justification for why it is sustainable\nA short written description of the visual brand system to be applied consistently\nA short note describing the plan for disclosing AI-generated content across the calendar",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 120
+    }
+  ]
+}

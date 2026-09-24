@@ -4,6 +4,11 @@ namespace App\Providers;
 
 use App\Domain\Assignments\Models\AssignmentSubmission;
 use App\Domain\Assignments\Policies\AssignmentSubmissionPolicy;
+use App\Domain\Cohorts\Models\Cohort;
+use App\Domain\Cohorts\Models\CohortEnrollment;
+use App\Domain\Cohorts\Models\CohortSession;
+use App\Domain\Cohorts\Policies\CohortPolicy;
+use App\Domain\Cohorts\Policies\CohortSessionPolicy;
 use App\Domain\Community\Models\CommunityPost;
 use App\Domain\Community\Policies\CommunityPostPolicy;
 use App\Domain\Courses\Models\Course;
@@ -41,6 +46,9 @@ class DomainServiceProvider extends ServiceProvider
         Media::class => MediaPolicy::class,
         Conversation::class => ConversationPolicy::class,
         CommunityPost::class => CommunityPostPolicy::class,
+        Cohort::class => CohortPolicy::class,
+        CohortSession::class => CohortSessionPolicy::class,
+        CohortEnrollment::class => CohortPolicy::class,
     ];
 
     public function register(): void

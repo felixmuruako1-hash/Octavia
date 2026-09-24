@@ -4,6 +4,7 @@ namespace App\Domain\Certificates\Jobs;
 
 use App\Domain\Certificates\Events\CertificateIssued;
 use App\Domain\Certificates\Models\Certificate;
+use App\Domain\Cohorts\Models\CohortEnrollment;
 use App\Domain\Learning\Models\CourseProgress;
 use App\Domain\Media\Models\Media;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -36,6 +37,22 @@ class GenerateCertificate implements ShouldQueue
 
         if ($existing) {
             return;
+        }
+
+        // Belt-and-braces only: cohort-course completion is already
+        // structurally impossible without payment (a locked week-3+ module
+        // blocks the lesson-complete endpoint itself), so this should never
+        // actually trip — it exists purely to withhold a certificate rather
+        // than paper over the anomaly if data is ever hand-edited.
+        if ($this->progress->course->is_cohort_exclusive) {
+            $paid = CohortEnrollment::where('user_id', $this->progress->user_id)
+                ->where('course_id', $this->progress->course_id)
+                ->whereNotNull('paid_at')
+                ->exists();
+
+            if (! $paid) {
+                return;
+            }
         }
 
         $number = 'OCT-'.now()->format('Y').'-'.Str::upper(Str::random(8));

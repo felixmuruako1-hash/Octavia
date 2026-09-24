@@ -1,0 +1,1223 @@
+{
+  "course": {
+    "title": "Cyber Shield: Defend Systems, Data & Businesses",
+    "subtitle": "A 6-week, hands-on introduction to defensive cybersecurity for beginners",
+    "description": "Cyber Shield takes you from zero security background to confidently spotting risks, hardening real systems, and thinking like a defender. Across six weeks you'll master the core concepts security teams rely on daily, learn to recognize the attacks that hit ordinary people and small businesses every day, and practice safe, authorized testing using the OWASP Top 10 as your map. You'll leave with a personal and small-business security checklist you actually use, a clear picture of how incident response works, and a concrete plan for starting a path into a security role.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 455,
+    "tags": [
+      "cybersecurity",
+      "owasp",
+      "security-awareness",
+      "incident-response",
+      "cohort"
+    ],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Core Concepts: Threats, Vulnerabilities, Risk & the CIA Triad",
+      "description": "Build the foundational vocabulary and mental models that every later module relies on, from the CIA triad to how threats, vulnerabilities, and risk fit together.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "Welcome to Cyber Shield: Why Cybersecurity Matters",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Cybersecurity Is Everyone's Job</h2><p>Every day, ordinary people lose money to phishing emails, small businesses get locked out of their own files by ransomware, and large organizations leak millions of customer records because one server was misconfigured. None of this requires a movie-style genius hacker in a hoodie. Most breaches succeed because of small, avoidable mistakes: a reused password, an unpatched laptop, an employee who clicked a convincing link, or a Wi-Fi router still running its factory default password. Cybersecurity is not a specialist niche reserved for large tech companies — it is a practical skill set that protects your money, your identity, your employer, and the people who depend on the systems you touch.</p><p>This course, Cyber Shield, is built for people with no prior security background. You do not need to know how to code, and you will not be asked to attack anyone's systems. Instead, you will learn to think like a defender: to recognize risk before it becomes an incident, to harden the everyday systems you already use, and to understand the frameworks that professional security teams rely on. By the end of six weeks, you will have a working mental model of how attacks happen, a personal and small-business security checklist you can apply immediately, and a clear next step toward a security-focused career if that interests you.</p>"
+            },
+            {
+              "body": "<h3>What You Will Learn, Week by Week</h3><ul><li><strong>Weeks 1-2 (free):</strong> The core vocabulary and mental models of security — threats, vulnerabilities, risk, the CIA triad, and the attacks that affect ordinary people most: phishing, malware, and weak passwords.</li><li><strong>Week 3:</strong> How to actually harden your devices, accounts, home Wi-Fi, and a small business's systems.</li><li><strong>Week 4:</strong> The OWASP Top 10 — the industry's map of the most common web application risks — and how security professionals test for these issues safely and with permission.</li><li><strong>Week 5:</strong> How organizations detect and respond to incidents, and how security awareness training reduces human error.</li><li><strong>Week 6:</strong> The ethical and legal boundaries of security work, responsible disclosure, and how to start building a career in the field.</li></ul><p>Every module builds on the last. Concepts introduced in Week 1, like the CIA triad, will reappear when you evaluate OWASP risks in Week 4 and when you write incident response notes in Week 5. Take the quizzes seriously — they are designed to reinforce exactly what you will need later.</p>"
+            },
+            {
+              "body": "<h3>How to Get the Most Out of This Course</h3><p>Security is a practical discipline, not just a theoretical one. As you move through each lesson, try to connect what you read to your own devices and accounts: Does your phone lock automatically? Do you reuse passwords? Does your home router still have its default admin password? Keep a running notes document — you will use it to build your security checklist assignment later in the course. Treat every lab exercise as an opportunity to build muscle memory in a safe, authorized environment, and remember throughout this course: everything you learn here is meant to defend systems and people, never to attack systems you do not own or have explicit permission to test.</p>"
+            }
+          ]
+        },
+        {
+          "title": "The CIA Triad: Confidentiality, Integrity, and Availability",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>The Foundation of Every Security Decision</h2><p>Almost every security control, policy, or technology exists to protect one or more of three properties, known together as the CIA triad: Confidentiality, Integrity, and Availability. When you evaluate any system — a hospital's patient database, a bank's mobile app, or your own laptop — you can ask: which of these three properties matters most here, and what happens if it fails? This simple framework is the shared vocabulary of the entire security industry, and you will use it repeatedly throughout this course.</p><p><strong>Confidentiality</strong> means that information is only accessible to the people who are authorized to see it. A confidentiality failure happens when private data — medical records, passwords, financial details, trade secrets — is exposed to someone who should not have access. Encryption, access controls, and the principle of least privilege (giving people only the access they need, nothing more) all exist primarily to protect confidentiality. A classic confidentiality breach is a database of customer emails and passwords being stolen and published online.</p>"
+            },
+            {
+              "body": "<h2>Integrity: Trusting That Data Hasn't Been Tampered With</h2><p><strong>Integrity</strong> means that information is accurate, complete, and has not been altered without authorization. A system can be fully confidential — nobody unauthorized can read it — and still fail on integrity if someone is able to silently change its contents. Examples include an attacker altering the destination account number in a bank transfer, a student changing their own grade in a school system, or malware quietly corrupting backup files so they can't be restored later. Integrity is protected through techniques like checksums and cryptographic hashes (which detect if data has changed), digital signatures (which prove who authored something and that it wasn't altered), version control, and audit logs that record who changed what and when.</p><p>Integrity failures are often more dangerous than confidentiality failures because they can go unnoticed for a long time — you don't know your data is wrong until you rely on it and something breaks.</p>"
+            },
+            {
+              "body": "<h2>Availability: Keeping Systems Usable When They're Needed</h2><p><strong>Availability</strong> means that systems, data, and services are accessible to authorized users when they need them. A system can be perfectly confidential and accurate and still fail catastrophically if nobody can reach it. Ransomware attacks are a direct assault on availability: they don't necessarily steal your data, they simply make it unreadable until you pay. Distributed Denial of Service (DDoS) attacks flood a website with traffic until legitimate users can't get through. Even a simple hardware failure or a power outage without a backup generator is an availability incident.</p><p>Organizations protect availability through redundancy (backup servers, backup power, backup internet connections), regular tested backups, and capacity planning. A useful exercise: for any system you use daily, ask which failure would hurt you most — someone reading your data, someone changing it, or you being locked out of it entirely. The answer shapes which defenses matter most.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Threats, Vulnerabilities, and Risk: How They Fit Together",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Three Words Security Professionals Never Use Interchangeably</h2><p>People often use \"threat,\" \"vulnerability,\" and \"risk\" as if they mean the same thing, but in security work they describe three distinct ideas, and mixing them up leads to poor decisions.</p><p>A <strong>threat</strong> is any potential source of harm — someone or something with the intent or capability to cause damage. Threats include cybercriminals looking for financial gain, disgruntled employees, careless staff who make honest mistakes, competitors seeking trade secrets, and even natural events like floods or fires that can damage servers. A threat exists whether or not it ever succeeds; it is the \"who or what could go wrong.\"</p><p>A <strong>vulnerability</strong> is a weakness that a threat could exploit — a flaw in software, a misconfigured server, an employee who has never been trained to recognize phishing, a door that doesn't lock, or an outdated operating system missing security patches. A vulnerability is the \"how it could go wrong,\" and it exists independently of whether any threat currently knows about it.</p>"
+            },
+            {
+              "body": "<h2>Risk: Where Threats Meet Vulnerabilities</h2><p><strong>Risk</strong> is what happens when a threat has a vulnerability to exploit, and it is usually thought of as a combination of two things: how likely the event is, and how much damage it would cause if it happened. A simplified way to think about it: <code>Risk = Likelihood x Impact</code>. A vulnerability with no realistic threat against it is low risk. A serious threat facing a well-defended system with no exploitable vulnerability is also low risk. The dangerous zone is where a capable, motivated threat meets an exploitable vulnerability with high potential impact.</p><p>Consider a small retail business running old point-of-sale software with a known, unpatched flaw (the vulnerability), while credit card thieves actively scan the internet for exactly that software version (the threat). The risk here is high, because both likelihood and impact are high — customer payment data could be stolen at scale. Compare that to a personal blog with the same vulnerability but almost no valuable data: the impact is much lower, so the overall risk is lower too, even though the vulnerability is identical.</p>"
+            },
+            {
+              "body": "<h2>Using This Model to Prioritize Defense</h2><p>Nobody has unlimited time or budget to fix every weakness, so security teams use the threat-vulnerability-risk model to prioritize. The process typically looks like: identify assets worth protecting (data, systems, reputation), identify vulnerabilities in how those assets are protected, identify realistic threats that could exploit them, and then estimate risk to decide what to fix first. A small business owner doing this exercise might realize that customer payment data (asset) sitting on an unpatched server (vulnerability) facing active criminal scanning (threat) is a far bigger risk than an outdated employee handbook — even though both are technically \"problems.\" This is the same logic you'll use later in this course when you build your own security checklist and again when you learn to evaluate OWASP Top 10 findings by severity.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 1 Check: Core Concepts",
+            "description": "Test your understanding of the CIA triad and the relationship between threats, vulnerabilities, and risk.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A ransomware attack that encrypts a hospital's patient files, preventing doctors from accessing them, is primarily an attack on which part of the CIA triad?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Availability",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Confidentiality",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Integrity",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Authentication",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "An attacker secretly changes the destination account number in a pending bank transfer without anyone noticing. Which CIA property has been violated?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Integrity",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Availability",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Confidentiality",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Non-repudiation",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are examples of a vulnerability (as distinct from a threat)?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "An operating system missing a critical security patch",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "An employee who has never been trained to spot phishing emails",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A cybercriminal group actively scanning the internet for targets",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A misconfigured server that allows public access to a private database",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Risk can be usefully thought of as a combination of how likely a harmful event is and how much impact it would cause.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A company encrypts customer records so that even if the database file is stolen, the data cannot be read without the encryption key. This control primarily protects which property?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Confidentiality",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Availability",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Integrity",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Accountability",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A vulnerability with no realistic threat capable of exploiting it is generally considered low risk.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Common Attacks: Phishing, Malware & Weak Passwords",
+      "description": "Learn how the attacks that hit ordinary people and small businesses most often actually work, and how to recognize them before they succeed.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "Phishing and Social Engineering: The Human Attack Surface",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Attackers Target People, Not Just Machines</h2><p>Firewalls, antivirus software, and encryption protect machines, but they cannot stop someone from being convincingly tricked. <strong>Social engineering</strong> is the practice of manipulating people into taking actions or revealing information that compromises security, and it is the single most common way attackers gain their initial foothold. It works because it exploits normal human instincts: trust in authority, fear of consequences, desire to be helpful, and simple time pressure. <strong>Phishing</strong> is the most widespread form of social engineering — a fraudulent message, usually email, designed to trick the recipient into clicking a malicious link, downloading malware, or handing over credentials.</p><p>A typical phishing email impersonates a trusted brand or colleague: a bank warning of \"suspicious activity,\" a delivery company claiming a package couldn't be delivered, or an urgent message that appears to come from your own manager. The email creates urgency (\"act within 24 hours or your account will be closed\") to short-circuit careful thinking, then directs the victim to a fake login page that captures their username and password, or to an attachment that installs malware.</p>"
+            },
+            {
+              "body": "<h3>Variants Worth Knowing</h3><ul><li><strong>Spear phishing:</strong> A targeted phishing message crafted around research on a specific person or organization, making it far more convincing than a generic blast.</li><li><strong>Whaling:</strong> Spear phishing aimed specifically at senior executives, often to authorize fraudulent wire transfers.</li><li><strong>Smishing and vishing:</strong> Phishing conducted over SMS text messages or phone calls instead of email — for example, a fake call from \"your bank's fraud department\" asking you to confirm your card number.</li><li><strong>Business Email Compromise (BEC):</strong> An attacker impersonates an executive or vendor, often after compromising a real email account, to trick an employee into transferring money or changing payment details.</li><li><strong>Pretexting:</strong> Inventing a false scenario (\"I'm from IT and need your password to fix an issue\") to gain trust and extract information.</li></ul><p>The common thread across all of these is a manufactured sense of urgency or authority designed to make the victim act before they think.</p>"
+            },
+            {
+              "body": "<h3>Recognizing and Reporting Phishing</h3><p>Practical red flags include: mismatched or misspelled sender domains (<code>support@paypa1-secure.com</code> instead of a real domain), generic greetings on a message claiming to be personal, links whose visible text doesn't match where they actually lead (hover before you click), unexpected attachments, and any message pressuring immediate action around money or credentials. When in doubt, don't click — instead, navigate to the organization's website directly by typing the address yourself, or call a phone number you already know to be legitimate, never one provided in the suspicious message.</p><p>Most organizations provide a way to report suspected phishing, often a \"Report Phishing\" button in the email client. Reporting matters even if you didn't fall for it: it helps the security team block the sender for everyone else and track how widely a campaign has spread. If you did click a link or enter credentials, report it immediately and change the affected password right away — speed matters far more than embarrassment.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Malware Explained: Viruses, Ransomware, Trojans, and Spyware",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>What Malware Actually Is</h2><p><strong>Malware</strong> (malicious software) is any program designed to damage, disrupt, gain unauthorized access to, or steal from a computer system. Malware is usually categorized by how it spreads and what it does once it's running, and understanding the categories helps you recognize the warning signs of each.</p><p>A <strong>virus</strong> attaches itself to a legitimate file or program and spreads when that file is shared or executed, requiring some human action to propagate. A <strong>worm</strong> is similar but self-propagates across networks without needing a human to run anything, which is why worms can spread extremely fast. A <strong>trojan</strong> (named for the Trojan Horse) disguises itself as legitimate or desirable software — a cracked game, a fake invoice attachment, a \"free\" utility — and only reveals its malicious payload once installed. Trojans do not self-replicate; they rely on tricking the user into installing them voluntarily.</p>"
+            },
+            {
+              "body": "<h2>Ransomware and Spyware: Two of the Costliest Categories</h2><p><strong>Ransomware</strong> encrypts a victim's files or locks them out of their systems, then demands payment (often in cryptocurrency) for the decryption key. It is a direct attack on availability, and it is one of the most financially destructive forms of malware, capable of shutting down hospitals, schools, and entire municipal governments for days or weeks. Even organizations that pay the ransom are not guaranteed to get their data back, and paying can encourage further attacks. The most effective defense against ransomware is not a single tool but a practice: regular, tested, offline backups that ransomware on the network cannot reach or encrypt.</p><p><strong>Spyware</strong> quietly monitors a victim's activity — keystrokes, browsing habits, screenshots, camera or microphone access — and sends that information back to an attacker, usually to steal credentials or financial information over time. A <strong>keylogger</strong> is a common type of spyware that records every keystroke, capturing passwords as they're typed. Unlike ransomware, spyware is designed to stay hidden for as long as possible rather than announce itself.</p>"
+            },
+            {
+              "body": "<h3>How Malware Gets In, and How to Reduce the Risk</h3><p>Malware most commonly enters through phishing email attachments and links, malicious or pirated software downloads, infected USB drives, and drive-by downloads from compromised websites. Reducing your exposure comes down to a small set of consistently effective habits: keep your operating system and applications updated (patches frequently close the exact holes malware exploits), run reputable antivirus/endpoint protection and keep it updated, avoid downloading software or media from untrusted sources, don't plug in unknown USB drives, and maintain backups that are disconnected from your main network so ransomware cannot reach them. None of these habits are exotic or expensive — they are the same handful of practices that stop the overwhelming majority of real-world malware infections.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Password Security: Why Weak Passwords Fail and What Works",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>How Passwords Actually Get Broken</h2><p>Weak passwords remain one of the most common root causes of account compromise, and the ways attackers break them are more systematic than most people expect. In a <strong>brute-force attack</strong>, software simply tries every possible combination of characters until one works; short or simple passwords fall to this quickly. In a <strong>dictionary attack</strong>, the attacker tries common words, names, and known weak passwords (like \"password123\" or a favorite sports team) rather than random combinations, since most people don't choose truly random passwords. <strong>Credential stuffing</strong> is especially dangerous: attackers take username-and-password pairs leaked from one breached website and try them automatically against many other websites, banking on the fact that people reuse passwords across services. A single breach at an unrelated company can therefore compromise your accounts everywhere else you reused that password.</p><p>Services like Have I Been Pwned (<a href=\"https://haveibeenpwned.com\">haveibeenpwned.com</a>) let anyone check whether their email address or password has appeared in a known data breach, which is a useful habit to build.</p>"
+            },
+            {
+              "body": "<h2>What Actually Makes a Password Strong</h2><p>Length matters far more than complexity tricks like swapping \"a\" for \"@\". A long passphrase of several random, unrelated words (for example, four random words strung together) is both easier for a human to remember and dramatically harder for a computer to guess than a short, complex-looking password like <code>P@ssw0rd1</code>, which is exactly the kind of pattern dictionary attacks are built to catch. The most important rule, however, is uniqueness: every account should have its own password, so that a breach at one service cannot cascade into every other account you own.</p><p>Remembering dozens of unique, long passwords is not realistic without help, which is why security professionals near-universally recommend a <strong>password manager</strong> — software that generates and securely stores a strong, unique password for every account, protected behind one strong master password. This single change eliminates password reuse, the root cause behind most credential-stuffing damage.</p>"
+            },
+            {
+              "body": "<h3>Multi-Factor Authentication: The Single Best Upgrade</h3><p><strong>Multi-factor authentication (MFA)</strong> requires a second form of proof beyond a password — something you have (a code from an authenticator app, a hardware security key) or something you are (a fingerprint or face scan) — before granting access. Even if an attacker steals or guesses your password, MFA stops them from logging in without that second factor. Authenticator apps (which generate a rotating six-digit code) and hardware security keys are meaningfully stronger than SMS text-message codes, which can be intercepted through SIM-swapping attacks, though SMS-based MFA is still far better than no MFA at all. If you enable only one security control this week on your most important accounts — email, banking, and any account tied to password recovery for others — make it MFA.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 2 Check: Common Attacks",
+            "description": "Check your understanding of phishing, malware categories, and password security.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A phishing message crafted specifically around research on one targeted individual is best described as:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Spear phishing",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Smishing",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A worm",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Credential stuffing",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which type of malware disguises itself as legitimate or desirable software but does not self-replicate?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Trojan",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Worm",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Ransomware",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Spyware",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "The most effective single defense against losing data to a ransomware attack is maintaining regular, tested, offline backups.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are effective ways to reduce your exposure to malware?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Keeping your operating system and applications patched and updated",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Avoiding downloads of pirated software or media from untrusted sites",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Reusing the same strong password across all your accounts",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Keeping at least one backup disconnected from your main network",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "An attacker takes a username/password pair leaked from Website A and automatically tries it against Website B, C, and D. This attack technique is called:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Credential stuffing",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Spear phishing",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Whaling",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Pretexting",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Multi-factor authentication can still meaningfully protect an account even if an attacker has already stolen the password.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Securing Devices, Accounts & Small-Business Networks",
+      "description": "Apply what you've learned so far to actually harden your devices, accounts, and Wi-Fi, and start building a checklist you can reuse and share.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "Hardening Your Devices: Updates, Antivirus, and Configuration",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Patching: The Single Highest-Leverage Habit</h2><p>A huge share of real-world breaches exploit vulnerabilities that were already publicly known and already had a patch available — the victim simply hadn't installed it yet. Software vendors regularly release security updates that close specific holes attackers actively scan the internet for. Enabling automatic updates on your operating system, browser, and commonly targeted applications (browsers, office suites, PDF readers) closes this gap with almost no ongoing effort from you. For a small business, this same principle applies to every device on the network: point-of-sale systems, office computers, and networking equipment like routers all need a patching plan, not just employee laptops.</p><p>Beyond patching, disable or uninstall software and services you don't actually use — every extra piece of running software is additional attack surface. Turn off features like Bluetooth, file sharing, or remote access when they're not needed, and review which applications have permissions to your camera, microphone, and location.</p>"
+            },
+            {
+              "body": "<h2>Endpoint Protection and Safe Configuration</h2><p>Reputable antivirus or endpoint protection software (built-in options like Windows Defender are legitimate and effective when kept up to date) scans for known malware signatures and increasingly uses behavioral detection to catch new threats. Enable full-disk encryption (BitLocker on Windows, FileVault on macOS) so that a lost or stolen laptop doesn't hand over its data along with the hardware. Set a screen lock with a short auto-lock timeout, and use a PIN, password, or biometric unlock rather than leaving devices unlocked.</p><p>For any device that will hold business or customer data, disable unnecessary default accounts and services, change any default administrator credentials immediately (a huge number of real breaches start with a device still using its factory-default username and password), and keep a simple inventory of what devices exist and who is responsible for keeping each one updated. Configuration mistakes like these are exactly the kind of \"vulnerability\" you learned about in Module 1 — cheap to fix, and heavily exploited when left unaddressed.</p>"
+            },
+            {
+              "body": "<h3>Mobile Devices Deserve the Same Discipline</h3><p>Phones and tablets are full computers that hold email, banking apps, and authentication codes, yet people often secure them less carefully than laptops. Install app updates promptly, only install apps from official app stores, review app permissions periodically (does that flashlight app really need access to your contacts?), and enable remote-wipe capability so a lost or stolen phone's data can be erased before anyone can access it. Treat a company-issued phone with the same seriousness as a company laptop — it very often holds access to the same email and business systems.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Account Security: MFA, Password Managers, and Access Control",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Turning Module 2's Lessons Into Action</h2><p>In Module 2 you learned why weak and reused passwords fail and why multi-factor authentication (MFA) matters. Now it's time to actually apply that. Start by installing a reputable password manager and using it to generate a unique, long password for every account you have — beginning with email, since email is usually the recovery path into every other account you own. Then enable MFA everywhere it's offered, prioritizing email, banking, cloud storage, and any account an attacker could use to reset your other passwords. Prefer an authenticator app or hardware security key over SMS-based codes where you have the choice, since SMS can be intercepted through SIM-swapping.</p><p>For a small business, extend this to every shared or administrative account: email hosting, domain registrar, website admin panel, payment processor, and cloud accounting software. These accounts are especially attractive targets because compromising one can let an attacker redirect customer payments or take down the business's entire online presence.</p>"
+            },
+            {
+              "body": "<h2>Access Control and the Principle of Least Privilege</h2><p><strong>Access control</strong> is the practice of ensuring people can only access the data and systems they actually need for their role — nothing more. This is called the <strong>principle of least privilege</strong>. In a small business, this might mean a part-time cashier has access to the point-of-sale system but not to payroll records, and a bookkeeper has access to financial records but not to the ability to change website content. When someone leaves the organization or changes roles, their access should be revoked or adjusted immediately — a shockingly common cause of breaches is a former employee's account that was never disabled.</p><p>Least privilege matters because it limits <strong>blast radius</strong>: if one account is compromised through phishing or a weak password, the damage an attacker can do is limited to whatever that specific account could access, rather than the entire business. Regularly reviewing who has access to what — sometimes called an access review — is a simple habit that catches accumulated over-permissioning before it becomes a liability.</p>"
+            },
+            {
+              "body": "<h3>Recovery Options Are Part of Your Security, Too</h3><p>An account is only as secure as its weakest recovery path. Review the recovery email and phone number on your important accounts and make sure they are still ones you control. Avoid using easily guessable or publicly discoverable answers for security questions (a pet's name posted on social media is not a secret), and where possible, prefer recovery codes stored somewhere safe (like inside your password manager) over security questions altogether. For a business, document account recovery procedures for critical systems so that losing access to one administrator's phone or laptop doesn't turn into losing access to the whole business.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Securing Home and Small-Business Wi-Fi Networks",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why the Router Is a Frequently Ignored Front Door</h2><p>A Wi-Fi router is the gateway between every device on a network and the internet, yet it's often the single most neglected piece of equipment in a home or small office — installed once and never touched again. Routers still running their factory-default administrator username and password are one of the most exploited weaknesses in existence, because those defaults are publicly documented and attackers scan the internet for devices still using them. The very first step in securing any network is logging into the router's admin panel and changing the default administrator credentials to something unique and strong.</p><p>From there, make sure the router's own firmware is kept updated (many modern routers can do this automatically), and disable remote administration access unless you specifically need to manage the router from outside your network — leaving it enabled unnecessarily exposes the router's admin panel directly to the internet.</p>"
+            },
+            {
+              "body": "<h2>Wi-Fi Encryption and Network Segmentation</h2><p>Use <strong>WPA3</strong> encryption if your router and devices support it, or <strong>WPA2</strong> at minimum — never the older WEP standard, which can be broken in minutes, and never an open network with no password at all. Choose a strong, unique Wi-Fi password (not the same as the router admin password), and consider changing the network name (SSID) away from anything that reveals the router's make/model, which can help an attacker identify known vulnerabilities.</p><p>For a small business, <strong>network segmentation</strong> is one of the highest-value upgrades available: put customer-facing guest Wi-Fi on a completely separate network from the one running the point-of-sale system, back-office computers, and security cameras. Many routers support a built-in \"guest network\" feature for exactly this purpose. This way, a compromised guest device (or a guest with bad intentions) has no path into the systems that actually process payments or hold business data.</p>"
+            },
+            {
+              "body": "<h3>Practical Wi-Fi Hygiene Checklist</h3><ul><li>Change the router's default admin username and password immediately after setup.</li><li>Use WPA2 or WPA3 encryption with a strong, unique Wi-Fi password.</li><li>Keep router firmware updated; replace hardware that no longer receives security updates.</li><li>Separate guest/customer Wi-Fi from internal business systems using a guest network or VLAN.</li><li>Disable remote administration unless it's actively needed, and disable WPS (Wi-Fi Protected Setup) if not in use, as it has known weaknesses.</li><li>Periodically review the list of devices connected to the network and investigate anything unrecognized.</li></ul><p>None of these steps require deep technical expertise, and together they close off the most commonly exploited weaknesses in home and small-business networks.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Building a Personal and Small-Business Security Checklist",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Turning Knowledge Into a Repeatable Practice</h2><p>Everything covered so far in this course — the CIA triad, common attacks, device hardening, account security, and Wi-Fi security — is only useful if it becomes a habit rather than a one-time read. Security professionals rely heavily on checklists for exactly this reason: memory is unreliable, priorities shift under pressure, and a written checklist ensures nothing important gets skipped, whether you're securing your own laptop or auditing a small business's systems for the first time.</p><p>A good checklist is organized by category so it's easy to review systematically: devices, accounts, network, data/backups, and people/training. It should be specific enough to act on (\"enable MFA on email, banking, and cloud storage\" rather than just \"be secure\") and revisited periodically, since new devices, accounts, and employees are constantly added.</p>"
+            },
+            {
+              "body": "<h2>What Belongs on a Strong Checklist</h2><p><strong>Devices:</strong> automatic updates enabled, endpoint protection installed and current, full-disk encryption on, screen lock configured, default credentials changed. <strong>Accounts:</strong> password manager in use, unique passwords everywhere, MFA enabled on all critical accounts, recovery information current, access reviewed for anyone who has left or changed roles. <strong>Network:</strong> router admin credentials changed, WPA2/WPA3 encryption in use, guest network separated from business systems, firmware kept updated. <strong>Data and backups:</strong> regular backups scheduled, at least one backup kept offline or otherwise isolated from ransomware, backups periodically tested by actually restoring a file. <strong>People:</strong> basic phishing-awareness training completed, a clear, known process for reporting anything suspicious, and a plan for what to do if a device is lost, stolen, or possibly compromised.</p><p>This is precisely the checklist you'll build and apply as your assignment for this module — you'll walk through your own devices and accounts (or a small business's, with permission) and document what's already in place, what's missing, and what you'll fix first.</p>"
+            },
+            {
+              "body": "<h3>Prioritizing When You Can't Fix Everything at Once</h3><p>Apply the risk thinking from Module 1: fix the highest-likelihood, highest-impact gaps first. In most real environments, that means MFA on critical accounts and basic patching come before more advanced controls, because they block the attacks that are actually happening at scale (credential stuffing, phishing, and known-vulnerability exploitation) rather than rare, exotic threats. A checklist doesn't need to be completed in one sitting — treat it as a living document, revisited monthly or after any significant change like a new employee, a new device, or a new piece of software being adopted.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 3 Check: Securing Devices, Accounts & Networks",
+            "description": "Test what you've learned about hardening devices, securing accounts, and locking down Wi-Fi networks.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which single router setting is most commonly exploited because it is publicly documented and left unchanged?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The default administrator username and password",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "The Wi-Fi network name (SSID)",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The color of the router's status light",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The physical location of the router",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Separating customer/guest Wi-Fi from the network running a business's point-of-sale system is an example of network segmentation.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "The principle of giving employees access only to the systems and data they need for their specific role is called:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The principle of least privilege",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Credential stuffing",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Network segmentation",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Social engineering",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following belong in a solid personal or small-business security checklist?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Automatic software updates enabled on all devices",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "MFA enabled on critical accounts like email and banking",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "At least one backup kept offline or isolated from the main network",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Sharing one administrator password across the whole team for convenience",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "WEP is a modern, recommended Wi-Fi encryption standard for securing a small business network.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "When an employee leaves a small business, what should happen to their system access?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "It should be revoked or adjusted immediately",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "It can remain active in case they return",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It only needs to be removed from the payroll system",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Nothing, as long as they don't have the office keys anymore",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The OWASP Top 10 & Safe, Authorized Testing",
+      "description": "Learn the industry's map of the most common web application risks, and the professional discipline of testing for them only with clear scope and authorization.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "What Is OWASP and Why the Top 10 Matters",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>A Community-Driven Map of Web Application Risk</h2><p>The <strong>Open Worldwide Application Security Project (OWASP)</strong> is a nonprofit community that produces free, widely trusted resources for improving software security, including tools, guides, and documentation used across the industry. Its best-known publication is the <strong>OWASP Top 10</strong>, a regularly updated list of the most critical security risks facing web applications, built from real-world data contributed by organizations and security researchers around the world. You can explore OWASP's work directly at <a href=\"https://owasp.org\">owasp.org</a>.</p><p>The Top 10 matters because it gives beginners, developers, and security teams a shared, prioritized starting point instead of an overwhelming, unranked list of every possible flaw. Rather than trying to learn security from scratch with no sense of what's common versus rare, the Top 10 tells you: these are the categories of mistakes that show up again and again in real applications, so start here.</p>"
+            },
+            {
+              "body": "<h3>How to Use the Top 10 as a Defender</h3><p>It's easy to mistake the OWASP Top 10 for an attacker's checklist, but its real purpose is defensive: it helps developers avoid introducing these flaws in the first place, helps security teams know what to test for, and helps organizations decide where to invest limited time and budget. Each category represents a pattern of mistake, not a single specific bug, which is why the same category can show up in wildly different applications — a banking app, a school portal, and a small business's contact form can all suffer from the same underlying category of flaw, like broken access control, even though the code looks nothing alike.</p><p>In the next two lessons, you'll walk through the ten categories in plain language, focused on what each risk actually means and how it's prevented — not on how to exploit it. Understanding the categories is valuable even if you never write code yourself, because it shapes how you evaluate any software or service you rely on, and it's the shared vocabulary used throughout the rest of this module.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Walking Through the OWASP Top 10 (Part 1)",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>Broken Access Control and Cryptographic Failures</h2><p><strong>Broken access control</strong> consistently ranks as the most common and most serious category. It occurs when an application fails to properly enforce what a given user is allowed to do or see — for example, changing a number in a web address from <code>account_id=1001</code> to <code>account_id=1002</code> and being shown someone else's account, simply because the application never checked whether the logged-in user actually owned that account. This connects directly to the principle of least privilege from Module 3: the fix is for every single request to be checked against what that specific user is authorized to access, with no assumptions based on what a user interface merely hides from view.</p><p><strong>Cryptographic failures</strong> cover weaknesses in how sensitive data is protected in storage and in transit — for instance, storing passwords in plain, readable text instead of using a proper one-way hashing algorithm, using outdated or broken encryption methods, or transmitting sensitive data over an unencrypted connection instead of HTTPS. This category is a direct, practical extension of the confidentiality concept from Module 1: strong cryptography is one of the main tools that makes confidentiality achievable at scale.</p>"
+            },
+            {
+              "body": "<h2>Injection and Insecure Design</h2><p><strong>Injection</strong> flaws happen when untrusted input from a user is passed to an interpreter (like a database) without being properly separated from commands, allowing an attacker to change the meaning of that command. The best-known example is <strong>SQL injection</strong>, where a web form doesn't properly separate user input from the underlying database query, potentially letting specially crafted input read, modify, or delete data it should never have access to. As a defender, understanding injection matters because the fix is well established and consistent: developers should use parameterized queries (also called prepared statements) that keep user input strictly separate from command logic, and should validate and sanitize input as a second layer of defense.</p><p><strong>Insecure design</strong> is a broader category recognizing that some risks come from how a system was architected from the start, not from a single coding mistake — for example, a password-reset feature with no rate limiting, allowing an attacker unlimited guesses, or a checkout process that trusts a price sent from the user's browser instead of the trusted price stored on the server. Insecure design flaws are often the hardest and most expensive to fix later, because they're baked into the system's fundamental structure rather than a single line of code — which is why security-minded thinking is most valuable early, during planning, not only after something is already built.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Walking Through the OWASP Top 10 (Part 2)",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>Security Misconfiguration and Vulnerable Components</h2><p><strong>Security misconfiguration</strong> is exactly what it sounds like: security settings that are left at insecure defaults, unnecessarily enabled features, overly detailed error messages that leak internal system information to attackers, or missing security headers. It's one of the most common categories precisely because it doesn't require a coding error at all — a perfectly written application can still be exposed through a server that was never properly locked down, echoing the device- and network-hardening lessons from Module 3.</p><p><strong>Vulnerable and outdated components</strong> covers the risk of using third-party software libraries, frameworks, or plugins that contain known, publicly disclosed vulnerabilities. Modern applications are typically built from dozens or hundreds of external components, and if even one of them has a known flaw that hasn't been patched, the entire application inherits that risk — regardless of how well the organization's own code was written. This is why keeping dependencies inventoried and updated is treated as seriously as updating an operating system.</p>"
+            },
+            {
+              "body": "<h2>Identification Failures, Data Integrity Failures, Logging Failures, and SSRF</h2><p><strong>Identification and authentication failures</strong> occur when login mechanisms are weak — allowing easily guessed passwords, no protection against automated login attempts, or session tokens that don't expire — directly connecting back to the password and MFA lessons from Module 3. <strong>Software and data integrity failures</strong> occur when an application trusts updates, plugins, or data from a source without verifying they haven't been tampered with, echoing the integrity concept from the CIA triad in Module 1.</p><p><strong>Security logging and monitoring failures</strong> mean an organization has no reliable way to detect that an attack is happening or already succeeded, often because logs aren't collected, aren't monitored, or don't retain enough detail — this is the direct bridge into Module 5's incident response content, since you cannot respond to what you never detect. Finally, <strong>Server-Side Request Forgery (SSRF)</strong> happens when an application can be tricked into making requests to internal systems or unintended destinations on an attacker's behalf, potentially reaching internal resources that were never meant to be publicly accessible.</p><p>Across all ten categories, the pattern to notice is that most of these risks are prevented through consistent, disciplined engineering practices rather than any single silver-bullet product — validating input, enforcing access checks on every request, keeping software updated, and logging what happens.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Safe, Authorized Testing: Labs, Scope, and Rules of Engagement",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why \"Where and How You Test\" Is the First Question, Always</h2><p>Understanding vulnerability categories is only half the picture; the other half is learning how security professionals verify whether a system actually has these weaknesses, safely and lawfully. Testing a system for security flaws without explicit, documented authorization from its owner is illegal in most jurisdictions and unethical regardless of intent, even if your goal is purely educational or you believe you're \"helping.\" This is true even for systems that appear to be publicly accessible — accessibility is not the same thing as permission.</p><p>This is why professional security testing always begins with defining <strong>scope</strong> (exactly which systems, applications, or IP ranges may be tested) and <strong>rules of engagement</strong> (what testing techniques are allowed, what times testing may occur, who to contact if something breaks, and what to do if sensitive data is unexpectedly discovered). A written agreement, sometimes called a scope-of-work or authorization letter, is standard practice before any real-world testing begins, protecting both the tester and the system owner.</p>"
+            },
+            {
+              "body": "<h2>Practicing Safely: Purpose-Built Lab Environments</h2><p>For learning, the security community has built intentionally vulnerable applications and platforms specifically designed to be tested — legally, safely, and repeatedly. Well-known examples include <strong>OWASP Juice Shop</strong>, a deliberately vulnerable modern web application built by OWASP itself for exactly this kind of practice, and similar deliberately-vulnerable training applications used in structured coursework. These environments are built, distributed, and explicitly intended to be probed for the categories of flaws you just learned about, with no real users, no real customer data, and no legal exposure.</p><p>The discipline of using an isolated, authorized lab is itself a professional habit worth building now: always confirm you are working inside the boundaries of an environment explicitly provided for testing, keep your testing activity contained to that environment, and never point the same techniques at a real, production system you don't own or have written permission to test — including your employer's systems, unless you have explicit, documented authorization scoped to exactly that engagement.</p>"
+            },
+            {
+              "body": "<h3>What Responsible Practice Looks Like</h3><ul><li>Only test systems you own outright, or for which you have clear, written, current authorization defining scope and rules of engagement.</li><li>Prefer purpose-built, legal lab environments (like OWASP Juice Shop) for hands-on practice while learning.</li><li>Document what you tested, when, and what you found, even in a lab — this builds the habit of the reporting discipline covered in Module 6.</li><li>If you ever discover a real flaw in a system you were not specifically authorized to test, do not exploit it further — this is exactly the scenario responsible disclosure (covered in Module 6) exists for.</li><li>When in doubt about whether an activity is authorized, don't proceed until you have clear, written confirmation.</li></ul><p>These habits are what separate a defensive security professional from someone engaging in unauthorized and potentially criminal activity — the techniques can look identical from the outside, but authorization is what makes one lawful, ethical work and the other a crime.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 4 Check: OWASP Top 10 & Authorized Testing",
+            "description": "Test your understanding of the OWASP Top 10 categories and the rules for safe, authorized security testing.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A web application lets a logged-in user view another user's private order history simply by changing an ID number in the web address, with no server-side check. This is an example of:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Broken access control",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Security misconfiguration",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "SSRF",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A vulnerable component",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A form that inserts user input directly into a database command, allowing an attacker to alter what the command does, is vulnerable to:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Injection (e.g. SQL injection)",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Cryptographic failure",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Insecure design",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Logging failure",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Using a well-known third-party software library that has a publicly disclosed, unpatched vulnerability can put an application at risk even if the organization's own code has no bugs.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Before conducting any authorized security test of a real system, which of the following should be established?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "A clearly defined scope of what may be tested",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Documented rules of engagement",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Written authorization from the system's owner",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Nothing, as long as the tester believes it's for a good cause",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which of these is a purpose-built, legal environment designed for practicing web security testing?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "OWASP Juice Shop",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Any public company's live production website",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A competitor's customer login page",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A relative's personal email account",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "If a system is publicly accessible on the internet, that alone means it is legal to test it for vulnerabilities without permission.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Incident Response Basics & Security Awareness Training",
+      "description": "Understand how organizations detect, contain, and recover from security incidents, and how a trained, unafraid workforce is one of the strongest defenses available.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "The Incident Response Lifecycle: Prepare, Detect, Contain, Recover",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Every Organization Needs an Incident Response Plan</h2><p>No set of defenses is perfect. Every organization, no matter how well-prepared, should assume that a security incident will eventually happen and plan accordingly. <strong>Incident response (IR)</strong> is the structured process an organization follows to identify, contain, and recover from a security incident while minimizing damage and downtime. Organizations that have a tested plan in place consistently recover faster and at lower cost than those improvising for the first time in the middle of a crisis, when decisions are made under pressure and mistakes are far more likely.</p><p>The widely used model for this process, based on the NIST incident response framework, breaks the work into phases: preparation, detection and analysis, containment, eradication and recovery, and post-incident activity. Understanding these phases matters even for a small organization, because it converts a panic-inducing event into a checklist of known next steps.</p>"
+            },
+            {
+              "body": "<h2>Preparation and Detection</h2><p><strong>Preparation</strong> happens before anything goes wrong: defining who is on the response team and how to reach them at 2 a.m., maintaining an up-to-date inventory of systems and data, keeping tested backups, and having a communication plan ready for customers, staff, and possibly regulators. Preparation also includes the security awareness training covered later in this module, since employees are frequently the first to notice something unusual.</p><p><strong>Detection and analysis</strong> is the phase where an organization identifies that something has actually happened — through security logging and monitoring (recall this connects directly to the OWASP logging-failures category from Module 4), automated alerts from security tools, or a report from an employee or customer. This phase also involves figuring out the scope: what system was affected, what data may have been exposed, and how the incident likely happened. Speed matters enormously here — the longer an incident goes undetected, the more damage typically accumulates.</p>"
+            },
+            {
+              "body": "<h2>Containment, Eradication, Recovery, and Lessons Learned</h2><p><strong>Containment</strong> stops the incident from getting worse — for example, isolating an infected computer from the network, disabling a compromised account, or temporarily taking a vulnerable service offline — while preserving evidence needed to understand what happened. <strong>Eradication</strong> removes the actual cause, such as deleting malware, closing the exploited vulnerability, or resetting compromised credentials. <strong>Recovery</strong> restores affected systems to normal operation, often from clean backups, with careful monitoring afterward to confirm the threat is truly gone and hasn't returned.</p><p>Finally, <strong>post-incident activity</strong> (sometimes called a lessons-learned review) examines what happened, what worked, what didn't, and what should change going forward — updating the checklist from Module 3, tightening a control that failed, or adjusting training. Skipping this final phase is one of the most common mistakes organizations make; without it, the same incident tends to happen again.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Building a Security-Aware Culture: Training Employees",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why People Are Both the Risk and the Defense</h2><p>Module 2 established that phishing and social engineering succeed by exploiting human behavior rather than technical flaws — which means that technology alone can never fully solve the problem. Every employee, from a new part-time hire to the most senior executive, is a potential entry point for an attacker, and every employee is also a potential early warning system if trained to notice and report something unusual. <strong>Security awareness training</strong> is the ongoing practice of teaching staff to recognize common threats and know exactly what to do when they encounter one.</p><p>Effective training is not a single annual slideshow that employees click through without reading. It works best as short, frequent, practical touchpoints: a five-minute reminder in a team meeting, a simulated phishing email that provides gentle, immediate feedback if someone clicks it, or a quick real-world example shared after a genuine incident in the news. The goal is to build habits and instincts, not to check a compliance box.</p>"
+            },
+            {
+              "body": "<h2>What Good Security Awareness Training Actually Covers</h2><p>Strong training programs typically include: how to recognize phishing and social engineering attempts (tying directly back to Module 2), the organization's password and MFA requirements, safe use of company devices and networks, how to handle sensitive customer or financial data, physical security basics (not leaving a laptop unlocked, not letting an unfamiliar person follow you through a secure door — a tactic called \"tailgating\"), and — critically — exactly how and to whom to report anything suspicious, with zero fear of blame or punishment for reporting a genuine mistake, like clicking a phishing link.</p><p>That last point deserves emphasis: organizations that punish employees for honestly reporting a mistake teach everyone to hide mistakes instead, which delays detection and makes every incident worse. A healthy security culture treats a fast, honest report as a success story, not a failure, because the alternative — an unreported click that isn't discovered for weeks — is dramatically more costly.</p>"
+            },
+            {
+              "body": "<h3>Measuring Whether Training Is Actually Working</h3><p>Organizations track training effectiveness through metrics like simulated-phishing click rates over time (ideally trending down), how quickly employees report suspicious messages, and whether staff can correctly describe what to do in a hypothetical incident scenario. For a small business without a dedicated security team, even an informal version of this — a shared document of \"warning signs to watch for,\" a known person or channel to report to, and a brief conversation with new hires — captures most of the value of a formal program at a fraction of the cost. The size of the organization changes how formal the program looks, but the underlying principle — an informed, unafraid workforce that reports quickly — scales down just as well as it scales up.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Detecting and Reporting Incidents: Signs Something Is Wrong",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Warning Signs Worth Knowing</h2><p>Most people, including many employees without technical backgrounds, can learn to notice the early warning signs of a security incident even without specialized tools. Common indicators include: a device running unusually slowly or a battery draining faster than normal, unexpected pop-ups or new toolbars/software the user didn't install, files that suddenly can't be opened or have unfamiliar extensions (a possible ransomware indicator), login notifications or password-reset emails for accounts the person didn't touch, unexplained changes to account settings or unfamiliar devices listed as \"signed in,\" a webcam indicator light turning on unexpectedly, or colleagues receiving strange messages that appear to be from your own email or chat account.</p><p>For a business, additional signs include unusual outbound network traffic, customers reporting suspicious communications claiming to be from the company, unexpected changes to a website's content, or a sudden inability to access business-critical systems or files.</p>"
+            },
+            {
+              "body": "<h2>What to Do in the First Few Minutes</h2><p>The instinct to quietly investigate alone or wait to see if the problem \"goes away\" is exactly the wrong instinct — early reporting is the single biggest factor in limiting damage. The right first steps are simple and don't require deep technical skill: report what you noticed immediately to whoever is responsible for security (an IT contact, a manager, or a security team), avoid turning the affected device off completely if instructed not to (some evidence can be lost), but do disconnect it from the network (unplug the cable or turn off Wi-Fi) if told to contain it, and write down what you noticed and when, in as much detail as you can remember — this becomes valuable input for the detection-and-analysis phase covered earlier in this module.</p><p>Avoid trying to \"fix it yourself\" by deleting files, restarting repeatedly, or paying a ransom demand directly — these actions can destroy evidence needed to understand the incident or make recovery harder. The single most useful thing any individual can do is report quickly, honestly, and in detail, then follow the guidance of whoever is coordinating the response.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 5 Check: Incident Response & Security Awareness",
+            "description": "Test your understanding of the incident response lifecycle and how security awareness training reduces organizational risk.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Isolating an infected computer from the network to stop an incident from spreading further belongs to which phase of incident response?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Containment",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Preparation",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Post-incident review",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Detection",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Reviewing what happened, what worked, and what should change after an incident is resolved is called:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Post-incident activity (lessons learned)",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Eradication",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Recovery",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Preparation",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "An organization that punishes employees for honestly reporting a mistake, like clicking a phishing link, tends to end up with faster, more complete incident reporting overall.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are reasonable warning signs that a device or account may be compromised?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Files that suddenly can't be opened or have unfamiliar extensions",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Password-reset emails for an account you didn't touch",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "An unfamiliar device listed as signed in to your account",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Your operating system installing a scheduled update overnight",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "The most effective first action for an employee who suspects a security incident is to quietly try to fix it themselves before telling anyone.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Short, frequent, practical security awareness touchpoints are generally more effective than which of the following?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "A single lengthy annual training video employees click through once",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Simulated phishing emails with immediate feedback",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Brief reminders during regular team meetings",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Sharing real-world incident examples as they happen",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ethics, Law, Responsible Disclosure & Your Security Career Path",
+      "description": "Understand the legal and ethical boundaries that define professional security work, how to responsibly report vulnerabilities, and how to start building a career in the field.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Cybersecurity Ethics and the Law: Authorized Access Only",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Ethics and Law Are the Foundation, Not an Afterthought</h2><p>Everything you have learned in this course — from recognizing phishing to understanding the OWASP Top 10 — describes techniques and knowledge that can, in principle, be used to help or to harm. What separates a defensive security professional from a criminal is not technical skill; it is authorization, intent, and lawful boundaries. Accessing, testing, or altering a computer system without the explicit, informed permission of its owner is illegal in most countries under laws specifically written to address unauthorized computer access, and it remains unethical even when no law is clearly violated, no data is damaged, or the person accessing it convinces themselves their intentions are good.</p><p>This is why Module 4 emphasized scope and rules of engagement so heavily: authorization is not a minor formality, it is the entire line between lawful security work and a crime. \"I was just curious,\" \"I didn't damage anything,\" and \"I was going to tell them anyway\" are not legal defenses and do not change the ethical calculus — permission has to come first, in writing, before any testing occurs.</p>"
+            },
+            {
+              "body": "<h2>Core Ethical Principles for Security Practitioners</h2><p>Professional security work is generally guided by a small set of durable principles: obtain clear authorization before testing anything you do not own, respect the scope you were given rather than expanding it out of curiosity, protect any sensitive data you encounter during authorized work and never use it for personal gain, minimize harm (avoid actions that could disrupt production systems or real users unless specifically authorized to test that), and be honest and transparent in reporting what you find, including mistakes you made along the way.</p><p>These principles exist because security practitioners are frequently trusted with far more access and knowledge than an average person — the ability to find a flaw is also the ability to cause serious harm with it. That trust is a professional asset built over an entire career and lost in a single bad decision. Treat every authorization boundary as absolute, not negotiable based on how confident you feel.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Responsible Disclosure: Reporting Vulnerabilities the Right Way",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>What to Do When You Discover a Real Vulnerability</h2><p>Sometimes a person finds a genuine security flaw in a real system they weren't specifically testing — perhaps by accident while using a website normally, or as an authorized researcher operating under a bug bounty program. <strong>Responsible disclosure</strong> (also called coordinated vulnerability disclosure) is the accepted, ethical process for reporting such a flaw to the organization that owns the system, giving them a fair opportunity to fix it before any details are made public.</p><p>The typical process looks like: privately report the vulnerability directly to the organization (many companies publish a <code>security.txt</code> file or a dedicated security contact page for exactly this purpose), provide enough detail for the organization to reproduce and understand the issue, agree to a reasonable timeline for the organization to investigate and patch it, and refrain from publicly disclosing details or exploiting the flaw until it's fixed or the agreed timeline has passed. This gives the organization a genuine chance to protect its users before attackers who might independently discover the same flaw can exploit it.</p>"
+            },
+            {
+              "body": "<h2>Bug Bounty Programs and Why the Process Matters</h2><p>Many organizations run formal <strong>bug bounty programs</strong>, explicitly inviting researchers to search for vulnerabilities within a defined scope, in exchange for recognition and often financial reward. These programs are a structured, fully authorized version of the responsible disclosure process, and they are one of the most common on-ramps into professional security work for beginners — they let you legally practice real-world vulnerability discovery while building a public track record.</p><p>Skipping the responsible process — for example, publicly posting a vulnerability's full details before the organization has had a chance to fix it (sometimes called \"full disclosure\" without coordination) — can put real users at immediate risk, since attackers reading the same public post now have a ready-made roadmap while the flaw is still unpatched. Even well-intentioned researchers can cause serious harm this way, which is why the discipline of coordinated, patient reporting is treated as a core professional norm rather than an optional courtesy.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Starting Your Path Into a Security Role: Skills, Certifications, and Community",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Common Entry Points Into a Security Career</h2><p>Cybersecurity is a broad field with many different entry paths, and you do not need to already be an expert programmer to start. Common beginner-friendly directions include: <strong>Security Operations Center (SOC) analyst</strong> roles, which focus on monitoring alerts and logs and connect directly to the detection concepts from Module 5; <strong>IT support or systems administration</strong> roles, which build the foundational technical knowledge many security careers are built on and connect to the device- and network-hardening skills from Module 3; <strong>Governance, risk, and compliance (GRC)</strong> roles, which focus on policies, checklists, and risk assessment rather than hands-on technical testing, closely related to Module 1's risk concepts; and <strong>penetration testing or application security</strong> roles, which involve authorized testing of systems using frameworks like the OWASP Top 10 from Module 4, usually after building experience in another role first.</p><p>Many successful security professionals started in an unrelated IT, customer support, or even non-technical role and transitioned in gradually, which means the path you take does not need to look like a straight line.</p>"
+            },
+            {
+              "body": "<h2>Building Skills and Credibility</h2><p>Beginner-friendly, widely respected entry-level certifications include CompTIA Security+, which validates foundational security knowledge across many of the topics in this course, and vendor-neutral options that focus on specific specializations as you progress. Certifications are useful for getting past initial resume screening, but hands-on practice matters just as much: continuing to use legal, purpose-built lab platforms (like the OWASP Juice Shop introduced in Module 4) to build real, demonstrable skills, and documenting what you learn along the way.</p><p>Community involvement accelerates learning enormously: following OWASP's published guidance and local chapter meetups, participating in Capture The Flag (CTF) competitions, which are structured, fully legal challenges designed to teach real security skills in a game-like format, and engaging with online security communities where beginners regularly ask questions. Many people find their first security-adjacent role through a referral or connection made in exactly these communities rather than through a cold job application alone.</p>"
+            },
+            {
+              "body": "<h3>A Realistic First 90 Days</h3><p>If you want a concrete starting plan after this course: pick one entry-level certification path and begin studying toward it, spend regular time in a legal lab environment applying OWASP Top 10 concepts hands-on, apply your security checklist from Module 3 to your own devices and, with permission, to a small organization you're connected to, and join one security community or local OWASP chapter to start building relationships. None of this requires quitting a current job or making a dramatic life change — it requires consistent, honest practice within clear ethical and legal boundaries, exactly the discipline this entire course has been building toward.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 6 Check: Ethics, Law & Career Paths",
+            "description": "Test your understanding of ethical and legal boundaries, responsible disclosure, and how to start a path into security work.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "true_false",
+                "prompt": "Believing your intentions are good is a valid legal defense for accessing or testing a computer system without the owner's authorization.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "The accepted ethical process of privately reporting a discovered vulnerability to an organization and giving them time to fix it before any public disclosure is called:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Responsible (coordinated) disclosure",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Whaling",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Credential stuffing",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Security misconfiguration",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are core ethical principles for security practitioners discussed in this module?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Obtain clear authorization before testing a system you don't own",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Respect the agreed scope rather than expanding it out of curiosity",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Protect any sensitive data encountered and never use it for personal gain",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Publicly post full vulnerability details immediately to prove the finding is real",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A structured, fully authorized program where organizations invite researchers to find vulnerabilities within a defined scope in exchange for recognition or reward is called a:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Bug bounty program",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Phishing campaign",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Ransomware negotiation",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Social engineering exercise",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A Security Operations Center (SOC) analyst role is generally considered a beginner-friendly entry point into a cybersecurity career.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Personal & Small-Business Security Checklist",
+      "description": "Build a practical, prioritized security checklist covering your own devices and accounts (or, with explicit permission, a small business you're connected to), then apply it and document what you find.",
+      "instructions": "Using the categories covered in Module 3 (devices, accounts, network, data/backups, and people), create a written checklist of at least 20 specific, actionable items. Then walk through your own devices, accounts, and home Wi-Fi (or a small business's systems, only with the owner's explicit permission) and mark each item as already in place, partially in place, or missing. For every item marked missing or partial, write one to two sentences explaining the risk it leaves open, using the threat/vulnerability/risk language from Module 1, and one concrete next step to close the gap. Submit your completed checklist along with a short summary (200-400 words) of the top three risks you found and how you prioritized fixing them.",
+      "requirements": "At least 20 specific checklist items across devices, accounts, network, data/backups, and people categories\nEach item is concrete and actionable (not vague, e.g. \"enable MFA on email and banking accounts\" rather than \"be more secure\")\nEvery item is marked as in place, partial, or missing based on an actual review\nEach missing/partial item includes a one-to-two sentence explanation of the risk it creates\nA prioritized list of the top three risks found, with reasoning based on likelihood and impact\nA short written summary (200-400 words) of findings and next steps\nNo testing performed on any system without the explicit permission of its owner",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 180
+    },
+    {
+      "kind": "project",
+      "title": "Authorized Lab Exercise: Exploring the OWASP Top 10 in a Safe Environment",
+      "description": "Practice identifying OWASP Top 10 risk categories hands-on inside a legal, purpose-built vulnerable training application, and document your findings the way a professional security tester would.",
+      "instructions": "Using a legal, purpose-built training environment intended for this kind of practice (such as OWASP Juice Shop, run locally or through a recognized training platform), explore the application and identify at least four different OWASP Top 10 risk categories present in it, drawing on what you learned in Module 4. For each one, write a short finding report describing: which OWASP Top 10 category it falls under, what you observed that indicates the weakness, and what a real-world fix would look like (referencing the prevention practices covered in the lessons). Do not attempt this exercise against any system other than a designated, authorized training environment, and do not attempt any of these techniques against real production systems, employers' systems, or any system without explicit written authorization.",
+      "requirements": "Testing performed only inside a designated, legal, purpose-built training environment (e.g. OWASP Juice Shop)\nAt least four distinct OWASP Top 10 categories identified and documented\nEach finding names the relevant OWASP Top 10 category\nEach finding explains what was observed, in plain language, without exploit code aimed at real systems\nEach finding includes a realistic, professionally worded remediation recommendation\nA short reflection (150-250 words) on how this exercise changed how you think about web application risk\nNo testing activity directed at any system outside the authorized lab environment",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 180
+    }
+  ]
+}

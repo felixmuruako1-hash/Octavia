@@ -41,6 +41,10 @@ class CoursePolicy
      */
     public function enroll(User $user, Course $course): bool
     {
+        if ($course->is_cohort_exclusive) {
+            return false;
+        }
+
         if ($course->status !== PublishStatus::Published || $course->isEnrolledBy($user)) {
             return false;
         }

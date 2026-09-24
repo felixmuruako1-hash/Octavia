@@ -1,0 +1,1367 @@
+{
+  "course": {
+    "title": "Backend Engine Room: Build the Systems Behind Every App",
+    "subtitle": "A 6-week hands-on cohort in APIs, databases, authentication, and deployment",
+    "description": "Every app you've ever used is powered by a server quietly making decisions, storing data, and guarding secrets behind the scenes. In this 6-week cohort you'll learn exactly how that engine room works: how servers and APIs talk over HTTP, how relational databases model and query real data, and how to build secure user accounts from the ground up. By the end, you'll have designed, built, secured, and deployed your own REST API and authentication system, and learned to critically review AI-generated backend code rather than trust it blindly.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 526,
+    "tags": [
+      "backend",
+      "api",
+      "databases",
+      "sql",
+      "authentication",
+      "cohort"
+    ],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Week 1: How the Web and APIs Work",
+      "description": "Understand the client-server model, HTTP methods and status codes, and how REST and JSON let applications talk to each other, then build your first simple API.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "What Happens When You Hit Enter: Clients, Servers, and Requests",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>From Browser to Server: The Journey of a Request</h2><p>Every time you load a web page or open an app, you kick off a small journey across the internet that most people never think about. You type a URL, or an app calls out to fetch some data, and a few hundred milliseconds later you have a fully rendered page or a screen full of data. Understanding that journey is the foundation of everything you'll do as a backend engineer, because your job is to write the code that lives at the far end of that journey and decides what comes back.</p><p>Here is the short version. First, your browser needs to find out <em>where</em> the server lives on the internet, which it does using the Domain Name System (DNS) to turn a human-friendly name like <code>example.com</code> into an IP address such as <code>93.184.216.34</code>. Next, your computer opens a network connection to that address, almost always secured with TLS (the padlock in your browser). Once the connection is open, your browser sends an HTTP <strong>request</strong>: a structured message saying what it wants. The server receives that request, runs some code to figure out the answer, and sends back an HTTP <strong>response</strong>. Your browser then reads that response and turns it into the page or data you see.</p>"
+            },
+            {
+              "body": "<h2>Clients, Servers, and the Request-Response Cycle</h2><p>In this relationship, the <strong>client</strong> is whatever initiates the request: a web browser, a mobile app, another server, or even a command-line tool like <code>curl</code>. The <strong>server</strong> is a program running somewhere, listening for incoming requests, ready to respond. A single physical machine can run many servers, and a single logical service can be spread across many machines &mdash; but the conceptual shape is always the same: a client asks, a server answers.</p><p>Crucially, HTTP is <strong>stateless</strong>. Each request is handled as if it were the first time the server has ever heard from that client &mdash; the server does not automatically remember anything about previous requests. This is a deliberate design choice that makes the web scalable (any server in a cluster can handle any request), but it also means that anything that needs to persist &mdash; like \"this user is logged in\" &mdash; has to be explicitly built on top of HTTP, usually with cookies, sessions, or tokens. We'll build exactly that system in Week 4.</p>"
+            },
+            {
+              "body": "<h2>Why This Matters for You as a Backend Engineer</h2><p>Frontend code (HTML, CSS, JavaScript in the browser) is concerned with what a request looks like and how to display a response. Backend code is everything on the other side: receiving the request, checking who is allowed to make it, reading or writing data in a database, applying business rules, and constructing a response. This is the \"engine room\" of an application &mdash; unglamorous from the outside, but it's where correctness, security, and performance actually live.</p><p>Over the next six weeks you will build this engine room piece by piece. Week 1 covers the request/response cycle and how to speak HTTP correctly. Week 2 covers how to store and query data reliably with SQL. Weeks 3-6 combine those skills into a real API with accounts, security, and a deployed, working application. By the end, reading a stack trace or an API response will feel like reading a sentence, not a puzzle.</p>"
+            }
+          ]
+        },
+        {
+          "title": "HTTP Methods, Status Codes, and Headers",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>HTTP Methods: Saying What You Want to Do</h2><p>Every HTTP request declares a <strong>method</strong> (sometimes called a verb) that tells the server what kind of action the client wants. The five you will use constantly are:</p><ul><li><code>GET</code> &mdash; retrieve data, without changing anything on the server. Safe to repeat.</li><li><code>POST</code> &mdash; create a new resource, such as submitting a form or registering a user.</li><li><code>PUT</code> &mdash; replace an existing resource entirely with new data.</li><li><code>PATCH</code> &mdash; update part of an existing resource, leaving the rest unchanged.</li><li><code>DELETE</code> &mdash; remove a resource.</li></ul><p>A useful property of <code>GET</code>, <code>PUT</code>, and <code>DELETE</code> is that they are <strong>idempotent</strong>: making the same request twice has the same effect as making it once. Calling <code>DELETE /users/5</code> twice still results in user 5 being gone &mdash; it doesn't delete \"twice as hard.\" <code>POST</code> is generally not idempotent, since submitting the same \"create\" request twice usually creates two records. This distinction matters when you design retry logic for unreliable networks.</p>"
+            },
+            {
+              "body": "<h2>Status Codes: How the Server Reports Back</h2><p>Every HTTP response includes a three-digit <strong>status code</strong> that summarizes what happened, grouped into five families by their first digit:</p><ul><li><strong>1xx</strong> &mdash; informational, rarely seen directly.</li><li><strong>2xx</strong> &mdash; success. <code>200 OK</code> is the general success code; <code>201 Created</code> means a new resource was made; <code>204 No Content</code> means it worked but there's nothing to send back.</li><li><strong>3xx</strong> &mdash; redirection, such as <code>301 Moved Permanently</code>.</li><li><strong>4xx</strong> &mdash; the client made a mistake. <code>400 Bad Request</code> means malformed input; <code>401 Unauthorized</code> means you must authenticate; <code>403 Forbidden</code> means you are authenticated but not allowed; <code>404 Not Found</code> means the resource doesn't exist; <code>422 Unprocessable Entity</code> is commonly used for validation failures.</li><li><strong>5xx</strong> &mdash; the server made a mistake, such as <code>500 Internal Server Error</code>.</li></ul><p>Choosing the right status code is not decoration &mdash; API clients (including other programs) branch their logic on it. Returning <code>200 OK</code> for an error, with the actual problem buried in the JSON body, is a common and painful mistake that makes APIs unreliable to build against.</p>"
+            },
+            {
+              "body": "<h2>Headers: Metadata Riding Alongside the Data</h2><p>Both requests and responses carry <strong>headers</strong> &mdash; key-value pairs that describe the message without being part of its main content. Common examples include <code>Content-Type</code> (what format the body is in, e.g. <code>application/json</code>), <code>Authorization</code> (credentials, such as a bearer token), <code>Content-Length</code>, and caching-related headers like <code>Cache-Control</code>. When you build APIs later this week, you will read the <code>Content-Type</code> header to know how to parse an incoming request body, and set it on your responses so clients know how to parse what you send back. Getting headers right is often the difference between an API that \"just works\" with any client library and one that requires special-casing.</p><p>Custom headers are also common in real systems: an API might expect a client-supplied <code>X-Request-Id</code> for tracing a request across logs, or read an <code>Accept</code> header to decide which response format the client prefers. Learning to read a full set of request and response headers in your testing tool, not just the body, will make debugging integration issues far faster later in this course.</p>"
+            }
+          ]
+        },
+        {
+          "title": "REST and JSON: The Language of APIs",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>What REST Actually Means</h2><p>REST (Representational State Transfer) is not a protocol or a library &mdash; it's a set of design conventions for building APIs on top of HTTP. A RESTful API organizes everything around <strong>resources</strong> (nouns, like \"users\", \"orders\", or \"courses\"), each identified by a URL, and uses HTTP methods as the verbs that act on them. Instead of a single endpoint like <code>/doStuff</code> that takes an \"action\" parameter, a REST API exposes predictable, resource-shaped URLs:</p><ul><li><code>GET /courses</code> &mdash; list all courses</li><li><code>GET /courses/12</code> &mdash; get one specific course</li><li><code>POST /courses</code> &mdash; create a new course</li><li><code>PUT /courses/12</code> or <code>PATCH /courses/12</code> &mdash; update course 12</li><li><code>DELETE /courses/12</code> &mdash; delete course 12</li></ul><p>This consistency is the whole point: once a client understands the pattern for one resource, they can guess how every other resource in your API behaves, without reading a page of documentation for each one.</p><p>This resource-first mindset scales well: as your application grows to dozens of resources, developers (and other programs) can predict the shape of an endpoint they've never used before, purely from the pattern established by the ones they already know.</p>"
+            },
+            {
+              "body": "<h2>JSON: The Shared Format</h2><p>JSON (JavaScript Object Notation) is the near-universal format for data exchanged by modern APIs. It is text-based, human-readable, and maps cleanly onto the data structures almost every programming language already has: objects (key-value maps), arrays, strings, numbers, booleans, and null. A typical JSON response for a single course might look like:</p><pre><code>{\n  \"id\": 12,\n  \"title\": \"Intro to SQL\",\n  \"is_published\": true,\n  \"tags\": [\"sql\", \"databases\"]\n}</code></pre><p>Notice the rules: keys are always double-quoted strings, string values are double-quoted, and there are no trailing commas. Every mainstream language has a built-in or standard-library way to convert its native objects into JSON (\"encoding\" or \"serializing\") and back (\"decoding\" or \"parsing\"), which is exactly why JSON won out over older formats like XML for API bodies &mdash; it removes almost all of the translation work between client and server.</p><p>Because JSON has no native date type, timestamps are conventionally sent as ISO 8601 strings like <code>\"2026-09-24T10:00:00Z\"</code>, which every mainstream language can parse unambiguously regardless of the sender's or receiver's time zone.</p>"
+            },
+            {
+              "body": "<h2>Putting Method, Status, and JSON Together</h2><p>A real REST interaction combines everything from this module. A client sends <code>POST /courses</code> with a JSON body describing the new course and an <code>Authorization</code> header proving who they are. The server validates the input, saves it to the database, and responds with status <code>201 Created</code>, a <code>Location</code> header pointing at the new resource, and a JSON body representing the saved course including its new <code>id</code>. If the input was invalid instead, the server responds with <code>422</code> and a JSON body describing exactly which fields were wrong. This request/response \"contract\" is what you will be designing and implementing for the rest of this course.</p><p>Designing this contract deliberately, before writing code, is exactly what separates an API that's pleasant to build a frontend against from one that requires constant guesswork and workarounds on the client side.</p><p>Get in the habit of checking both halves of this contract yourself before calling an endpoint finished: the happy path that returns a full success response, and at least one deliberate failure case that confirms your error format is just as consistent.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Building Your First Simple API",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Designing Before You Code</h2><p>Before writing a single line of server code, it pays to sketch the contract of your API: which resources exist, which URLs represent them, and what each endpoint accepts and returns. For a tiny \"to-do list\" API, that sketch might look like:</p><ul><li><code>GET /tasks</code> &rarr; 200, JSON array of tasks</li><li><code>POST /tasks</code> &rarr; 201, JSON of the created task (body: <code>{\"title\": \"...\"}</code>)</li><li><code>GET /tasks/{id}</code> &rarr; 200 with the task, or 404 if it doesn't exist</li><li><code>PATCH /tasks/{id}</code> &rarr; 200 with the updated task</li><li><code>DELETE /tasks/{id}</code> &rarr; 204, empty body</li></ul><p>Writing this down first, even informally, catches design problems while they're cheap to fix &mdash; before any code depends on the wrong shape.</p><p>This same sketch doubles as a lightweight specification you can hand to a teammate, or check your own implementation against once it's built, catching drift between what you intended and what you actually shipped.</p>"
+            },
+            {
+              "body": "<h2>Anatomy of a Minimal Endpoint</h2><p>Regardless of language or framework, almost every API endpoint follows the same internal shape: (1) parse and read the incoming request &mdash; the method, the URL path, any parameters, and the body; (2) run the logic &mdash; look something up, compute something, save something; (3) build a response with the right status code and body; (4) send it back. A framework (like the one powering this very platform) handles the low-level networking for you and lets you write just the logic in the middle, typically as a small function tied to a specific method-plus-path combination, often called a <strong>route</strong> or <strong>route handler</strong>.</p><p>Even a \"hello world\" API is instructive: a route for <code>GET /ping</code> that always returns <code>200 OK</code> with <code>{\"status\": \"ok\"}</code> proves that your server is reachable, your framework is wired up correctly, and you know how to inspect a response &mdash; the same skill you'll use to debug far more complex endpoints later.</p>"
+            },
+            {
+              "body": "<h2>Inspecting Real Requests and Responses</h2><p>A core habit for any backend engineer is being able to see exactly what is being sent and received, rather than guessing. Tools like <code>curl</code> on the command line, or graphical clients such as Postman or Insomnia, let you fire a request at your API and inspect the full response: status code, headers, and body. For example, <code>curl -i -X POST http://localhost:8000/tasks -H \"Content-Type: application/json\" -d '{\"title\":\"Learn REST\"}'</code> sends a POST request with a JSON body and prints the response headers and body. Get comfortable with a tool like this now &mdash; you will use it every single day for the rest of this course to verify that your endpoints behave exactly as designed, not just \"probably fine.\"</p><p>Save a handful of these commands, or a small Postman collection, as you build each new endpoint this week &mdash; you'll reuse them constantly to confirm a fix actually worked rather than assuming it did.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 1 Check: How the Web and APIs Work",
+            "description": "Test your understanding of clients, servers, HTTP methods, status codes, and REST/JSON fundamentals.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which component initiates an HTTP request?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The client",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "The server",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The database",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The DNS resolver",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which status code family indicates the client made a mistake in the request?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "2xx",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "3xx",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "4xx",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "5xx",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following HTTP methods are generally considered idempotent?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "GET",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "PUT",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "DELETE",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "POST",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "HTTP is a stateful protocol, meaning the server automatically remembers previous requests from the same client.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "In a RESTful API, what does the URL `/courses/12` most likely represent?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "A single course resource with id 12",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A request to create 12 courses",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A list of the first 12 courses",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A configuration file",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which content format has become the near-universal standard for modern API request and response bodies?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "JSON",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "XML",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "YAML",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "CSV",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 2: Databases and SQL Fundamentals",
+      "description": "Learn how relational databases organize data into tables, how relationships and joins connect them, and how to write and speed up real SQL queries.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "Why Databases: Tables, Rows, and Columns",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Not Just Use a File?</h2><p>You could, in principle, store all of an application's data in plain text or JSON files. It works for a toy project, but it falls apart fast: two requests writing to the same file at the same time can corrupt it, finding \"all orders placed by user 42\" means scanning every file by hand, and there's no built-in way to guarantee that an order always references a real, existing user. A <strong>database</strong> is software built specifically to solve these problems: it stores data durably, lets many clients read and write safely at once, lets you search efficiently even over millions of rows, and can enforce rules about what data is allowed to exist.</p><p>This course focuses on <strong>relational databases</strong> (like PostgreSQL and MySQL), which organize data into <strong>tables</strong> &mdash; the dominant model for backend applications because it maps so cleanly onto real-world entities like users, orders, and products.</p>"
+            },
+            {
+              "body": "<h2>Tables, Rows, and Columns</h2><p>A relational database is a collection of <strong>tables</strong>, and each table holds one kind of thing &mdash; a <code>users</code> table holds users, a <code>products</code> table holds products. Within a table, each <strong>column</strong> defines one attribute every record has (a <code>name</code> column, an <code>email</code> column, a <code>created_at</code> column), and each column has a fixed <strong>data type</strong> such as integer, text, boolean, or timestamp. Each <strong>row</strong> is one actual record &mdash; one specific user, one specific order &mdash; holding a value for every column.</p><p>Almost every table has a <strong>primary key</strong>: a column (often a simple auto-incrementing integer called <code>id</code>) that uniquely identifies each row and never changes. Primary keys are what let other tables refer precisely to a specific record, which is the basis for relationships between tables &mdash; the topic of the next lesson.</p><p>Choosing precise, narrow types up front &mdash; an integer for a count, a proper timestamp for a date &mdash; also makes every later query and comparison behave predictably, instead of relying on implicit conversions that can silently hide bugs.</p>"
+            },
+            {
+              "body": "<h2>Schemas and Why Types Matter</h2><p>The definition of a table &mdash; its columns, their types, and the rules attached to them &mdash; is called its <strong>schema</strong>. Declaring that <code>age</code> is an integer, not free text, means the database itself will reject the string <code>\"twelve\"</code> before it ever gets stored, catching a whole class of bugs for free. Declaring a column <code>NOT NULL</code> means every row must have a value there; declaring it <code>UNIQUE</code> means no two rows can share a value (perfect for email addresses). These constraints move correctness checks out of application code and into the database itself, where they can never accidentally be skipped by a code path you forgot to update. Designing a good schema &mdash; choosing the right tables, columns, types, and constraints &mdash; is one of the highest-leverage skills a backend engineer can develop, because a bad schema causes pain in every feature built on top of it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Relationships: Foreign Keys and Joins",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Connecting Tables with Foreign Keys</h2><p>Real applications are made of related entities: a user has many orders, an order has many line items, a course has many modules. Relational databases model this by storing the primary key of one row inside another table, in a column called a <strong>foreign key</strong>. For example, an <code>orders</code> table would have a <code>user_id</code> column whose value matches the <code>id</code> of some row in <code>users</code>. This single idea covers the three common relationship shapes:</p><ul><li><strong>One-to-many</strong>: one user has many orders (foreign key lives on the \"many\" side, <code>orders.user_id</code>).</li><li><strong>Many-to-many</strong>: students enroll in many courses, and courses have many students &mdash; modeled with a separate <strong>pivot table</strong> (e.g. <code>course_user</code>) holding two foreign keys.</li><li><strong>One-to-one</strong>: one user has one profile, rarer but useful for optional or sensitive data.</li></ul><p>A foreign key constraint also lets the database enforce <strong>referential integrity</strong>: it will refuse to let you insert an order for a <code>user_id</code> that doesn't exist, and by default will refuse to delete a user who still has orders pointing at them.</p>"
+            },
+            {
+              "body": "<h2>Joins: Querying Across Tables</h2><p>Storing related data in separate tables is only useful if you can pull it back together, and that's what a <code>JOIN</code> does. An <code>INNER JOIN</code> returns rows where a match exists in both tables:</p><pre><code>SELECT orders.id, users.name\nFROM orders\nJOIN users ON orders.user_id = users.id;</code></pre><p>This returns one row per order, each paired with the name of the user who placed it &mdash; a user with no orders is simply absent from the results. A <code>LEFT JOIN</code> instead keeps every row from the left-hand table even when there's no match on the right, filling in <code>NULL</code> for the missing side &mdash; useful for \"list all users, and their order count if they have any.\" Joins are the mechanism that makes normalized, relationship-based data actually practical to use: you design tables around what the data <em>is</em>, and use joins to reshape it into whatever view a particular feature needs.</p>"
+            },
+            {
+              "body": "<h2>Why Split Data Up At All?</h2><p>A natural question is: why not just store the user's name directly on every order, avoiding the join entirely? This is called <strong>denormalization</strong>, and while it has legitimate uses for performance, doing it by default causes real problems: if a user changes their name, you'd have to update every order row that copied it, and if you miss one, your data is now inconsistent with itself. Keeping one fact in exactly one place &mdash; a practice called <strong>normalization</strong> &mdash; means there is only ever one row to update, and joins are how you reassemble the full picture when you need it. As a rule of thumb: normalize first for correctness, and only denormalize deliberately, later, when you have a measured performance reason to.</p><p>You'll apply this exact judgment call in Week 3 and beyond, when deciding whether a listing endpoint should recompute a value with a join every time, or store a precomputed copy that's refreshed deliberately as the underlying data changes.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Writing Queries: SELECT, WHERE, JOIN, GROUP BY",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>SELECT and WHERE: Shaping and Filtering Results</h2><p>SQL (Structured Query Language) is how you ask a relational database for data. Every basic query starts with <code>SELECT</code>, naming the columns you want (or <code>*</code> for all of them), followed by <code>FROM</code> naming the table:</p><pre><code>SELECT title, price_cents\nFROM courses\nWHERE is_published = true\nORDER BY created_at DESC\nLIMIT 10;</code></pre><p>The <code>WHERE</code> clause filters rows, keeping only those matching a condition &mdash; here, only published courses. Conditions can be combined with <code>AND</code> / <code>OR</code>, use comparison operators (<code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>!=</code>), pattern-match text with <code>LIKE</code>, or check set membership with <code>IN (...)</code>. <code>ORDER BY</code> sorts the results, and <code>LIMIT</code> caps how many rows come back &mdash; essential once a table has thousands or millions of rows, both for performance and for building paginated APIs, which you'll do in Week 3.</p><p>Get comfortable typing these clauses in this order &mdash; <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code> &mdash; since it mirrors both how SQL must be written and, largely, how the database actually evaluates the query internally.</p>"
+            },
+            {
+              "body": "<h2>Aggregating with GROUP BY</h2><p>Sometimes you don't want individual rows back, you want a summary &mdash; \"how many orders has each user placed?\" That's what <code>GROUP BY</code> combined with an aggregate function does:</p><pre><code>SELECT user_id, COUNT(*) AS order_count\nFROM orders\nGROUP BY user_id\nHAVING COUNT(*) &gt; 5;</code></pre><p>This groups all rows sharing the same <code>user_id</code> into one bucket per user, and <code>COUNT(*)</code> counts how many rows fell into each bucket. Other common aggregates are <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, and <code>MAX</code>. Note the separate <code>HAVING</code> clause: <code>WHERE</code> filters rows <em>before</em> grouping, while <code>HAVING</code> filters groups <em>after</em> aggregation &mdash; you cannot write <code>WHERE COUNT(*) &gt; 5</code> because the count doesn't exist yet at the point <code>WHERE</code> runs.</p><p>A useful mental model: <code>GROUP BY</code> collapses many rows into one row per group, and any column you <code>SELECT</code> alongside an aggregate must either be part of that grouping or wrapped in its own aggregate function.</p>"
+            },
+            {
+              "body": "<h2>Combining It All: Joins Plus Aggregation</h2><p>Real reporting queries combine everything so far. To find each course's title along with how many students are enrolled:</p><pre><code>SELECT courses.title, COUNT(enrollments.id) AS student_count\nFROM courses\nLEFT JOIN enrollments ON enrollments.course_id = courses.id\nGROUP BY courses.id, courses.title\nORDER BY student_count DESC;</code></pre><p>Reading SQL like this from the inside out helps: start from the tables in <code>FROM</code>/<code>JOIN</code>, picture the wide combined table they produce, then apply <code>WHERE</code> to trim rows, <code>GROUP BY</code> to bucket what's left, and finally <code>SELECT</code> to choose what to display. Practicing writing and, just as importantly, <em>reading</em> queries like this is one of the most transferable skills in backend engineering &mdash; nearly every framework's database layer ultimately generates SQL that looks like this underneath.</p><p>This inside-out reading strategy is one of the most transferable habits for understanding any unfamiliar SQL you encounter, whether it's a query a teammate wrote, one generated by an ORM, or one suggested by an AI tool.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Indexes and Query Performance",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Queries Get Slow</h2><p>Without help, finding a row that matches <code>WHERE email = 'a@example.com'</code> in a table with a million rows means the database checks every single row, one by one &mdash; a <strong>full table scan</strong>. That's fine at a hundred rows and painfully slow at a million. This is the exact problem an <strong>index</strong> solves: a separate, ordered data structure (typically a B-tree) that the database maintains alongside a table, letting it jump almost directly to matching rows instead of scanning everything, similar to how a book's index lets you find a topic without reading every page.</p><p>You create one with a statement like <code>CREATE INDEX idx_users_email ON users (email);</code>. Primary keys are indexed automatically; you generally want to add indexes yourself on any column you frequently filter, join, or sort by &mdash; foreign key columns like <code>user_id</code> are classic candidates.</p><p>The same principle scales to any lookup pattern your application relies on heavily, which is exactly why identifying your busiest queries early is more valuable than trying to index a table defensively before you actually know how it's used.</p>"
+            },
+            {
+              "body": "<h2>The Trade-Off: Indexes Aren't Free</h2><p>An index makes reads faster, but every insert, update, or delete on that table now has to also update the index &mdash; more indexes mean slower writes and more disk space used. This is why you don't index every column \"just in case\": a good index strategy targets the specific columns your application's actual queries filter, join, or sort on, based on real usage, not guesswork. A common way to check this is a database's <code>EXPLAIN</code> command, which shows you the plan the database intends to use for a query &mdash; including whether it's doing a fast index lookup or a slow full scan &mdash; before you run it against production data.</p><p>In practice, this means adding indexes deliberately as you build each feature that relies on a specific lookup, rather than adding one defensively to every column simply because it exists in the schema.</p>"
+            },
+            {
+              "body": "<h2>Practical Rules of Thumb</h2><p>As you design tables through this course, a few habits will keep queries fast as data grows: index every foreign key column, since joins on them are extremely common; index columns you frequently search by directly, like <code>email</code> or <code>slug</code>; and be cautious about indexing columns that change constantly or have very few distinct values (like a boolean), where an index often adds overhead without meaningfully speeding up queries. Performance problems in real applications overwhelmingly trace back to missing indexes on a table that has grown far larger than it was during development &mdash; keeping this in mind from day one saves painful debugging later.</p><p>Revisiting your indexes periodically as an application's real usage patterns emerge, rather than only at initial schema design time, is a normal and expected part of keeping a growing system fast.</p><p>When in doubt, start with fewer indexes and add them as specific slow queries surface, rather than guessing upfront &mdash; a database's own query planner tools will tell you precisely where the time is actually going.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 2 Check: Databases and SQL Fundamentals",
+            "description": "Test your understanding of tables, relationships, SQL queries, and indexing.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the purpose of a primary key on a database table?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "To uniquely identify each row in the table",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "To store the table's schema",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "To make the table read-only",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "To automatically back up the table",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A foreign key column, such as `orders.user_id`, is used to:",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Reference a row in another table",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Encrypt the row's data",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Set the row's display order",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Define the column's data type",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which SQL clauses are used in a query that groups rows and filters the resulting groups?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "GROUP BY",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "HAVING",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "ORDER BY",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "LIMIT",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A LEFT JOIN keeps all rows from the left-hand table even when there is no matching row on the right.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main downside of adding an index to a table?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Writes (inserts/updates/deletes) become slower and it uses extra disk space",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "It makes all reads slower",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It prevents joins on that column",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It removes the need for a primary key",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which clause filters individual rows before any grouping happens?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "WHERE",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "HAVING",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "GROUP BY",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "SELECT",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 3: Building a Real REST API",
+      "description": "Design resource-oriented endpoints, connect them safely to your database, and add pagination, filtering, and sorting to build a production-shaped REST API.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "Designing API Endpoints and Resources",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Thinking in Resources, Not Actions</h2><p>The most common mistake in early API design is thinking in terms of actions (\"approve\", \"cancel\", \"archive\") instead of resources (nouns). An action-shaped API tends to sprawl into endpoints like <code>/approveOrder</code>, <code>/cancelOrder</code>, <code>/archiveOrder</code>, each with its own one-off logic. A resource-shaped API instead exposes the underlying noun, <code>orders</code>, and expresses actions as state changes on it: <code>PATCH /orders/12</code> with a body like <code>{\"status\": \"cancelled\"}</code>. This keeps the number of distinct endpoints small and predictable even as the number of possible actions grows, because new \"actions\" are usually just new allowed values for an existing field rather than entirely new routes.</p><p>Nested resources model ownership: <code>GET /courses/12/modules</code> reads naturally as \"the modules belonging to course 12,\" and mirrors the foreign-key relationships you designed in Week 2.</p><p>If you ever find yourself inventing a new verb-shaped endpoint, pause and ask whether it's really just a state change on an existing resource &mdash; in the vast majority of cases, it is.</p>"
+            },
+            {
+              "body": "<h2>Naming and Structuring URLs Consistently</h2><p>A few conventions make APIs dramatically easier to use correctly: use plural nouns for collections (<code>/courses</code>, not <code>/course</code>), use lowercase with hyphens rather than underscores or camelCase in URLs, and keep the same resource name whether you're listing, creating, reading, updating, or deleting it &mdash; only the HTTP method and the presence of an ID in the path should change. Version your API from the start, typically with a path prefix like <code>/api/v1/courses</code>, so that when you need to make a breaking change later, you can introduce <code>/api/v2/...</code> without breaking every existing client overnight.</p><p>Consistency matters more than any individual convention you pick &mdash; an API where every resource follows the same rules is one developers can predict without reading docs for each endpoint.</p><p>Small inconsistencies compound quickly across a growing API, so it's worth writing your naming conventions down explicitly the first time you establish them, rather than relying on memory as more endpoints get added later.</p>"
+            },
+            {
+              "body": "<h2>Choosing What a Response Actually Returns</h2><p>A well-designed endpoint returns exactly what the client needs, and not implementation details that leak your database structure. For instance, a <code>users</code> endpoint should typically never include the <code>password_hash</code> column in a JSON response, even though it exists in the table — sensitive or internal-only fields must be explicitly filtered out before serialization, not accidentally included because you serialized the whole row. Many frameworks provide a dedicated layer for this (often called a \"resource\", \"serializer\", or \"transformer\") that sits between your database models and your JSON output, and using one deliberately, rather than dumping raw model data, is a core habit of secure API design that you'll practice this week.</p><p>This same discipline extends to relationships: an endpoint might intentionally omit a heavy nested collection by default, and offer it only on request, keeping typical responses fast and focused on what most callers actually need.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Connecting Your API to a Database",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>From Route to Query</h2><p>An endpoint handler's job is to translate an HTTP request into database operations and translate the result back into an HTTP response. For <code>GET /courses/12</code>, the handler reads <code>12</code> out of the URL, runs the equivalent of <code>SELECT * FROM courses WHERE id = 12</code>, and either serializes the row it finds into JSON with a <code>200</code>, or returns a <code>404</code> if no row matched. Most modern frameworks provide an <strong>ORM</strong> (Object-Relational Mapper) that lets you express this as code operating on objects &mdash; e.g. <code>Course::find(12)</code> &mdash; which the ORM translates into the actual SQL for you. It's worth understanding the SQL an ORM call produces, even when you don't write it by hand, because that's exactly what you learned to read in Week 2.</p><p>This translation layer is also where you decide exactly which related data to load &mdash; fetching a course without its modules is a different, cheaper query than fetching it with them, and an ORM lets you choose deliberately.</p>"
+            },
+            {
+              "body": "<h2>Creating and Updating Records Safely</h2><p>For <code>POST /courses</code>, the handler reads the JSON body, validates it (covered fully in Week 5), and inserts a new row, letting the database assign the primary key. It's essential to only ever write the specific fields you intend to accept from the client into the database &mdash; never blindly save \"every field the client sent\" onto a model, since a malicious or buggy client could include fields like <code>is_admin</code> that should never be settable this way (a real vulnerability class called <strong>mass assignment</strong>). For <code>PATCH /courses/12</code>, the same principle applies: look the row up first, apply only the allowed fields present in the request body, then save.</p><p>Deletions deserve a similar level of care: consider whether related rows (like a course's modules and lessons) should also be removed, blocked, or preserved, and decide this deliberately as part of your schema design rather than by accident.</p>"
+            },
+            {
+              "body": "<h2>Keeping Handlers Thin</h2><p>As endpoints grow more complex, it's tempting to pile validation, database queries, business rules, and response formatting all into one long function. A cleaner pattern, and one you'll see in most production codebases, is to keep the route handler thin: it parses the request, delegates the actual work to a separate function or class dedicated to that piece of business logic, and then formats the result. This separation makes each piece independently testable &mdash; you can verify your \"create a course\" business logic works correctly without needing to spin up a full HTTP request to do it &mdash; and keeps a growing API's codebase navigable instead of turning into a wall of nested conditionals.</p><p>A useful rule of thumb: if you can't summarize what a route handler does in one sentence without using the word \"and\" more than once, it's probably doing too much and is a good candidate to split apart.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Pagination, Filtering, and Sorting",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Why You Can Never Return \"All the Rows\"</h2><p>A <code>GET /courses</code> endpoint that returns every course in the database works fine with ten rows and becomes a serious problem at ten thousand: slow queries, huge JSON payloads, and a frontend forced to render everything at once. The fix is <strong>pagination</strong>: the client asks for a page at a time, typically with query parameters like <code>GET /courses?page=2&amp;per_page=20</code>. The server applies the <code>LIMIT</code>/<code>OFFSET</code> SQL you learned in Week 2 under the hood, and returns metadata alongside the results &mdash; total count, current page, total pages &mdash; so the client can build page controls without a separate request.</p><p>A common response shape wraps the actual rows in a <code>data</code> key alongside a <code>meta</code> key holding this pagination information, keeping the two concerns visually separate in the JSON body.</p><p>Choosing a sensible default and maximum for <code>per_page</code> is also worth deciding deliberately &mdash; an unbounded value lets a client accidentally, or deliberately, request an enormous, expensive page in a single call.</p>"
+            },
+            {
+              "body": "<h2>Filtering: Letting Clients Narrow Results</h2><p>Filtering lets a client ask for a subset of a collection via query parameters, e.g. <code>GET /courses?category=backend&amp;is_published=true</code>. On the server, each supported filter parameter maps to an additional <code>WHERE</code> condition on the underlying query, and only parameters you explicitly recognize should ever affect the query &mdash; blindly turning arbitrary query-string keys into SQL conditions is both a correctness risk (typos silently ignored or misapplied) and a security risk. Document clearly which filters an endpoint supports; an API where filtering behavior is guessed rather than documented becomes a support burden as soon as more than one team relies on it.</p><p>It's also worth deciding, and documenting, how multiple filters combine &mdash; typically as an implicit AND, so that <code>category=backend&amp;is_published=true</code> narrows results on both conditions at once rather than either one alone.</p><p>As your application grows, this same explicit-allowlist approach extends naturally to search: a dedicated <code>q</code> parameter matched against specific text columns is far safer and more predictable than trying to interpret arbitrary free-form client input.</p>"
+            },
+            {
+              "body": "<h2>Sorting and Combining Everything</h2><p>Sorting typically uses a parameter like <code>?sort=created_at</code> or, to allow direction, <code>?sort=-created_at</code> for descending. As with filters, only allow sorting by a fixed, known list of columns &mdash; never pass a client-supplied string directly into an <code>ORDER BY</code> clause, since that opens the door to SQL injection (Week 5 covers this attack in depth). A well-built listing endpoint combines filtering, sorting, and pagination in one request: <code>GET /courses?category=backend&amp;sort=-created_at&amp;page=1&amp;per_page=20</code> reads as \"give me page 1 of published backend courses, newest first,\" and is the shape of listing endpoint you will build for this week's assignment.</p><p>Returning a clear, safe error, rather than silently ignoring an unrecognized sort field, helps API consumers catch their own mistakes quickly rather than wondering why the response order doesn't match what they expected.</p><p>Document the exact set of supported sort fields directly alongside the endpoint itself, so that anyone building against your API, including a future version of you, doesn't have to read the server's source code to discover what's allowed.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Testing Your API with Real Tools",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 16,
+          "content_blocks": [
+            {
+              "body": "<h2>Manual Testing with curl and API Clients</h2><p>Before any automated test exists, the fastest feedback loop is simply calling your own endpoint and reading the response. <code>curl</code> is the universal choice because it's available almost everywhere and scriptable: <code>curl -i http://localhost:8000/api/v1/courses?page=1</code> shows you the exact status code, headers, and JSON body your endpoint produced. Graphical tools like Postman or Insomnia add saved request collections, environment variables (so you can switch between local and staging URLs), and auto-formatted JSON &mdash; useful once you're testing more than a handful of endpoints regularly, and especially useful for sharing a working set of example requests with teammates or API consumers.</p><p>Whichever tool you reach for, get in the habit of checking the full response &mdash; not just whether data came back, but the exact status code and headers too, since a bug can hide in any of the three.</p><p>Keeping a short list of your most common test commands somewhere handy, rather than retyping them from memory each time, removes friction from the habit and makes you far more likely to actually check an endpoint before moving on.</p>"
+            },
+            {
+              "body": "<h2>Reading Errors Like a Detective</h2><p>When an endpoint doesn't behave as expected, resist the urge to guess &mdash; look at exactly what came back. A <code>500</code> response usually means an unhandled exception in your server code; check your server's log output, which typically includes a stack trace pointing at the exact line that failed. A <code>404</code> where you expected data often means a route isn't registered the way you think, or an ID in the URL doesn't match any row. A <code>422</code> you didn't expect usually means your validation rules (Week 5) are stricter, or your request body is shaped differently, than you assumed. Building the habit of reading the actual status code and body, rather than assuming what went wrong, will save you hours across this course and your entire career.</p><p>Resist the temptation to change code at random and re-run the request hoping the error disappears; reading the specific line and message the stack trace points to almost always leads to the real cause faster.</p>"
+            },
+            {
+              "body": "<h2>Toward Automated Tests</h2><p>Manual testing doesn't scale as an API grows &mdash; you can't realistically re-check fifty endpoints by hand every time you change something. An automated test for an endpoint typically: sets up any data it needs, sends a request to the endpoint exactly as a real client would, and asserts on the response &mdash; the status code, and specific fields in the JSON body. Frameworks generally provide a way to send simulated HTTP requests inside a test without needing a real running server, which keeps tests fast. You won't write extensive automated tests in this course, but recognizing this pattern matters: it is exactly what protects a real production API from silently breaking as new features get added around it.</p><p>Even a small number of automated tests around your most important endpoints pays for itself quickly, catching a regression the moment it's introduced rather than days later when a user happens to hit the broken path.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 3 Check: Building a Real REST API",
+            "description": "Test your understanding of resource-oriented API design, connecting to a database, and pagination/filtering/sorting.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which URL design best follows resource-oriented REST conventions?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "PATCH /orders/12 with body {\"status\": \"cancelled\"}",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "POST /cancelOrder?id=12",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "GET /orders/cancel/12",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "POST /orders/12/doAction",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "It is safe to save every field a client sends in a request body directly onto a database model without restricting which fields are allowed.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What problem does pagination primarily solve?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Returning huge collections all at once, which is slow and produces massive payloads",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Encrypting API responses",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Preventing duplicate rows in the database",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Formatting JSON responses",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are safe practices when implementing filtering and sorting on a listing endpoint?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Only allow sorting by a fixed, known list of columns",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Map only recognized query parameters to WHERE conditions",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Pass any client-supplied string directly into ORDER BY",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Allow sorting by any column name the client sends",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "If an endpoint unexpectedly returns a 500 status code, what should you check first?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The server's log output / stack trace for the unhandled exception",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Whether the client's internet connection is slow",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The database's disk space",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The client's operating system version",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Keeping route handlers thin and delegating business logic to separate functions/classes makes the logic easier to test independently.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 4: User Accounts and Authentication",
+      "description": "Build a real account system: secure registration and password hashing, login with sessions or tokens, role-based authorization, and the practices that keep it all secure.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Registration and Password Hashing",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Never Store a Plain-Text Password</h2><p>If your database is ever compromised, breached, or even just viewed by an overly curious insider, every password stored as plain text is instantly stolen for every user &mdash; and because people reuse passwords across sites, that damage spreads well beyond your own application. The rule is absolute: your application must never store a user's actual password, anywhere, ever. Instead, at registration you compute a <strong>hash</strong> of the password &mdash; the output of a one-way function that is easy to compute forward but computationally infeasible to reverse &mdash; and store only that hash.</p><p>At login, you don't \"decrypt\" the stored hash; you hash the password the user just typed using the same algorithm and compare the two hashes. If they match, the password was correct. This means that even you, the developer with full database access, cannot recover a user's original password &mdash; you can only reset it.</p>"
+            },
+            {
+              "body": "<h2>Why Generic Hashing Algorithms Aren't Enough</h2><p>General-purpose hash functions like MD5 or plain SHA-256 are deliberately <em>fast</em>, which is exactly wrong for passwords: an attacker who steals a database of hashes can try billions of guesses per second on modern hardware, especially using precomputed \"rainbow tables\" for common passwords. Password hashing instead requires an algorithm specifically designed to be <strong>slow and memory-hard</strong> on purpose &mdash; bcrypt, scrypt, and Argon2 are the current standards, and virtually every backend framework including this platform's provides one built in, so you should essentially never implement password hashing yourself from scratch.</p><p>These algorithms also automatically incorporate a random <strong>salt</strong> &mdash; extra random data mixed in before hashing &mdash; so that two users with the identical password get completely different stored hashes, defeating precomputed lookup tables entirely.</p><p>Because these algorithms are intentionally slow, hashing one password takes a small, deliberate fraction of a second &mdash; imperceptible to a real user logging in once, but prohibitively expensive for an attacker trying billions of guesses.</p>"
+            },
+            {
+              "body": "<h2>Building the Registration Endpoint</h2><p>A registration endpoint (<code>POST /register</code> or similar) typically: validates the incoming data (a real email format, a password meeting a minimum length, matching a \"confirm password\" field if your UI has one); checks that the email isn't already registered, returning a clear error if it is; hashes the password using the framework's built-in hashing function; saves the new user row with the hash, never the raw password; and returns either a success response or immediately logs the user in. A subtle but important detail: never reveal in your error messages whether a specific email is already registered in ways that could be abused to enumerate real users (e.g. checking during password reset instead of registration can leak this) &mdash; a useful reminder that account systems are a security surface from the very first endpoint.</p><p>It's also worth deciding early what happens on a duplicate registration attempt versus a validation failure, since returning consistent, well-structured error responses here sets the pattern every other endpoint in your API should follow.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Login, Sessions, and Tokens (JWT)",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>Login: Verifying Identity</h2><p>A login endpoint (<code>POST /login</code>) takes an email/username and password, looks up the matching user row by email, and verifies the submitted password against the stored hash using the same hashing library's \"verify\" function. If it matches, the user is authenticated for this one request &mdash; but remember, HTTP is stateless, so without extra work the very next request from the same browser or app would be treated as a total stranger again. Solving \"stay logged in across requests\" is the whole point of sessions and tokens.</p><p>A login endpoint should also respond with the same generic error message &mdash; something like \"invalid credentials\" &mdash; whether the email doesn't exist or the password was simply wrong, since revealing which one it was helps an attacker enumerate valid accounts.</p><p>It's worth logging failed login attempts server-side even while returning this generic message to the client, since that server-side detail is exactly what a developer needs later to distinguish a genuine typo from a coordinated attack.</p>"
+            },
+            {
+              "body": "<h2>Session-Based Authentication</h2><p>The traditional web approach is <strong>session-based</strong> authentication: after a successful login, the server creates a session record (often in the database or a fast store like Redis) and sends the browser a <strong>cookie</strong> containing a session identifier. On every subsequent request, the browser automatically attaches that cookie, and the server looks up the session to figure out who's making the request. This works well for traditional server-rendered websites and is what this platform itself likely uses for its own logged-in browser sessions, because the server retains full control &mdash; it can instantly invalidate a session (say, on logout or a detected breach) by simply deleting that server-side record.</p><p>Because the session record lives entirely on the server, this approach also makes it straightforward to see, at any moment, exactly which sessions are currently active for a given user, and to revoke any of them individually.</p><p>The trade-off is that every request now requires a lookup against that session store, which is a small but real cost worth keeping in mind if your application ever needs to scale to a very high volume of requests per second.</p>"
+            },
+            {
+              "body": "<h2>Token-Based Authentication with JWTs</h2><p>For APIs consumed by mobile apps or third-party clients, a common alternative is a <strong>token</strong>, often a <strong>JWT</strong> (JSON Web Token). A JWT is a signed, self-contained string encoding claims about the user (like their ID and an expiry time) that the client stores and sends back on every request, usually in an <code>Authorization: Bearer &lt;token&gt;</code> header. The server verifies the token's cryptographic signature on each request instead of looking anything up in a database, which is fast and avoids server-side session storage entirely &mdash; but it also means a JWT is valid until it expires, and cannot usually be revoked early without extra machinery (like a server-side blocklist), so choosing a short expiry and a refresh-token strategy matters. Neither approach is universally \"better\": sessions suit traditional web apps, tokens suit APIs and cross-domain clients, and you'll implement one hands-on this week as part of your authentication system.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Authorization and Roles",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Authentication vs. Authorization</h2><p>These two words are easy to confuse but describe different questions. <strong>Authentication</strong> answers \"who are you?\" &mdash; the login process from the previous lesson, resulting in a known, verified user identity attached to the request. <strong>Authorization</strong> answers a separate question: \"is this specific, known user allowed to do this specific thing?\" A request can be authenticated (we know it's user 42) and still be unauthorized (user 42 is not allowed to delete someone else's course). Conflating the two is a common source of security bugs &mdash; checking only that <em>someone</em> is logged in, and forgetting to check that <em>this particular</em> logged-in user owns or has permission over the specific resource being acted on.</p><p>A useful habit when reviewing any endpoint is to explicitly ask both questions in order: first, do we know who this is, and second, separately, is this specific person allowed to do this specific thing to this specific resource.</p>"
+            },
+            {
+              "body": "<h2>Roles and Permissions</h2><p>The simplest authorization model attaches a <strong>role</strong> to each user &mdash; e.g. <code>student</code>, <code>instructor</code>, <code>admin</code> &mdash; and checks that role before allowing sensitive actions: only an <code>admin</code> can delete any course, only the owning <code>instructor</code> or an <code>admin</code> can edit a specific course. More fine-grained systems separate <strong>permissions</strong> (individual capabilities like <code>edit-courses</code> or <code>manage-users</code>) from roles, letting a role be defined as a bundle of permissions rather than a single hard-coded check &mdash; useful once you have several roles whose privileges partially overlap. Whichever model you use, the check must happen <strong>on every request, on the server</strong> &mdash; a button simply being hidden in a frontend UI is not an authorization control, since anyone can call the underlying API endpoint directly.</p><p>Even a simple, single-role field on the user table is a legitimate starting point for a small application &mdash; the key discipline is consistently checking it, not necessarily building an elaborate permissions system from day one.</p>"
+            },
+            {
+              "body": "<h2>Where Authorization Checks Belong</h2><p>A clean pattern is to check authorization as early as possible in a request's handling, before running any business logic, and to fail with a clear <code>403 Forbidden</code> (the user is known but not permitted) as distinct from a <code>401 Unauthorized</code> (the user isn't authenticated at all). Many frameworks provide a dedicated construct for this &mdash; often called a \"policy\", \"guard\", or \"middleware\" &mdash; that centralizes the rule for a given resource (\"can this user update this course?\") in one place, rather than scattering ad-hoc <code>if</code> checks across every endpoint that touches courses. Centralizing authorization logic this way makes it dramatically easier to audit later: you can find every rule governing a resource in one file instead of hunting through the whole codebase.</p><p>This also makes onboarding a new engineer to the codebase faster, since they can learn a resource's full set of access rules by reading one policy rather than tracing logic scattered across many separate route handlers.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Keeping Auth Secure",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Rate Limiting Login Attempts</h2><p>Without protection, a login endpoint is an open invitation for a <strong>brute-force attack</strong>: an attacker's script simply tries thousands of password guesses per second against a known email address. <strong>Rate limiting</strong> defends against this by capping how many attempts are allowed from a given IP address or against a given account within a time window (e.g. \"5 attempts per minute\"), returning <code>429 Too Many Requests</code> once the limit is hit. This same technique protects any sensitive or expensive endpoint, not just login &mdash; password reset requests and registration are common additional targets worth rate limiting.</p><p>Beyond a simple per-IP limit, some systems also track failed attempts per account and temporarily lock or flag it after repeated failures, adding a second layer of protection that an attacker rotating across many IP addresses could otherwise bypass.</p><p>Whichever thresholds you choose, make sure the limit response itself is informative but not overly detailed &mdash; telling a legitimate user to slow down is helpful, while revealing your exact detection logic mainly helps an attacker tune around it.</p>"
+            },
+            {
+              "body": "<h2>Protecting Tokens and Cookies in Transit and Storage</h2><p>A session cookie or JWT is, functionally, a temporary substitute for a password &mdash; anyone who obtains it can impersonate that user until it expires. This is why authentication must only ever happen over HTTPS: sending a token over plain HTTP means it travels across the network in the clear, readable by anyone on the same network path. Cookies used for sessions should be marked <code>HttpOnly</code> (unreadable by JavaScript, blocking many cross-site scripting attacks from stealing them) and <code>Secure</code> (only ever sent over HTTPS). On mobile or single-page-app clients storing a JWT, prefer secure, OS-provided storage over generic storage mechanisms that other code on the device might be able to read.</p><p>It's worth periodically checking your own application's cookie and header configuration with your browser's developer tools, confirming the flags you intended are actually present on the response, rather than assuming your framework's defaults match what you need.</p>"
+            },
+            {
+              "body": "<h2>Logout, Expiry, and the Principle of Least Privilege</h2><p>A complete auth system also handles the account's end-of-life for a given session: logout should actively invalidate a session server-side (or, for tokens, rely on a short expiry plus a refresh-token strategy) rather than just deleting the cookie client-side and hoping. Set short, sensible expiries by default rather than \"logged in forever,\" and don't be afraid to require re-authentication for especially sensitive actions (changing a password or email, for instance). Finally, apply the <strong>principle of least privilege</strong> throughout: a newly registered user should get the minimum role needed by default, with elevated roles granted deliberately and auditable, rather than everyone defaulting to broad access \"just in case it's needed later.\"</p><p>Reviewing these defaults periodically as your application evolves, rather than only at initial setup, helps catch roles or sessions that have quietly become broader or longer-lived than they actually need to be.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 4 Check: User Accounts and Authentication",
+            "description": "Test your understanding of password hashing, sessions vs. tokens, authorization, and securing an auth system.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why should applications store a hash of a password rather than the password itself?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "So the plain-text password is never recoverable, even if the database is compromised",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Hashing makes passwords load faster",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Hashing is required for JSON encoding",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It allows the server to email the password back to the user",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Fast, general-purpose hash functions like plain SHA-256 are recommended for hashing passwords.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the key difference between authentication and authorization?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Authentication verifies who you are; authorization verifies what you're allowed to do",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "They are two words for the same thing",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Authorization happens before authentication",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Authentication only applies to admins",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are recommended practices for securing sessions and tokens?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Only send authentication cookies/tokens over HTTPS",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Mark session cookies as HttpOnly and Secure",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Use short, sensible expiry times",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Store JWTs in plain, unsecured storage a device's other apps can read",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What HTTP status code should a server return when a logged-in user tries to perform an action they don't have permission for?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "403 Forbidden",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "401 Unauthorized",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "404 Not Found",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "200 OK",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What technique protects a login endpoint against an attacker rapidly guessing passwords?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Rate limiting attempts per IP address or account",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Storing passwords in plain text for faster comparison",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Removing the login endpoint's status codes",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Increasing the session cookie's expiry time",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 5: Validation, Errors, and Secure Coding",
+      "description": "Learn to validate input on the server, defend against SQL injection and other common attacks, manage secrets safely, and build in logging and rate limiting.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "Validating Input and Handling Errors Gracefully",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Never Trust Input From the Client</h2><p>A foundational rule of backend engineering is that every piece of data arriving from outside your server &mdash; a request body, a query parameter, a URL segment, a header &mdash; must be treated as untrusted until proven otherwise, no matter how well-behaved you expect the client to be. Frontend validation (graying out a submit button, showing an inline error) is a UX nicety, not a security boundary: anyone can bypass a browser's JavaScript entirely and send whatever request they want directly to your API with a tool like <code>curl</code>. This is why <strong>server-side validation is mandatory</strong>, even when a frontend already checks the same rules.</p><p>Validation means checking that incoming data has the right shape (required fields present), the right type (an integer where an integer is expected), and satisfies business rules (an email actually looks like an email, a price isn't negative) before that data is ever used to query the database or run logic.</p>"
+            },
+            {
+              "body": "<h2>Building a Validation Layer</h2><p>Most frameworks, including this platform's, provide a declarative way to define validation rules per field &mdash; e.g. <code>title: required|string|max:255</code>, <code>email: required|email|unique:users</code> &mdash; which the framework checks automatically before your endpoint logic even runs. When validation fails, the convention (established back in Week 1) is to respond with <code>422 Unprocessable Entity</code> and a JSON body listing exactly which fields failed and why, so a client (human or program) can show a precise, actionable error rather than a generic \"something went wrong.\" Writing validation rules explicitly, rather than checking conditions ad hoc throughout your code, keeps the rules for a given endpoint visible in one place and much easier to audit or update.</p><p>It's also worth validating not just types and presence but plausible ranges and formats specific to your domain &mdash; a birth year of 3000, or a negative quantity on an order line item, is technically an integer but still clearly invalid.</p>"
+            },
+            {
+              "body": "<h2>Handling the Errors You Can't Predict</h2><p>Beyond validation, things still go wrong unpredictably: a third-party service times out, a database connection briefly drops, an unexpected null value slips through. A robust API catches these failures gracefully rather than leaking a raw stack trace to the client (which can also expose sensitive internal details like file paths or database structure), converting them into an appropriate status code (usually <code>500</code>) and a generic, safe error message, while logging the full detail server-side for developers to actually diagnose the problem. The client-facing message and the developer-facing log serve two different audiences and should generally not be the same text.</p><p>Consider, too, what a client should do after receiving a generic 500 &mdash; for a transient failure, retrying after a short delay is often reasonable, and documenting this expectation helps well-behaved API consumers recover gracefully instead of failing permanently.</p><p>Building this distinction into your error-handling code early, rather than retrofitting it later, saves considerable rework once your application has enough endpoints that inconsistent error shapes start confusing every client that consumes it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "SQL Injection and Other Common Attacks",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 22,
+          "content_blocks": [
+            {
+              "body": "<h2>SQL Injection: How It Happens</h2><p>SQL injection is one of the oldest and still most damaging web vulnerabilities. It occurs when user-supplied input is concatenated directly into a SQL query string instead of being treated as pure data. Imagine a vulnerable query built like this: <code>\"SELECT * FROM users WHERE email = '\" + userInput + \"'\"</code>. If <code>userInput</code> is a normal email, this works fine. But if an attacker submits <code>' OR '1'='1</code> as the \"email\", the resulting query becomes <code>SELECT * FROM users WHERE email = '' OR '1'='1'</code> &mdash; a condition that's always true, potentially returning every user in the table, or worse, a malicious input could inject a second statement entirely, deleting data.</p><p>The fix is always the same: use <strong>parameterized queries</strong> (also called prepared statements), where the query structure and the actual data are sent to the database separately, so user input can never be interpreted as part of the SQL syntax no matter what characters it contains. Every ORM you'll use, used correctly, does this automatically &mdash; the danger arises specifically when developers bypass the ORM and hand-build raw SQL strings by concatenating in user input.</p>"
+            },
+            {
+              "body": "<h2>Cross-Site Scripting (XSS) and CSRF</h2><p><strong>Cross-Site Scripting (XSS)</strong> happens when untrusted input is rendered into a page as raw HTML/JavaScript instead of escaped text &mdash; e.g. a comment containing <code>&lt;script&gt;</code> tags that then executes in every other visitor's browser, potentially stealing their session cookie. The defense is to always escape user-generated content before rendering it as HTML, which most modern templating engines do by default unless explicitly told not to. <strong>Cross-Site Request Forgery (CSRF)</strong> is different: it tricks a logged-in user's browser into submitting a request to your site (e.g. \"transfer money\") from a malicious page they're currently visiting, relying on the browser automatically attaching the victim's cookies. The defense is a CSRF token &mdash; a secret value tied to the user's session that must be included in state-changing requests, which an attacker's page has no way to know.</p><p>Both attacks exploit a similar underlying trust problem &mdash; a browser trusting content or a request more than it should &mdash; which is why understanding SQL injection first makes these two variations easier to recognize and defend against.</p>"
+            },
+            {
+              "body": "<h2>A General Mindset: Defense in Depth</h2><p>No single defense is perfect on its own, which is why secure systems layer multiple protections: validation catches malformed input, parameterized queries neutralize SQL injection even if validation somehow misses something, escaping output neutralizes XSS, and authorization checks limit the blast radius even if an attacker gets past authentication. This layered approach is called <strong>defense in depth</strong>, and it reflects an important mindset shift for a backend engineer: assume some layer will eventually fail or be misconfigured, and design so that a single mistake doesn't compromise the entire system.</p><p>Adopting this mindset early changes how you read your own code: instead of asking only \"does this work for a normal user,\" you start asking \"what happens if this specific input were deliberately hostile.\"</p><p>Revisiting this question periodically as your application gains new endpoints, new input sources, and new integrations is what keeps a defense-in-depth mindset genuinely useful rather than a one-time exercise you did in week five and forgot.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Managing Secrets and Environment Configuration",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>What Counts as a Secret</h2><p>A <strong>secret</strong> is any piece of configuration that would cause harm if it leaked: database passwords, API keys for third-party services, encryption keys, and tokens used to sign sessions or JWTs. A surprisingly common and serious mistake is committing secrets directly into source code or into version control (like a Git repository) &mdash; once committed, a secret is effectively permanently exposed, since it lives in the project's history even after being \"removed\" in a later commit, and anyone with repository access (including, eventually, the public, if the repository is ever made public or leaked) can read it.</p><p>It's worth treating this as a standing checklist item on every change you make: before committing, glance over the diff specifically for anything that looks like a real credential rather than a placeholder value.</p><p>If a secret does slip into version control despite these precautions, treat it as immediately compromised: rotate it right away rather than assuming a quick history rewrite has fully removed every trace of it.</p>"
+            },
+            {
+              "body": "<h2>Environment Variables and .env Files</h2><p>The standard solution is to keep secrets out of code entirely and load them at runtime from <strong>environment variables</strong> &mdash; values provided by the operating system or hosting platform to the running process, rather than written into any file that gets committed. In local development, this platform (like most modern frameworks) conventionally uses a <code>.env</code> file to hold these values, which must be listed in <code>.gitignore</code> so it is never committed, alongside a checked-in <code>.env.example</code> that documents which variables are needed <em>without</em> their real values. In production, the actual secret values are configured directly on the hosting platform or server, completely separate from the codebase.</p><p>Many hosting platforms also let you mark specific configuration values as encrypted or masked in their dashboard, hiding the actual value from anyone browsing the settings, which is worth enabling for your most sensitive secrets.</p><p>Keep your <code>.env.example</code> file genuinely up to date whenever you add a new required configuration value, so that any teammate, or your future self, can set up a working local environment from that file alone.</p>"
+            },
+            {
+              "body": "<h2>Config in Code, Values in the Environment</h2><p>A clean pattern is to reference configuration through your framework's config system (e.g. <code>config('services.payment.key')</code>) rather than reading environment variables directly all over your codebase, and to have that config layer pull its actual values from the environment. This keeps a single, auditable list of what configuration your application depends on. It's also worth rotating secrets periodically and immediately whenever one might have leaked (an accidental commit, a departing team member who had access, a compromised third-party service), and using different secrets for development, staging, and production so a leak in one environment doesn't compromise the others.</p><p>This same discipline applies to any third-party API keys you use later in this course &mdash; treat every one exactly like a password, since in practice, that's functionally what many of them are.</p><p>Building this habit consistently across a project, rather than only for the secrets that feel obviously sensitive, is what prevents an overlooked exception from becoming the one credential that eventually leaks.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Logging, Monitoring, and Rate Limiting",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Logging Is Part of Security, Not Just Debugging</h2><p>Logs are the record of what actually happened inside your application, and they matter for two related reasons: diagnosing bugs after the fact, and detecting misuse or attacks while they're happening or shortly after. A good log entry for a failed login attempt, for instance, records the timestamp, the attempted email, and the source IP &mdash; useful both for a developer debugging a support ticket and for spotting a pattern of repeated failures that suggests a brute-force attempt. Log at a level of detail that's useful without recording sensitive data itself &mdash; never log raw passwords, full credit card numbers, or session tokens, even in an error log, since a log file often has broader access than the database it's describing.</p><p>A short, structured log format &mdash; consistent fields like timestamp, request path, and outcome &mdash; is far easier to search and alert on later than free-form text, especially once your application produces more than a handful of log lines per day.</p>"
+            },
+            {
+              "body": "<h2>Monitoring: Watching the System, Not Just One Request</h2><p>Where logging tells you the story of one request, <strong>monitoring</strong> aggregates signals across the whole running system: error rates over time, response times, how often each endpoint is hit, and resource usage like CPU or memory. A sudden spike in <code>500</code> responses, or a specific endpoint suddenly taking ten times longer to respond, is exactly the kind of thing monitoring surfaces automatically &mdash; often before a human notices the underlying incident. As you deploy your application in Week 6, even a lightweight version of this (checking your host's error dashboard periodically) is far better than finding out about a broken production endpoint only when a user complains.</p><p>Many hosting platforms include basic monitoring dashboards out of the box, so a good first step is simply learning where your own platform surfaces this information rather than building custom tooling from scratch.</p><p>Setting up even one simple alert &mdash; for instance, being notified if error rates cross a threshold &mdash; turns monitoring from something you have to remember to check into something that proactively reaches you when it matters.</p>"
+            },
+            {
+              "body": "<h2>Rate Limiting as an Ongoing Discipline</h2><p>You met rate limiting in Week 4 for login endpoints specifically, but the same idea generalizes: any endpoint that's expensive to compute, sends an email or SMS, or could be abused for automated scraping benefits from a sensible cap on how often a given client can call it. Applying rate limits thoughtfully &mdash; strict on sensitive or expensive endpoints, more generous on cheap public reads &mdash; along with clear logging of when limits are hit, rounds out the practical, ongoing discipline of running a secure API in production, as distinct from just writing one that works correctly once in development.</p><p>Revisiting these limits after real usage data comes in &mdash; loosening ones that turn out to be too strict for legitimate users, tightening ones that were too generous &mdash; is a normal part of operating a production API.</p><p>Treating rate limits as a living part of your API's configuration, rather than a value set once and forgotten, keeps the balance between blocking abuse and serving legitimate traffic well-tuned as usage patterns shift over time.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 5 Check: Validation, Errors, and Secure Coding",
+            "description": "Test your understanding of server-side validation, SQL injection and other attacks, secrets management, and logging/monitoring.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why is server-side validation mandatory even when the frontend already validates the same fields?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "A client can bypass frontend validation entirely and send requests directly to the API",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Server-side validation is faster than frontend validation",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Frontend validation is deprecated in modern browsers",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "It is not actually necessary if the frontend validates",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What technique prevents SQL injection when building queries with user-supplied data?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Parameterized queries / prepared statements",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Concatenating user input directly into the SQL string",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Storing passwords in plain text",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Increasing the database's connection timeout",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Committing a secret like a database password to a Git repository is safe as long as you remove it in a later commit.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": true
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following should generally never appear in plain text inside application log files?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Raw passwords",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Full session tokens",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "A failed login attempt's timestamp",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "The endpoint path that was called",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is Cross-Site Scripting (XSS)?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Injecting malicious script into a page that then runs in other users' browsers",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Sending too many requests to overload a server",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Guessing passwords through repeated login attempts",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Storing a password without hashing it",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Where should real secret values (like a production database password) be stored?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "In environment variables / the hosting platform's configuration, not in source code",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Committed directly into the application's source files",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Hard-coded into the frontend JavaScript",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "In the .env.example file",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 6: Full Stack Integration, Deployment, and AI Code Review",
+      "description": "Wire your frontend, API, and database together, deploy the result online, and learn to critically review AI-generated backend code using everything you've learned.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Connecting Frontend, API, and Database",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>The Full Picture: Three Layers Working Together</h2><p>By this point you've built pieces of a backend in isolation: queries against a database, endpoints that read and write it, authentication, and validation. This lesson zooms out to see how a frontend, an API, and a database work together as one system. A frontend (a web page's JavaScript, or a mobile app) never talks to the database directly &mdash; it always goes through your API, which is the sole gatekeeper deciding what data can be read or written, and enforcing every rule (validation, authorization, business logic) along the way. This separation is deliberate: it means you can change your database schema, or even swap databases, without the frontend needing to know, as long as the API's contract stays the same.</p><p>Keeping this boundary strict also makes your system easier to reason about under failure: if the API goes down, the frontend can show a clear error, but it can never accidentally corrupt data by talking to the database directly.</p>"
+            },
+            {
+              "body": "<h2>CORS: Letting Browsers Talk to a Different Origin</h2><p>When a frontend served from one origin (e.g. <code>https://app.example.com</code>) calls an API on a different origin (e.g. <code>https://api.example.com</code>), browsers enforce a security rule called the <strong>same-origin policy</strong> that blocks this by default. <strong>CORS</strong> (Cross-Origin Resource Sharing) is the mechanism servers use to explicitly opt back in: your API responds with headers like <code>Access-Control-Allow-Origin</code> naming exactly which origins are permitted to call it. Getting CORS wrong is one of the most common \"why isn't my frontend getting any data\" bugs &mdash; the browser's network tab will show the request failing with a CORS-related error even though the API itself works fine when called directly with <code>curl</code>, since <code>curl</code> isn't a browser and doesn't enforce this policy.</p><p>During local development it's tempting to allow every origin with a wildcard to make the error disappear quickly &mdash; resist this in anything approaching production, since it defeats the very protection CORS exists to provide.</p>"
+            },
+            {
+              "body": "<h2>Environment-Aware Configuration</h2><p>A frontend needs to know the API's base URL, and this differs across environments: <code>http://localhost:8000</code> in local development, a staging URL during testing, and a production domain once deployed. Hard-coding this into the frontend's source means editing code every time you deploy to a different environment; instead, this value should itself come from environment-specific configuration (build-time environment variables for a frontend, since a browser can't read a server's <code>.env</code> file), the same principle from Week 5 applied to the frontend side of the system. Getting this wiring right &mdash; CORS, environment configuration, and a consistent API contract &mdash; is what turns three separately-working pieces into one deployable application.</p><p>Keeping this single detail configurable, rather than hard-coded, is often the difference between a deployment that takes minutes and one that requires editing and rebuilding your frontend by hand every time.</p><p>The same principle extends to any other environment-specific value your frontend needs, such as a third-party analytics key or a feature flag, all of which belong in build-time configuration rather than scattered hard-coded constants.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Deploying Your Application Online",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>What Deployment Actually Involves</h2><p>Deployment means taking code that runs on your laptop and making it run reliably on a server reachable from the internet, available to real users at all hours. At minimum this involves: a server or platform to run your application code, a database reachable from that server (usually a separate managed service rather than running alongside your app), a way to set environment-specific configuration and secrets (Week 5's lesson, now in production), and a domain name pointing at your server. Modern Platform-as-a-Service providers handle a large share of this for you &mdash; provisioning servers, running your build steps, and restarting your app if it crashes &mdash; letting you deploy by pushing code rather than manually configuring a server from scratch.</p><p>Reading your chosen platform's own documentation for these specific steps before you need them, rather than during an urgent outage, will save considerable stress the first time something doesn't go exactly as planned.</p>"
+            },
+            {
+              "body": "<h2>Migrations: Keeping Databases in Sync Across Environments</h2><p>Your local database schema and your production database schema need to match exactly, or your code will break in one environment and not the other. <strong>Migrations</strong> &mdash; version-controlled files that describe schema changes as code (\"add a <code>phone</code> column to <code>users</code>\") &mdash; solve this by letting you apply the exact same, ordered sequence of changes to any environment, including production, instead of manually running ad-hoc SQL and hoping you remembered every change. Running migrations is typically a required step of every deployment: before new code that depends on a new column goes live, that column must already exist in production's database.</p><p>Running migrations as a distinct, visible step of your deployment process, rather than folding it silently into application startup, also makes it far easier to notice immediately if one fails.</p><p>It's also worth rehearsing what to do if a migration does fail partway through in production, since knowing your rollback plan in advance is far calmer than improvising one while an application is already down.</p>"
+            },
+            {
+              "body": "<h2>A Deployment Checklist</h2><p>Before considering a deployment \"done,\" verify: environment variables and secrets are set correctly for production (and are different from your development ones); migrations have run successfully against the production database; the application actually starts and responds to a basic health-check request; HTTPS is enabled (most modern platforms provide this automatically); and error logging/monitoring (Week 5) is wired up so you'll know if something breaks after you stop watching. Treat your first deployment as a practice run &mdash; expect to hit at least one environment-specific surprise (a missing environment variable, a forgotten migration), and build the habit of checking each of these points methodically rather than just hoping it works.</p><p>Keeping a written version of this checklist, even a short one, and running through it every single deployment rather than only the first, is what actually prevents these issues in the long run.</p><p>Over time, many teams automate this checklist entirely as part of their deployment pipeline, but understanding and running through each step manually first is what makes that later automation trustworthy rather than a black box.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Reading AI-Generated Backend Code Critically",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>AI Tools Are Fast, Not Infallible</h2><p>AI coding assistants can generate a working-looking API endpoint, SQL query, or authentication snippet in seconds, and increasingly, backend engineers use them daily. But everything you've learned in this course so far is exactly what you need to evaluate that generated code critically, because AI-generated backend code frequently contains subtle but serious problems: missing server-side validation, authorization checks that only look at whether a user is logged in rather than whether they own the specific resource, SQL built via string concatenation instead of parameterized queries, or secrets suggested as hard-coded values \"for now.\" These aren't hypothetical &mdash; they are exactly the categories of bugs this course has spent six weeks teaching you to recognize.</p><p>None of this means avoiding these tools &mdash; it means applying exactly the same scrutiny you'd apply to a human contributor's pull request, informed by everything this course has covered.</p>"
+            },
+            {
+              "body": "<h2>A Practical Checklist for Reviewing Generated Code</h2><p>When an AI tool hands you backend code, run it through the same lens you'd use for a human teammate's pull request, informed by everything in this course: Does every endpoint that touches user input validate it server-side? Does every query use parameterized queries rather than string-built SQL? Does every protected endpoint check both authentication <em>and</em> authorization (does this specific user own or have permission over this specific resource)? Are passwords hashed with a proper algorithm, never stored or logged in plain text? Are secrets referenced from configuration/environment variables rather than hard-coded? Does the code return sensible status codes rather than <code>200</code> for everything? Treat a \"yes\" to all of these as a starting point for review, not a guarantee &mdash; and treat a \"no\" to any of them as a concrete, specific fix to make before the code goes anywhere near production.</p>"
+            },
+            {
+              "body": "<h2>Why This Skill Compounds</h2><p>The value of this checklist isn't limited to AI-generated code &mdash; it's the same rigor worth applying to any code you didn't write yourself line by line, including a teammate's contribution or a snippet copied from an old project. As AI tools get faster and more capable, the bottleneck in software engineering shifts from \"can you write the code\" to \"can you tell whether this code is actually correct and safe,\" and that second skill is precisely what six weeks of understanding requests, databases, authentication, and security from first principles has been building toward. You are now equipped to use AI tools as a genuine accelerant, rather than as a source of code you have to trust blindly.</p><p>Building this habit now, while the underlying concepts are still fresh, means it will apply automatically to every future codebase you touch, regardless of which language, framework, or tool generated the code in front of you.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Putting It All Together: Architecture Review",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 18,
+          "content_blocks": [
+            {
+              "body": "<h2>Tracing a Request End to End</h2><p>As a capstone, walk through the entire journey of one realistic request across everything this course has covered: a user submits a login form, which sends <code>POST /api/v1/login</code> over HTTPS with a JSON body (Week 1). The server validates the input's shape (Week 5), looks up the user by email (Week 2), and verifies the submitted password against the stored hash (Week 4). On success, it issues a session cookie or JWT (Week 4) and responds with <code>200 OK</code> and a JSON body (Week 1). Every subsequent request from that browser or app attaches the credential, and each protected endpoint checks both authentication and authorization (Week 4) before touching the database (Week 3), using parameterized queries and rate limiting where relevant (Week 5), all running on infrastructure you configured and deployed yourself (this week). Seeing the whole chain at once is the real payoff of the last six weeks: none of these pieces is complicated in isolation, and the system as a whole is simply all of them working correctly together.</p>"
+            },
+            {
+              "body": "<h2>Common Architectural Smells to Watch For</h2><p>As you review your own project (and future ones), a few warning signs are worth specifically checking for: business logic duplicated across multiple endpoints instead of extracted into one shared function; authorization checks that exist on some endpoints for a resource but were forgotten on others (a very common real-world gap); database queries run inside a loop, one row at a time, where a single joined query would do (a classic performance problem called the \"N+1 query problem\"); and configuration or secrets that differ mysteriously between local and production because they were never centralized. None of these break a demo, which is exactly why they survive into production &mdash; they show up under real, growing load and with real, occasionally malicious users.</p><p>Building the habit of scanning for these specific smells during your own code review, rather than only when something visibly breaks, is what separates code that merely works today from code that keeps working as it grows.</p>"
+            },
+            {
+              "body": "<h2>Where to Go From Here</h2><p>The specific frameworks and languages you use will change many times over a career; the underlying shape covered in this course &mdash; requests and responses, relational data and SQL, authentication and authorization, validation and defense in depth, and deployment &mdash; does not. From here, the highest-leverage next steps are: build a second, different backend project from scratch without following a tutorial, to prove the concepts transfer; read the source code of a real open-source API to see these patterns applied at a larger scale; and keep practicing the critical-reading habit from the previous lesson on every piece of code you encounter, AI-generated or otherwise. You now understand what happens in the engine room behind every app you use.</p><p>Whatever you build next, revisit this course's checklists &mdash; validation, authorization, parameterized queries, secrets, deployment &mdash; as a concrete starting point rather than trying to remember every lesson individually.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 6 Check: Full Stack Integration, Deployment, and AI Code Review",
+            "description": "Test your understanding of connecting frontend/API/database, deployment fundamentals, and critically reviewing AI-generated backend code.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why should a frontend talk to a database only through an API, rather than directly?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "The API enforces validation, authorization, and business rules that a direct database connection would bypass",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Direct database connections are faster than APIs",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Frontends are not able to send HTTP requests",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Databases cannot store JSON data",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What does CORS control?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Whether a browser allows a frontend on one origin to call an API on a different origin",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "How passwords are hashed",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "How SQL queries are indexed",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Which HTTP methods a database supports",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Migrations let you apply the same, ordered schema changes to multiple environments, such as development and production, consistently.",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "True",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "False",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are things you should specifically check for when reviewing AI-generated backend code?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Whether every query uses parameterized queries instead of string-built SQL",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Whether protected endpoints check both authentication and authorization",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Whether secrets are hard-coded instead of read from configuration/environment variables",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Whether the code was generated quickly",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the \"N+1 query problem\"?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Running a database query in a loop, one row at a time, where a single joined query would be more efficient",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Having exactly one more index than necessary on a table",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A CORS misconfiguration",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "A missing environment variable in production",
+                    "is_correct": false
+                  }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which of these is part of a sound pre-deployment checklist?",
+                "points": 1,
+                "options": [
+                  {
+                    "text": "Confirming migrations have run successfully against the production database",
+                    "is_correct": true
+                  },
+                  {
+                    "text": "Hard-coding production secrets into the frontend for convenience",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Disabling HTTPS to simplify testing",
+                    "is_correct": false
+                  },
+                  {
+                    "text": "Removing all server-side validation to speed up requests",
+                    "is_correct": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Build and Ship a REST API",
+      "description": "Design and implement a complete REST API for a resource domain of your choice (e.g. a task manager, a recipe box, a small inventory system), backed by a real relational database with at least two related tables.",
+      "instructions": "Choose a small domain with at least two related resources (for example, `recipes` and `ingredients`, or `projects` and `tasks`). Design your database schema first: tables, columns, types, and at least one foreign key relationship between them. Build full CRUD (Create, Read, Update, Delete) endpoints for the primary resource, following REST conventions from Week 3: correct HTTP methods, correct status codes, and JSON request/response bodies. Add pagination, at least one filter, and sorting to your main listing endpoint. Validate every incoming request server-side and return 422 with clear error messages on invalid input. Test every endpoint yourself with curl or an API client and be ready to demonstrate each one live, including at least one deliberately invalid request to show your validation working.",
+      "requirements": "Database schema with at least 2 related tables and a working foreign key relationship\nFull CRUD endpoints (Create, Read, Update, Delete) for the primary resource\nCorrect HTTP methods and status codes on every endpoint (200/201/204/400/404/422 used appropriately)\nJSON request and response bodies throughout\nServer-side validation on every endpoint that accepts input, with 422 responses on failure\nA listing endpoint supporting pagination, at least one filter, and sorting\nNo raw SQL string concatenation of user input (parameterized queries / ORM only)\nManual test evidence for every endpoint (e.g. a curl or Postman collection/log)",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 240
+    },
+    {
+      "kind": "project",
+      "title": "Add Authentication and Deploy Your Application",
+      "description": "Extend your Week 3 REST API project with a real user account system and ship the finished, database-driven application to a live URL on the internet.",
+      "instructions": "Add registration and login endpoints to your API, hashing passwords with your framework's built-in password hashing function and never storing or logging plain-text passwords. Implement either session-based or token-based (JWT) authentication for subsequent requests, your choice, and explain briefly in your submission why you chose it. Add at least one authorization rule so that a resource can only be modified or deleted by the user who owns it (or an admin role), returning 403 for unauthorized attempts. Apply rate limiting to your login endpoint. Move all secrets (database credentials, hashing/signing keys) into environment variables, never committed to version control. Finally, deploy the complete application (API plus database) to a live, publicly reachable URL, run your migrations against the production database, and verify that registration, login, and at least one protected, authorized endpoint all work correctly against the deployed URL, not just locally.",
+      "requirements": "Registration endpoint that hashes passwords with a proper password hashing algorithm (never plain text)\nLogin endpoint using session-based or token-based (JWT) authentication\nAt least one authorization rule restricting an action to the resource's owner or an admin, returning 403 otherwise\nRate limiting on the login endpoint\nAll secrets loaded from environment variables, with no secrets committed to version control\nApplication deployed to a live, publicly reachable URL with migrations applied\nWorking demonstration of registration, login, and one protected endpoint against the deployed URL",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 240
+    }
+  ]
+}

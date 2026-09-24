@@ -1,0 +1,887 @@
+{
+  "course": {
+    "title": "IT Support Pro: Become the Person Every Office Needs",
+    "subtitle": "A 6-week hands-on program in helpdesk operations, Windows troubleshooting, and IT support fundamentals",
+    "description": "Learn to run a helpdesk, fix the Windows and software problems every office runs into, and support real people with real deadlines. Over six weeks you will triage tickets, troubleshoot systematically, manage accounts and printers, support users remotely, and build the professional habits that make you the IT person a business trusts. By the end you will have a documented troubleshooting portfolio and the skills to work as an IT support officer or run IT for a small business.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 460,
+    "tags": ["it-support", "helpdesk", "windows", "customer-service", "cohort"],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Week 1: Helpdesk Fundamentals",
+      "description": "Understand what an IT support role really involves and learn the ticketing, prioritization, and escalation habits every helpdesk runs on.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "Welcome to IT Support: The Role and Mindset",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>What IT Support Actually Is</h2><p>When people picture IT support, they often imagine someone quietly fixing computers in a back room. In reality, IT support is a front-line, people-facing job. You are usually the first person an employee contacts when something at work stops working, whether that is a laptop that will not turn on, an email account that is locked out, or a printer that has jammed for the third time this week. Your job is to restore that person's ability to do their work, as quickly and calmly as possible, while also protecting the organization's systems and data.</p><p>IT support exists at every size of business. In a small company you might be the only technical person around, handling everything from new laptop setup to network issues. In a larger organization you are usually part of a structured helpdesk, working within a ticketing system and following defined processes. Either way, the core of the job is the same: listen carefully to what someone is experiencing, figure out what is actually wrong, fix it or find someone who can, and communicate clearly the entire time. A common misconception is that this job is only about technical knowledge. In practice, the technical side is often the easier half. The harder, more valuable skill is translating confusing technical problems into plain language and treating frustrated users with patience.</p>"
+            },
+            {
+              "body": "<h2>The Mindset That Makes You Great at This Job</h2><p>Technical skills can be taught, and this course will teach you plenty of them. But the people who become genuinely excellent at IT support share a specific mindset, and it is worth naming early. First is curiosity: good support technicians treat every unfamiliar problem as a small puzzle rather than an annoyance. Second is patience, particularly with people who do not have technical vocabulary and may be anxious, embarrassed, or under pressure from their own deadlines. Third is discipline around communication and documentation, because a fix that is not documented might as well not have happened, since the next person who hits the same issue will start from zero.</p><p>Finally, great support people stay calm under pressure. Systems will go down at the worst possible times, users will sometimes be short with you, and you will occasionally not know the answer. The professionals who thrive are the ones who can say \"I do not know yet, but here is what I am going to do to find out,\" rather than guessing or panicking. Holding onto that composure, while still moving quickly, is a skill you will practice throughout this course, especially in the simulated helpdesk exercises later on.</p>"
+            },
+            {
+              "body": "<h3>What You Will Learn in This Course</h3><p>This course runs across six weeks. In the first two weeks, which are free for every enrolled student, you will learn the fundamentals: how helpdesk ticketing works, how to prioritize and escalate issues, and how to troubleshoot Windows and common software problems methodically. From week three onward, you will go deeper into the practical, day-to-day work of real IT support: managing user accounts and permissions, supporting email and printers, using remote support tools, backing up data and practicing basic security hygiene, tracking IT assets, and communicating like a true professional. The course closes with a simulated helpdesk project where you will triage and resolve a batch of realistic tickets end to end, plus a documented troubleshooting portfolio you can show to a future employer.</p>"
+            }
+          ]
+        },
+        {
+          "title": "The Ticketing Lifecycle: From Request to Resolution",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>What Is a Ticket?</h2><p>A ticket is a structured record of a single request or problem, created inside a helpdesk system (sometimes called an ITSM tool, a service desk, or ticketing software). Tickets exist because verbal or informal requests are impossible to track at scale. If ten employees email you separately about ten different problems, and you try to keep them all in your head, something will get dropped. A ticketing system turns every request into a trackable record with a unique number, an owner, a status, and a full history of what has been done.</p><p>Tickets are usually created in one of several ways: a user submits a request through a self-service portal, sends an email to a support address that automatically becomes a ticket, calls a helpdesk phone line where an agent creates the ticket for them, or walks up to your desk directly, in which case you should still log a ticket yourself. A well-formed ticket typically includes a short descriptive title, a detailed description of the problem, the category of issue (hardware, software, network, account access, and so on), the priority or urgency, the requester's contact details and location, and space for notes as the ticket progresses. Some organizations also track the affected asset, such as a specific laptop or printer, which links neatly into asset management, a topic covered later in this course.</p><p>Learning to read and write good tickets is one of the most transferable skills in this entire course. Every helpdesk tool looks slightly different, whether it is a simple open-source system or a large enterprise platform, but the underlying structure of a ticket is almost always the same.</p>"
+            },
+            {
+              "body": "<h2>The Lifecycle of a Ticket</h2><p>A ticket moves through a series of statuses from the moment it is created to the moment it is closed. While exact naming varies between tools, the typical lifecycle looks like this. <strong>New</strong> means the ticket has just been created and has not yet been picked up by anyone. <strong>Assigned</strong> means a specific technician or team now owns it. <strong>In Progress</strong> means someone is actively working on it right now. <strong>Pending</strong> (sometimes called \"waiting on customer\" or \"on hold\") means work has stalled because the technician is waiting for something, usually a reply, a piece of information, or approval from the requester. <strong>Resolved</strong> means the technician believes the issue is fixed and is waiting for confirmation. <strong>Closed</strong> means the ticket is fully complete, often after the requester confirms the fix worked or after a set number of days pass without objection.</p><p>Moving a ticket into the wrong status, or forgetting to update it at all, causes real damage to a helpdesk's performance. If you finish a fix but never mark the ticket resolved, it looks like the problem is still open, and it may get chased or re-escalated unnecessarily. If you are waiting on the user but leave a ticket marked \"In Progress,\" your metrics will suggest you are neglecting an active problem when really the ball is in their court. Get into the habit of updating status the moment anything changes, not at the end of the day from memory.</p>"
+            },
+            {
+              "body": "<h3>Writing Good Ticket Notes</h3><p>Every action you take on a ticket should be reflected in a note. A good ticket note answers three questions: what did you observe, what did you do, and what happened as a result. For example: \"User reported unable to print to the second-floor printer. Confirmed printer was showing offline in Devices and Printers. Restarted the Print Spooler service and reinstalled the printer driver. Test print succeeded. Closing ticket.\" Compare that to a note that just says \"fixed it,\" which tells the next technician, your manager, or future-you absolutely nothing useful if the same problem returns next month. Clear notes are what make escalation and handoffs work smoothly, which is exactly what the next lesson covers.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Prioritization and SLAs: Triage Like a Pro",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Prioritization Matters</h2><p>On a busy day, a helpdesk technician might have fifteen open tickets at once. If you work them in the order they arrived, first-in-first-out, you will sometimes leave a business-critical outage sitting behind a request to install a printer for someone who is not even in the office today. Prioritization is the practice of deciding which tickets deserve your attention first, based on two factors: <strong>urgency</strong> (how quickly does this need to be fixed) and <strong>impact</strong> (how many people or how much of the business is affected).</p><p>A useful mental model is a simple two-by-two matrix. High impact and high urgency issues, such as an entire office losing internet access, come first, always. High impact but lower urgency issues, such as a shared file server slowly running out of storage space, need to be scheduled soon but are not five-alarm fires. Low impact but high urgency issues, such as a single executive being unable to access a file right before a meeting, often jump the queue for business reasons even though technically only one person is affected. Low impact and low urgency issues, such as a request to change a desktop wallpaper policy, can wait. Learning to place an incoming ticket correctly on this matrix, quickly and consistently, is the core skill of triage.</p>"
+            },
+            {
+              "body": "<h2>Understanding SLAs</h2><p>A Service Level Agreement, or SLA, is a commitment about how quickly issues will be handled. SLAs usually define two separate timers: <strong>response time</strong>, meaning how long before a technician acknowledges the ticket at all, and <strong>resolution time</strong>, meaning how long before the issue is actually fixed. A typical SLA structure might promise a 15-minute response and a 2-hour resolution for critical issues, but only a 1-business-day response and a 5-business-day resolution for low-priority requests. SLAs exist so that both the business and the IT team have a shared, measurable expectation, instead of vague promises like \"I will get to it soon.\"</p><p>SLAs are usually tied directly to the priority level assigned during triage, which is exactly why accurate prioritization matters so much. Mis-labeling a critical outage as a low-priority request does not just slow down the fix, it can breach a contractual SLA commitment that the business has made to a client or executive. Many helpdesk tools will visibly flag or color-code a ticket as its SLA deadline approaches, which is a useful cue to prioritize your remaining queue around what is about to breach.</p>"
+            },
+            {
+              "body": "<h3>A Practical Triage Framework</h3><p>Many helpdesks use a simple four-level severity scale that you will use throughout this course. <strong>P1 (Critical):</strong> a complete outage or security incident affecting many users or a core business function, such as the entire network being down, or a ransomware alert. This gets worked immediately, dropping everything else. <strong>P2 (High):</strong> a significant problem affecting one person's ability to work or a department's productivity, such as a manager unable to access payroll before a deadline. This should be started the same day. <strong>P3 (Medium):</strong> an inconvenience that has a workaround or affects a non-critical function, such as a slow but working laptop. This can typically wait a day or two. <strong>P4 (Low):</strong> a minor request or cosmetic issue, such as a software feature request, handled when time allows. Practice sorting incoming requests into these four buckets quickly; you will use this exact framework in the simulated helpdesk assignment later in the course.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Escalation and Documentation Best Practices",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>When and How to Escalate</h2><p>No support technician is expected to solve every problem alone. Escalation is the process of handing a ticket to someone with more specialized knowledge, higher system access, or more authority, and it is a sign of good judgment, not failure. Most helpdesks are organized into tiers. <strong>Tier 1</strong> handles common, well-documented issues: password resets, software installs, basic troubleshooting. <strong>Tier 2</strong> handles more complex technical issues that require deeper system knowledge, such as server configuration or network diagnostics. <strong>Tier 3</strong> typically involves specialists or vendors, handling the hardest or most specialized problems, such as a core application bug that only the software vendor can fix.</p><p>You should escalate when you have exhausted the standard troubleshooting steps available to you, when the issue requires access or permissions you do not have, when the problem affects critical infrastructure and needs urgent specialist attention, or when you have spent longer on an issue than is reasonable and are not making progress. Escalating too early, before doing any troubleshooting at all, wastes a specialist's time and slows things down for the user. Escalating too late, after struggling silently for hours, delays the fix and can frustrate the user further. The right habit is to attempt reasonable first-line troubleshooting, document what you tried, and escalate promptly once you hit a genuine limit.</p>"
+            },
+            {
+              "body": "<h2>Documentation: Your Best Friend</h2><p>Documentation in IT support takes two main forms. The first is ticket-level documentation, which you learned about in the previous lesson: notes on an individual ticket describing what happened and what was done. The second is knowledge-level documentation: articles, runbooks, and guides that capture how to solve a category of problem so that anyone on the team can follow the same steps in the future, not just the person who solved it the first time.</p><p>Good knowledge documentation dramatically speeds up a helpdesk over time. The first time someone solves an unusual VPN connection problem, it might take an hour of research. If that solution is written up as a short, clear knowledge base article, the next technician who faces the same issue can solve it in five minutes by searching for it. Over months and years, a helpdesk with a strong documentation culture becomes measurably faster and more consistent than one without it, and new hires ramp up far more quickly because they can lean on existing articles instead of relying entirely on tribal knowledge held in senior technicians' heads.</p>"
+            },
+            {
+              "body": "<h3>Writing a Clear Escalation Note</h3><p>When you hand a ticket to someone else, your note needs to let them pick up exactly where you left off, without repeating your own troubleshooting from scratch. A strong escalation note follows a simple structure: state the original symptom as the user reported it, list the troubleshooting steps you already tried and their outcomes, state clearly why you are escalating (for example, \"requires domain admin access I do not have\"), and note any urgency or business context the receiving technician should know. For example: \"User cannot connect to VPN from home. Confirmed correct credentials and reset local network adapter; issue persists. Suspect certificate expiration on VPN server, which requires server access I don't have. User needs this working before a 2pm client call today. Escalating to Tier 2.\" This kind of note takes thirty seconds to write and can save the next person twenty minutes of duplicated work.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Helpdesk Fundamentals Check",
+            "description": "Test your understanding of ticketing, prioritization, SLAs, escalation, and documentation.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the primary purpose of a ticketing system in IT support?",
+                "points": 1,
+                "options": [
+                  { "text": "To provide a structured, trackable record of every request or problem", "is_correct": true },
+                  { "text": "To automatically fix hardware problems without a technician", "is_correct": false },
+                  { "text": "To replace the need for any communication with users", "is_correct": false },
+                  { "text": "To store passwords for every employee in the company", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which ticket status typically indicates that work has stalled because the technician is waiting on a reply or information from the user?",
+                "points": 1,
+                "options": [
+                  { "text": "Pending", "is_correct": true },
+                  { "text": "New", "is_correct": false },
+                  { "text": "Closed", "is_correct": false },
+                  { "text": "Assigned", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A P1 (critical) ticket should generally be worked on before a P4 (low priority) ticket, regardless of which one arrived first.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are good practices when escalating a ticket to another tier of support? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Clearly state what troubleshooting steps have already been tried", "is_correct": true },
+                  { "text": "Explain why the ticket needs to be escalated", "is_correct": true },
+                  { "text": "Note any urgency or business context the next technician should know", "is_correct": true },
+                  { "text": "Escalate immediately without attempting any first-line troubleshooting", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What does SLA stand for in an IT support context?",
+                "points": 1,
+                "options": [
+                  { "text": "Service Level Agreement", "is_correct": true },
+                  { "text": "System Login Authentication", "is_correct": false },
+                  { "text": "Support Line Assignment", "is_correct": false },
+                  { "text": "Software License Audit", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Well-written knowledge base articles only benefit the technician who originally wrote them.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 2: Windows and Software Troubleshooting",
+      "description": "Get comfortable navigating Windows, installing and updating software safely, and applying a systematic method to troubleshoot common technical problems.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "Windows Fundamentals for Support Techs",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Navigating Windows Like a Pro</h2><p>As a support technician, you need to move around Windows faster and more confidently than the average user, because you will be doing it dozens of times a day, often while someone watches over your shoulder or over a remote session. Windows exposes system configuration in two overlapping places: the modern <strong>Settings</strong> app (opened with Windows key + I), which covers most day-to-day configuration like display, network, and accounts, and the older <strong>Control Panel</strong>, which still holds some deeper legacy options, particularly around programs, devices, and advanced network adapter settings. Knowing both matters, because different Windows versions and editions surface different options in each.</p><p>Beyond Settings and Control Panel, three tools form the backbone of everyday support work. <strong>File Explorer</strong> lets you navigate the file system, check disk space, and access shared folders. <strong>Task Manager</strong> (Ctrl+Shift+Esc) shows running processes, current CPU, memory and disk usage, and lets you end unresponsive programs, which is often your very first move when someone reports a frozen or slow computer. <strong>Event Viewer</strong> logs system, application, and security events, and is invaluable when a problem is intermittent or you need to see exactly when and why something crashed. Spend time simply exploring these tools on a spare machine so that navigating them becomes second nature under pressure.</p>"
+            },
+            {
+              "body": "<h2>Understanding the Boot Process and Safe Mode</h2><p>When a computer will not start properly, understanding roughly what should happen helps you figure out where things went wrong. In simple terms, the computer's firmware (BIOS or UEFI) initializes hardware, then hands off to the Windows Boot Manager, which loads the Windows kernel and core drivers, and finally the desktop and user session load. A failure early in this chain (a black screen with no logo at all) usually points to hardware or firmware issues, while a failure later on (Windows starts loading but crashes or loops before reaching the desktop) more often points to a software, driver, or update problem.</p><p>Safe Mode is one of your most useful diagnostic tools for this later category. It starts Windows with only essential drivers and services running, which lets you determine whether a problem is caused by something that normally loads, such as a faulty driver or a startup program. You can typically reach Safe Mode by interrupting the boot process three times in a row to trigger the Windows Recovery Environment, or, if the machine still boots normally, through Settings > System > Recovery > Advanced startup. If a problem disappears in Safe Mode, you have strong evidence the cause is a third-party driver, startup application, or recently installed software rather than core Windows or hardware.</p>"
+            },
+            {
+              "body": "<h3>Essential Keyboard Shortcuts and Tools</h3><p>A few shortcuts will save you enormous time on every single support call: Windows key + I opens Settings, Windows key + X opens a power-user menu with quick access to Device Manager and Disk Management, Ctrl+Shift+Esc opens Task Manager directly, Windows key + R opens the Run dialog for launching tools by name (try typing <em>msconfig</em>, <em>services.msc</em>, or <em>devmgmt.msc</em>), and Windows key + Pause/Break opens System properties showing the Windows version and specs at a glance. Memorize these; they will become reflexes within your first few weeks of real support work.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Installing, Updating, and Removing Software Safely",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Installing Software the Right Way</h2><p>Before installing any software for a user, always verify the source. Only install from the official vendor site, a trusted internal software repository, or an approved app store. Attackers frequently create fake download pages that closely mimic popular software, bundling malware with what looks like a legitimate installer. If a user asks you to install something you do not recognize, take thirty seconds to search for the official publisher and confirm the download matches before proceeding.</p><p>Most software installs require administrator rights, which is intentional: it prevents users from installing anything they like without oversight, since unmanaged software is a major source of security risk and support tickets down the line. In a business environment, you should also check whether the organization already has a license for the software, and whether it is being installed on a device that is allowed to receive it. For larger environments, technicians often rely on deployment tools that push approved software to many machines at once and can perform silent installs (installations that run without any user-facing prompts), which is far more efficient than visiting each desk individually. Even as a beginner, it is worth knowing this category of tool exists, since scaling support to dozens or hundreds of devices manually is simply not realistic.</p>"
+            },
+            {
+              "body": "<h2>Updating and Patching Applications</h2><p>Software updates matter for more than adding new features. Updates frequently patch security vulnerabilities that attackers actively try to exploit, and outdated software is one of the most common entry points for malware and breaches. As a support technician, part of your job is keeping the software on the machines you manage reasonably current, not just the operating system. This includes web browsers, PDF readers, office suites, and any specialized line-of-business applications.</p><p>On Windows 10 and 11, the built-in <em>winget</em> command-line package manager can list and update many common applications quickly, which is a useful tool once you are comfortable with basic command-line usage. For a broader estate of computers, most organizations use dedicated patch management or endpoint management software that reports on out-of-date applications across the whole company and can push updates automatically on a schedule. Whatever the tool, the underlying discipline is the same: do not let software silently drift out of date, because eventually that gap becomes either a security incident or a compatibility problem you will spend hours untangling.</p>"
+            },
+            {
+              "body": "<h3>Uninstalling Cleanly</h3><p>To remove software properly, use Settings > Apps > Installed apps (or the older Control Panel > Programs and Features), and select Uninstall rather than simply deleting a folder or shortcut, which leaves behind registry entries, configuration files, and background services. After uninstalling, it is good practice to restart the computer, particularly if the software included background services or drivers, since some components only fully release on the next boot. If a user reports a program behaving strangely after a reinstall, a clean uninstall followed by a fresh install (sometimes deleting leftover configuration folders in between) resolves a surprising number of \"it just won't work\" tickets.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Troubleshooting Methodology: A Systematic Approach",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>The Troubleshooting Loop</h2><p>The single most valuable skill in this entire course is a repeatable troubleshooting method, because it works on problems you have never seen before, not just ones you have memorized fixes for. The loop has five steps. First, <strong>identify the problem</strong> precisely: ask the user exactly what they were doing, what they expected to happen, and what happened instead, rather than accepting a vague description like \"it's broken.\" Second, <strong>gather information</strong>: check error messages, logs, recent changes (was anything installed or updated recently?), and whether the problem is reproducible or affects only one user or many.</p><p>Third, <strong>form a hypothesis</strong> about the most likely cause, starting with the simplest and most common explanations before jumping to exotic ones. Fourth, <strong>test the hypothesis</strong> by making one change at a time and checking whether it resolves the issue; changing several things simultaneously means you will not know which change actually fixed it, which matters enormously if the problem recurs. Fifth, <strong>verify and document</strong>: confirm the original symptom is genuinely resolved (not just that something changed), and write down what you found and what you did, both on the ticket and, if it is a pattern likely to recur, in the team's knowledge base.</p>"
+            },
+            {
+              "body": "<h2>Common Pitfalls to Avoid</h2><p>New technicians often fall into a few predictable traps. The first is assuming rather than verifying: hearing \"my internet is down\" and immediately assuming it is a router problem, when it might just as easily be a single loose cable, a browser issue, or a DNS problem affecting only one site. Always verify your assumption with a quick check before spending time on a fix. The second is changing multiple variables at once, such as reinstalling a driver and changing a setting and restarting the machine all in one go; if the problem goes away, you genuinely will not know which action solved it, and if it returns, you will not know where to focus.</p><p>The third pitfall is declaring victory too early. If a user reports their printer is not working and you get it to print one test page, that is a good sign, but it is not proof the underlying issue is fully resolved, especially if the root cause (for example, a flaky USB port or an intermittent network glitch) has not actually been addressed. Ask the user to try the exact task that originally failed, and give it a reasonable amount of time before closing the ticket. Finally, avoid skipping documentation because \"it was a quick fix\"; quick fixes are often exactly the kind of thing that recurs and wastes everyone's time the second time around if it was never written down.</p>"
+            },
+            {
+              "body": "<h3>Applying the Method to a Real Example</h3><p>Consider a common ticket: \"My computer has become really slow over the last few days.\" Identify: ask when it started, whether it is slow all the time or only doing certain tasks, and whether anything changed recently (new software, a recent update). Gather information: open Task Manager and check CPU, memory, and disk usage; look at Windows Update history; check available disk space, since a nearly full drive is a frequent, overlooked cause of slowness. Hypothesize: perhaps a background process or a new application is consuming resources, or the disk is nearly full, or a pending update is stuck. Test: if Task Manager shows one process consuming high CPU, research what it is and consider whether it is needed, malware, or simply misbehaving, and address that one thing first. Verify: after freeing resources or removing the offending process, watch Task Manager over a few minutes and ask the user to confirm normal responsiveness returns. Document: note what was found and fixed, including the specific process name, so future slowness tickets can be checked against it quickly.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Windows Update, Drivers, and Patch Management",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Updates Matter</h2><p>Windows Update delivers three broad categories of change: security patches that close vulnerabilities attackers actively exploit, quality updates that fix bugs and stability issues, and feature updates that introduce new capabilities or, occasionally, remove old ones. From a support perspective, keeping machines patched is one of the single most effective things you can do to reduce security incidents, since a large share of real-world breaches exploit vulnerabilities that a patch had already fixed months earlier. At the same time, updates occasionally introduce new problems of their own, which is why organizations often test updates on a small group of machines before rolling them out company-wide, rather than applying every update to every device the instant it is released.</p><p>You can check and manage updates through Settings > Windows Update. Options there let you pause updates temporarily (useful if a specific update is known to cause problems), view update history, and manually check for updates that have not yet installed. In a business environment, updates are frequently controlled centrally through management tools rather than left to each user's individual settings, which gives IT visibility and control over exactly what gets deployed and when.</p>"
+            },
+            {
+              "body": "<h2>Managing Drivers</h2><p>A driver is software that lets Windows communicate with a specific piece of hardware, such as a graphics card, network adapter, or printer. Outdated, missing, or corrupted drivers are behind a large share of hardware-related tickets: devices that stop being detected, crash the system, or perform poorly. <strong>Device Manager</strong> (accessible by right-clicking the Start button or typing devmgmt.msc into Run) is your primary tool here. A yellow warning triangle next to a device usually indicates a driver problem, and right-clicking the device gives options to update the driver, roll it back to a previous version, or uninstall it entirely.</p><p>When a driver update causes a new problem, <strong>rolling back</strong> to the previous version (available under the driver's Properties > Driver tab, if Windows kept a copy) is often faster and safer than trying to troubleshoot the new driver directly. For drivers not available through Windows Update, always download them from the hardware manufacturer's official support site for the exact model and Windows version in use, since generic or third-party driver download sites are a common source of malware.</p>"
+            },
+            {
+              "body": "<h3>Handling Update Failures</h3><p>When Windows Update itself fails or gets stuck, a few standard steps resolve the majority of cases. First, run the built-in Windows Update Troubleshooter (Settings > System > Troubleshoot > Other troubleshooters), which automatically detects and fixes many common update issues. If that does not help, try the System File Checker by running <em>sfc /scannow</em> in an elevated Command Prompt, which scans for and repairs corrupted system files that can block updates. For deeper corruption, the Deployment Image Servicing and Management tool, run as <em>DISM /Online /Cleanup-Image /RestoreHealth</em>, can repair the underlying Windows system image itself. These three tools, in this order, solve the overwhelming majority of update failures you will encounter as a support technician.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Windows and Software Troubleshooting Check",
+            "description": "Test your knowledge of Windows navigation, safe software management, and systematic troubleshooting.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A computer will not load past the boot logo. According to the troubleshooting method, what should you check first?",
+                "points": 1,
+                "options": [
+                  { "text": "Whether the problem also happens in Safe Mode, to isolate software from hardware causes", "is_correct": true },
+                  { "text": "Immediately reinstall Windows from scratch", "is_correct": false },
+                  { "text": "Replace the hard drive without further diagnosis", "is_correct": false },
+                  { "text": "Ignore it, since boot issues always resolve themselves", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "It is good practice to change several settings at once when troubleshooting, so you can fix the problem faster.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A yellow warning triangle next to a device in Device Manager usually indicates what?",
+                "points": 1,
+                "options": [
+                  { "text": "A driver problem with that device", "is_correct": true },
+                  { "text": "The device is running at maximum performance", "is_correct": false },
+                  { "text": "The device has been permanently disabled by Windows Update", "is_correct": false },
+                  { "text": "The device needs to be physically replaced", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are appropriate steps when a Windows Update repeatedly fails to install? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Run the built-in Windows Update Troubleshooter", "is_correct": true },
+                  { "text": "Run sfc /scannow to check for corrupted system files", "is_correct": true },
+                  { "text": "Run DISM to repair the Windows system image", "is_correct": true },
+                  { "text": "Immediately reformat the hard drive as the first step", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why should you always verify the source of software before installing it for a user?",
+                "points": 1,
+                "options": [
+                  { "text": "Fake download pages can bundle malware disguised as legitimate installers", "is_correct": true },
+                  { "text": "Verifying the source is only necessary for free software", "is_correct": false },
+                  { "text": "It has no real security benefit, it is just a formality", "is_correct": false },
+                  { "text": "Only paid software can contain malware", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Documenting a fix is unnecessary if the problem only took a few minutes to solve.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 3: Accounts, Permissions, Email, and Printers",
+      "description": "Manage user accounts and permissions, resolve everyday email and Outlook issues, and support printers and peripherals with confidence.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "User Accounts and Permissions in Windows and Active Directory",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Local vs Domain Accounts</h2><p>Every Windows machine has at least one <strong>local account</strong>, stored only on that specific device, with no awareness of any other computer on the network. Local accounts are common on personal machines and small setups, but they do not scale well in a business, because each one must be created and managed individually on every device. Most organizations beyond a handful of employees instead use <strong>domain accounts</strong>, managed centrally through a directory service such as Active Directory. A domain account lets a single username and password work across every machine joined to that domain, with permissions and policies applied consistently from one central place rather than configured device by device.</p><p>As a support technician, you need to recognize which type of account you are dealing with, since the fix for a login problem differs significantly between the two. A local account issue is usually resolved directly on that one machine. A domain account issue may involve the directory server itself, network connectivity to that server, or group policies pushed down from the domain, meaning the fault might not be on the user's machine at all even though that is where the symptom appears.</p>"
+            },
+            {
+              "body": "<h2>Understanding Permissions and Groups</h2><p>Rather than assigning permissions to each individual user one at a time, IT departments organize users into <strong>groups</strong> (for example, \"Finance Team\" or \"IT Support\") and then assign permissions to the group as a whole. Every member of that group automatically inherits its permissions. This approach scales far better: when someone joins the finance department, you add them to the Finance Team group and they instantly get the correct file access, rather than manually recreating dozens of individual permission settings.</p><p>Permissions themselves typically fall into a few common levels: <strong>Full Control</strong> (can read, write, delete, and change permissions on a resource), <strong>Modify</strong> (can read and write but not change permissions), <strong>Read</strong> (can view but not change), and <strong>No Access</strong>. When troubleshooting a permissions issue, such as a user unable to open a shared folder, the first question is always whether the user (or a group they belong to) has been granted the right level of access to that specific resource, which you can usually check via the resource's Properties > Security tab, or by asking whoever manages the directory service if you do not have that access yourself.</p>"
+            },
+            {
+              "body": "<h3>Active Directory Basics for Support Techs</h3><p>Active Directory (AD) organizes users, computers, and groups into a hierarchical structure, often reflecting a company's departments or locations. As a support technician you will frequently need to look up a user's account in Active Directory Users and Computers (a management console usually only available to IT staff) to check whether an account is locked out, which groups someone belongs to, when their password last changed, or whether their account has expired. Common AD-related tickets include account lockouts (often caused by an old cached password being retried repeatedly on a phone or another device), group membership requests (a user needs access to a new shared resource), and account creation or disabling as employees join or leave the company. Handling these correctly and promptly is a core, constant part of day-to-day IT support work.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Email Support: Outlook, Webmail, and Common Issues",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>How Email Actually Works</h2><p>Understanding the basic plumbing of email helps you troubleshoot it far more effectively than memorizing individual fixes. Email is retrieved from a mail server using one of a few protocols. <strong>IMAP</strong> keeps mail synced on the server, so the same mailbox looks identical whether checked from a phone, a laptop, or webmail, and is the modern standard for most business email. <strong>POP3</strong> is older and typically downloads mail to a single device, removing it from the server, which causes confusing situations where mail appears on one device but not another. <strong>Exchange</strong> (or Microsoft 365 / Exchange Online) is a full mail and calendaring protocol used heavily in business environments, supporting shared mailboxes, calendars, and more advanced collaboration features beyond plain email.</p><p>Outgoing mail uses a separate protocol, <strong>SMTP</strong>, to hand a message off to the sender's mail server, which then routes it toward the recipient's mail server. When a user reports \"my emails aren't sending\" versus \"I'm not receiving anything,\" you are actually looking at two different parts of this pipeline, and knowing that distinction helps you ask the right diagnostic questions immediately rather than guessing.</p>"
+            },
+            {
+              "body": "<h2>Common Outlook Problems and Fixes</h2><p>Microsoft Outlook is the most widely used business email client, and a handful of issues account for most Outlook tickets. A corrupted or oversized local data file (a .PST for locally stored mail, or a .OST for cached Exchange mail) can cause Outlook to freeze, crash, or fail to send and receive; running the built-in Inbox Repair Tool (scanpst.exe) can often repair a damaged file. When Outlook is stuck showing old information or fails to sync new mail, clearing and rebuilding the cached OST file (by closing Outlook, renaming or deleting the .OST file, and letting Outlook rebuild it) frequently resolves the issue, since Outlook will simply redownload a fresh copy from the server.</p><p>Profile corruption is another frequent culprit: creating a brand new Outlook profile (via Control Panel > Mail) and adding the account again often clears up stubborn, unexplained glitches faster than trying to diagnose the exact cause within a broken profile. Also check the simple things first: is the account showing as \"Connected\" or \"Disconnected\" in the bottom status bar, is there a working internet connection, and has the user's password recently changed and simply not been updated in Outlook's saved credentials.</p>"
+            },
+            {
+              "body": "<h3>Spam, Phishing, and Delivery Issues</h3><p>When a user reports a legitimate email went to spam, or a spam email landed in the inbox, this usually involves the mail server's filtering rules rather than anything on the user's device, and may need escalation to whoever manages the email security settings. Do not casually add senders to an allow list without confirming they are legitimate, since attackers sometimes spoof trusted names to bypass filters. When a user reports they never received an expected email, check first whether it landed in Junk/Spam, then confirm the sender used the correct address, and finally check with whoever manages the mail server whether the message was blocked or bounced entirely, which is visible in mail flow or message trace logs on most business email platforms. Never open unexpected attachments or click links yourself while investigating a suspected phishing report; treat the message as data to be examined carefully, not something to interact with casually.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Printer and Peripheral Support",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>How Printing Works</h2><p>When you send something to print, the document first passes through the <strong>Print Spooler</strong>, a Windows service that queues print jobs and feeds them to the printer at a pace it can handle. The spooler relies on a <strong>printer driver</strong> specific to that printer model to translate the document into a format the physical device understands. Printers connect in one of two main ways: <strong>locally</strong>, plugged directly into a computer (usually via USB), or over the <strong>network</strong>, either shared from another computer or connected directly to the network with its own IP address, which is far more common in offices since it lets many people print to the same device.</p><p>Understanding this chain tells you where to look when something breaks. A single user unable to print, while everyone else is fine, points toward that user's driver, print queue, or local settings. Everyone in the office unable to print to a specific device points toward the printer itself, its network connection, or a shared driver issue on a print server. Documents that print but come out garbled or wrong almost always point to a driver mismatch or corruption.</p>"
+            },
+            {
+              "body": "<h2>Troubleshooting Common Printer Issues</h2><p>When a print job appears stuck, the most common fix is clearing the print queue and restarting the Print Spooler service (found in Services, or via the command <em>net stop spooler</em> followed by <em>net start spooler</em> in an elevated Command Prompt), which clears any corrupted job that is blocking everything behind it. If a printer shows as \"offline\" when it is clearly powered on and connected, check the network connection to the printer, confirm its IP address has not changed (common with printers using dynamic IP addresses rather than a fixed one), and try removing and re-adding the printer in Windows if the issue persists.</p><p>Poor print quality (streaks, faded pages, incorrect colors) is usually a hardware or consumables issue: low toner or ink, a dirty print head, or a driver set to the wrong quality profile, and is generally outside a helpdesk technician's role to physically repair beyond basic consumable replacement, more often falling to a dedicated printer vendor or facilities contact. Paper jams are physical issues resolved by carefully following the printer's own jam-clearing instructions, usually available on a label inside the printer itself or the manufacturer's support site.</p>"
+            },
+            {
+              "body": "<h3>Supporting Other Peripherals</h3><p>Beyond printers, support technicians regularly handle a range of peripherals: scanners (often integrated into multifunction printers, with similar driver and network troubleshooting patterns), webcams and headsets (frequently affected by application-level permission settings, such as Windows privacy settings blocking camera or microphone access for a specific app), and docking stations or monitor adapters (commonly causing display detection issues, resolved by checking cable connections, trying a different port, and updating docking station firmware or drivers from the manufacturer). A consistent theme across all peripherals is checking, in order, the physical connection, whether Windows detects the device at all (visible in Device Manager), whether the correct driver is installed, and finally whether the specific application being used has the necessary permissions to access that device.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Password Resets and Account Security",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Verifying Identity Before Resetting a Password</h2><p>A password reset request is one of the most common tickets a helpdesk receives, and also one of the most commonly exploited by social engineering attacks. Attackers frequently impersonate an employee, contacting IT support by phone or chat and claiming to be locked out, hoping a busy technician will reset the password without proper verification and hand over access to an account that is not theirs. Never reset a password, or read one aloud, based solely on someone stating their name or employee number.</p><p>Standard verification practices include confirming identity through a secondary channel (calling the person back on a phone number already on file, rather than one provided in the request itself), asking security questions that only the real account holder would know, or requiring the request to come through the person's manager or a verified internal channel. Many organizations also require in-person or video verification for particularly sensitive accounts. The extra minute this takes is dramatically cheaper than the cost of a compromised account, which is why this step should never be skipped regardless of how busy the queue is or how convincing the caller sounds.</p>"
+            },
+            {
+              "body": "<h2>Performing Resets Safely</h2><p>Once identity is verified, resets are typically performed through Active Directory Users and Computers or an equivalent directory tool, setting a strong temporary password and, in most configurations, forcing the user to change it at their next login so that the technician themselves does not retain long-term knowledge of the account's real password. Where multi-factor authentication (MFA) is enabled, a password reset does not bypass it; the user will still need their second factor (an authenticator app, a text message code, or a hardware key) to fully log back in, and if they have also lost access to that second factor, resolving the situation requires additional identity verification steps specific to your organization's MFA provider.</p><p>Always communicate temporary passwords through a secure channel, never by leaving them in a voicemail, a plain email, or written on a sticky note. Many helpdesks read the temporary password aloud over a verified phone call, or use a secure, one-time-view password-sharing tool built into the ticketing or directory platform.</p>"
+            },
+            {
+              "body": "<h3>Recognizing Account Compromise</h3><p>Sometimes what looks like a simple lockout is actually a sign of a compromised account: repeated failed login attempts from unfamiliar locations, sudden changes to mail forwarding rules the user did not set up, or reports from colleagues of strange emails being sent from that person's address. If you notice signs like these while handling a routine password reset, treat it as a security incident rather than a standard ticket: reset the password immediately, check and remove any suspicious mail forwarding rules or inbox rules, review recent sign-in activity if your tools allow it, and escalate to whoever handles security incidents at your organization. Acting quickly here can be the difference between a contained incident and a much larger breach.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Accounts, Email, and Printers Check",
+            "description": "Test your understanding of user accounts, permissions, email troubleshooting, printer support, and password reset security.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why do IT departments typically organize permissions using groups rather than assigning them to each individual user?",
+                "points": 1,
+                "options": [
+                  { "text": "It scales better, since adding someone to a group instantly grants the correct access", "is_correct": true },
+                  { "text": "Groups are required by Windows and cannot be avoided", "is_correct": false },
+                  { "text": "Individual permissions are not supported in Active Directory", "is_correct": false },
+                  { "text": "Groups remove the need for any permission management at all", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A password reset request should always be granted immediately, as long as the caller states their correct employee name.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A single user cannot print, but everyone else in the office prints fine to the same network printer. Where should you look first?",
+                "points": 1,
+                "options": [
+                  { "text": "That specific user's driver, print queue, or local printer settings", "is_correct": true },
+                  { "text": "The printer's toner cartridge", "is_correct": false },
+                  { "text": "The office building's electrical wiring", "is_correct": false },
+                  { "text": "The internet service provider", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are signs that a password reset request might actually indicate a compromised account? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Repeated failed login attempts from unfamiliar locations", "is_correct": true },
+                  { "text": "Suspicious new mail forwarding rules the user did not set up", "is_correct": true },
+                  { "text": "Colleagues reporting strange emails sent from that account", "is_correct": true },
+                  { "text": "The user simply forgot their password after a vacation", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the main functional difference between IMAP and POP3 for email retrieval?",
+                "points": 1,
+                "options": [
+                  { "text": "IMAP keeps mail synced on the server across devices, while POP3 typically downloads and removes mail from the server", "is_correct": true },
+                  { "text": "POP3 is used only for sending mail, and IMAP only for receiving", "is_correct": false },
+                  { "text": "IMAP and POP3 are identical protocols with different names", "is_correct": false },
+                  { "text": "POP3 supports calendars while IMAP does not support email at all", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Resetting a user's password automatically bypasses multi-factor authentication (MFA) on their account.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 4: Remote Support and Working with Non-Technical Users",
+      "description": "Learn to support users remotely with the right tools and security practices, and to communicate clearly and empathetically with people who do not speak tech.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Remote Support Tools and Techniques",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Types of Remote Support</h2><p>Remote support lets a technician view or control a user's computer without being physically present, which has become the default way most helpdesk work happens, especially in organizations with remote or distributed staff. Broadly, remote support tools fall into a few categories. <strong>Remote Desktop Protocol (RDP)</strong>, built into Windows, allows full remote control of a machine and is commonly used to access servers or a user's own work computer, typically requiring the machine to already be configured to accept incoming connections and reachable on the network. <strong>Remote assistance tools</strong> are designed specifically for support scenarios: the user initiates or approves a session, sees the technician's actions happening live on their own screen, and can revoke access at any time, which makes them well suited to walking a user through a fix on their own device.</p><p>A third category is <strong>Mobile Device Management (MDM)</strong> and endpoint management platforms, which do not give live screen control but let IT push settings, install software, enforce security policies, and remotely wipe a lost or stolen device across an entire fleet of computers and phones at once. As a support technician, you will likely use a live remote assistance tool for hands-on troubleshooting, while a separate endpoint management platform handles broader configuration and security tasks in the background.</p>"
+            },
+            {
+              "body": "<h2>Security Considerations for Remote Access</h2><p>Remote access is powerful, which also makes it a serious security risk if handled carelessly. Always confirm you are connecting to the correct, verified machine, and never accept or initiate a remote session with someone who contacted you unexpectedly claiming to be IT or a vendor, since unsolicited \"tech support\" remote access requests are one of the most common scam techniques used against ordinary users. Legitimate remote support sessions should always be initiated by a verified support ticket or a known, expected support process, not by an unexpected phone call or pop-up telling the user to grant access urgently.</p><p>When you are the technician granted access, only do what is necessary for the task at hand, avoid browsing unrelated files or folders, and end the session as soon as the work is done rather than leaving a connection open. Many remote tools log session activity for accountability; treat every session as auditable, both because it likely is, and because that discipline is simply good practice regardless.</p>"
+            },
+            {
+              "body": "<h3>Preparing for a Remote Session</h3><p>Before starting a remote session, a short checklist saves time and avoids frustration. Confirm the user's device meets any prerequisites (a required client installed, an active internet connection). Explain briefly what you are about to do and roughly how long it should take, since remote sessions can feel invasive to a nervous user who is not used to someone else moving their mouse. Ask the user to close anything sensitive or personal they would rather you not see, which shows respect for their privacy and builds trust. Finally, have the original ticket details in front of you so you do not waste the user's time re-explaining a problem you should already know from their notes.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Communicating with Non-Technical Users",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Speaking Human, Not Jargon</h2><p>One of the fastest ways to lose a user's trust is to bury them in technical vocabulary they do not understand. Saying \"your DNS cache has stale records pointing to the wrong IP\" means nothing to most people; saying \"your computer has an old, incorrect address saved for that website, so it's trying to go to the wrong place, I'm going to clear that out and it should work\" says the same thing in language anyone can follow. This is not about talking down to people; it is about respecting their time and reducing their anxiety by making the invisible, confusing problem feel understandable and solvable.</p><p>A useful habit is translating technical explanations on the fly by imagining you are explaining it to a relative who has never worked in IT. If you catch yourself using an acronym or technical term, pause and rephrase in plain language, or briefly define it in one short clause. Over time this becomes automatic, and it consistently produces measurably higher user satisfaction than technically accurate but inaccessible explanations, even when the underlying fix is identical.</p>"
+            },
+            {
+              "body": "<h2>Active Listening and Empathy in Support</h2><p>Many support interactions start with a user who is frustrated, worried, or embarrassed, often because the problem is stopping them from doing their job and they fear it reflects badly on them. Active listening means genuinely hearing out the full problem before jumping to a fix, reflecting back what you heard (\"so this started right after the update yesterday, and it happens every time you open the file, is that right?\"), and acknowledging the impact on them (\"that sounds really frustrating, especially with a deadline today, let's get this sorted\").</p><p>This is not just about being nice, though that matters too. Users under stress often skip or garble details that turn out to be critical to diagnosis, and a rushed technician who interrupts to start troubleshooting immediately frequently ends up missing the actual root cause and going in circles. Slowing down for thirty extra seconds of listening at the start of a call routinely saves far more time later in the interaction.</p>"
+            },
+            {
+              "body": "<h3>Managing Frustrated or Anxious Users</h3><p>When someone is visibly upset, resist the urge to become defensive or to rush them. Acknowledge their frustration directly and without excuses (\"I can see why this is frustrating, especially happening twice this week, let's figure out what's actually going on\"), then shift immediately into concrete, confident action (\"here's exactly what I'm going to check first\"). Confidence and a clear plan are calming; vague reassurance is not. If a user is anxious about having caused the problem themselves, reassure them early that troubleshooting is a normal, judgment-free process, which often gets you more honest and useful details about what actually happened. If a situation escalates beyond what calm professionalism can resolve, it is entirely appropriate to involve a supervisor rather than absorbing hostility indefinitely; setting that boundary is part of professional support, not a failure of it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Remote Troubleshooting Workflow End to End",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Structuring a Remote Session</h2><p>A well-run remote session follows a clear shape rather than wandering. Start by confirming the reported problem still matches what is happening now, since issues sometimes change or resolve themselves between when a ticket is logged and when you connect. Explain briefly what you plan to try, both to set expectations and because narrating your actions helps a nervous user feel informed rather than watching a mysterious cursor move on its own. Work through your troubleshooting method exactly as you would in person: identify, gather information, hypothesize, test, verify, all while keeping the user aware of what you are doing and why, since they are, after all, watching the whole time.</p><p>Throughout the session, periodically check in with brief updates (\"okay, that confirmed the driver is the problem, I'm going to reinstall it now, this will take about a minute\"), rather than going silent for long stretches, which tends to make remote sessions feel unsettling for the person on the other end. This running commentary is one of the biggest differences between remote and in-person support, since in person a user can simply see what you are doing, while remotely they cannot unless you tell them.</p>"
+            },
+            {
+              "body": "<h2>Common Remote Session Pitfalls</h2><p>A frequent mistake is taking control and going silent for extended troubleshooting, leaving the user staring at their own screen with no idea what is happening or how long it will take, which erodes confidence even when the fix is going perfectly well. Another is failing to check whether the user's internet connection itself is stable enough to sustain the remote session, which can cause frustrating disconnections mid-fix; if the connection is genuinely too poor for reliable remote work, it may be faster to talk the user through simpler steps verbally instead.</p><p>Also avoid making changes the user has not been told about, even small convenience tweaks, since discovering an unexplained change later (a moved icon, an altered setting) undermines trust even if the change was harmless or even helpful. If you notice something unrelated to the ticket that concerns you, such as an out-of-date antivirus or a suspicious program, mention it and either fix it with the user's awareness and consent or note it for a follow-up rather than silently changing it mid-session.</p>"
+            },
+            {
+              "body": "<h3>Closing the Loop After the Session</h3><p>Before ending any remote session, ask the user to independently perform the exact task that originally failed, rather than taking your own successful test as sufficient proof, since the two of you may be testing slightly different things. Summarize in plain language what was wrong and what was done, so the user has a clear, honest account they could repeat to a colleague if asked. Update the ticket immediately while the details are fresh, including what remote tool was used, what was changed, and confirmation that the user verified the fix, and set the correct status depending on whether follow-up is still needed. A remote session that ends without this closing step often leaves a ticket in an ambiguous state and the user unsure whether the issue is genuinely resolved.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Remote Support and Communication Check",
+            "description": "Test your understanding of remote support tools, security, and communicating with non-technical users.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "true_false",
+                "prompt": "It is safe to accept a remote support connection from someone who unexpectedly calls claiming to be IT support, as long as they sound convincing.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why is it important to narrate what you are doing during a remote support session?",
+                "points": 1,
+                "options": [
+                  { "text": "It keeps the user informed and reduces the unsettling feeling of watching an unexplained cursor move on their own screen", "is_correct": true },
+                  { "text": "It is required by law in every country", "is_correct": false },
+                  { "text": "It has no real benefit and only slows down the technician", "is_correct": false },
+                  { "text": "It replaces the need to actually fix the problem", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are good practices for closing out a remote support session? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Ask the user to independently test the exact task that originally failed", "is_correct": true },
+                  { "text": "Summarize in plain language what was wrong and what was done", "is_correct": true },
+                  { "text": "Update the ticket with details while they are still fresh", "is_correct": true },
+                  { "text": "End the session immediately after your own test succeeds, without asking the user to check", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A user is visibly frustrated on a call because a recurring issue has now happened twice in one week. What is the best first response?",
+                "points": 1,
+                "options": [
+                  { "text": "Acknowledge the frustration directly, then move into a clear, concrete plan of action", "is_correct": true },
+                  { "text": "Interrupt to explain the technical root cause immediately, before hearing them out", "is_correct": false },
+                  { "text": "Tell them their frustration is not warranted", "is_correct": false },
+                  { "text": "End the call and ask them to submit a new ticket instead", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Making small, unexplained changes on a user's computer during a remote session (even helpful ones) can undermine trust if discovered later.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 5: Backups, Security Hygiene, and Asset Management",
+      "description": "Understand backup strategy and disaster recovery, practice basic security hygiene, and learn to track IT assets across their lifecycle.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "Backup Strategies and Disaster Recovery Basics",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Backups Are Non-Negotiable</h2><p>Every piece of digital data will eventually be threatened by something: hardware failure, accidental deletion, ransomware, theft, or a simple mistake like overwriting an important file. A backup is a separate, recoverable copy of data that lets you restore it after any of these events. Support technicians are frequently the first people a panicked user calls when a file, folder, or entire laptop appears to be gone, and the very first question you should ask yourself is always: is there a backup we can restore from?</p><p>Backups are not just a technical safety net; they directly protect the business's ability to keep operating. A company that loses a week of financial records to a failed hard drive with no backup may face real, lasting damage, while the same failure with a solid backup in place becomes a minor, routine inconvenience resolved within hours. As IT support, part of your job is making sure backups actually exist, actually run on schedule, and, critically, actually work when someone needs to restore from them, which is a distinct concern from simply having a backup process configured somewhere.</p>"
+            },
+            {
+              "body": "<h2>The 3-2-1 Backup Rule</h2><p>A widely used guideline for reliable backups is the <strong>3-2-1 rule</strong>: keep at least <strong>3</strong> copies of important data (the original plus two backups), store them on <strong>2</strong> different types of media or storage systems (for example, a local backup drive and a cloud backup service, rather than two copies on the same physical disk), and keep <strong>1</strong> copy offsite or in a separate location, so that a single disaster, such as a fire, flood, or theft at one site, cannot destroy every copy at once.</p><p>In a business setting this often translates to a combination of local backups (fast to restore from, useful for everyday accidental deletions) and cloud or offsite backups (slower to restore, but protected from anything that physically happens to the office itself). Ransomware attacks in particular have made offsite, and ideally offline or immutable, backups essential, since some ransomware is specifically designed to seek out and encrypt or delete connected backup drives along with the original files, defeating a backup strategy that only exists on a drive permanently plugged into the same network.</p>"
+            },
+            {
+              "body": "<h3>Testing Restores and Documenting Recovery Plans</h3><p>A backup that has never been tested is, in an important sense, not a proven backup at all, only a hopeful assumption. Regularly test restoring sample files or, ideally, a full test restore of a system, to confirm the backup is actually complete and usable, not silently failing or missing data due to a misconfiguration nobody noticed. Many organizations discover during an actual emergency, the worst possible moment, that a backup job had been quietly failing for months.</p><p>A written disaster recovery plan documents exactly what to do when data loss occurs: what to back up, how often, where copies live, who has restore access, and step-by-step restoration instructions for common scenarios. As a support technician, even if you do not own this plan, you should know where it lives and be familiar with the restoration steps relevant to your daily work, since during an actual incident is not the time to be reading documentation for the first time.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Basic Security Hygiene: Antivirus, Phishing, and Updates",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Endpoint Protection Basics</h2><p>Antivirus and endpoint protection software monitors a device for known malicious files and suspicious behavior, blocking or quarantining threats before they can cause damage. Modern endpoint protection goes beyond simple virus signature matching, using behavioral analysis to catch new or previously unseen threats based on how they act rather than only what they look like. Windows includes a capable built-in option, Microsoft Defender, which is enabled by default and provides solid baseline protection, though many businesses layer additional centrally managed endpoint protection tools on top for greater visibility and control across the whole fleet of devices.</p><p>As a support technician, part of your routine responsibility is confirming endpoint protection is installed, active, and receiving regular definition updates on every machine you manage, and investigating immediately if a device shows protection disabled or out of date, since that is often either a misconfiguration or, occasionally, a sign malware has deliberately disabled protection to operate undetected. Never permanently disable antivirus to \"fix\" a problem without a very clear, temporary, well-understood reason, and always re-enable it as soon as that specific task is complete.</p>"
+            },
+            {
+              "body": "<h2>Recognizing and Reporting Phishing</h2><p>Phishing, fraudulent messages designed to trick someone into revealing credentials, running malware, or transferring money, remains one of the most common ways organizations get compromised, precisely because it targets people rather than technical defenses. Common warning signs include a sense of urgency or threat (\"your account will be closed within 24 hours\"), requests for credentials or payment through an unusual channel, sender addresses that look almost, but not quite, correct, and links that, when hovered over, reveal a destination that does not match the text displayed.</p><p>As IT support, you play two roles here: helping users recognize phishing before they act on it, and handling reports quickly and correctly when someone does click something suspicious or falls for a scam. If a user reports having clicked a suspicious link or entered credentials on a fake page, treat it urgently: reset the affected password immediately, check for signs of compromise such as unexpected mail rules or login activity, and escalate according to your organization's incident response process, rather than treating it as a routine, low-priority ticket. Speed matters far more here than in almost any other type of ticket.</p>"
+            },
+            {
+              "body": "<h3>Password Hygiene and MFA</h3><p>Weak or reused passwords remain one of the most common root causes behind account compromises. As a support technician, you can reinforce good habits when opportunities arise: encourage long, unique passwords or passphrases rather than short, complex-looking ones that get reused everywhere, and support the use of a password manager where the organization allows one, since remembering dozens of genuinely unique passwords without help is unrealistic for most people. Multi-factor authentication (MFA), which requires a second proof of identity beyond just a password, dramatically reduces the impact of a stolen password, since a stolen password alone is no longer enough to log in. Helping users set up MFA correctly, and helping them understand why the extra step matters, is one of the highest-value, lowest-effort security improvements you can make as a support technician.</p>"
+            }
+          ]
+        },
+        {
+          "title": "IT Asset Management and Inventory",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Track Assets?</h2><p>IT assets are every piece of hardware and software a business owns or licenses: laptops, monitors, phones, printers, network equipment, and software licenses. Without a clear inventory, it becomes impossible to answer basic but important questions: how many laptops does the company own, which ones are due for replacement, who currently has which device, and are we paying for more software licenses than we actually use. Asset management is the discipline of tracking all of this consistently, and it directly supports good IT support, since knowing exactly which model of laptop a user has, and its full history, speeds up troubleshooting enormously compared to starting from zero every single ticket.</p><p>Good asset tracking also has direct financial and security benefits. It prevents paying for unused software licenses, helps plan hardware replacement budgets before machines fail unexpectedly, and, critically, helps identify every device that needs a security patch, a software update, or a policy applied, since you cannot secure or maintain a device you do not know exists.</p>"
+            },
+            {
+              "body": "<h2>What to Record for Each Asset</h2><p>A useful asset record typically includes: a unique asset tag or serial number, the make and model, purchase date and cost (for depreciation and budgeting), the current assigned user and location, warranty expiration date, and a running history of any repairs, upgrades, or incidents involving that specific device. For software, records typically track the license type, number of seats purchased versus in use, renewal or expiration dates, and which devices or users currently hold an active license.</p><p>Many organizations use dedicated asset management software that can automatically discover devices on the network and pull in details like installed software and hardware specifications, reducing the amount of manual data entry required. Smaller organizations sometimes manage this with a well-structured spreadsheet, which is entirely workable at a small scale as long as it is actually kept up to date consistently, since an asset inventory that is out of date within a few months provides false confidence and is arguably worse than having no formal inventory at all.</p>"
+            },
+            {
+              "body": "<h3>Lifecycle Management: Onboarding to Retirement</h3><p>Every asset moves through a lifecycle: procurement (purchasing decision, often influenced by IT recommendations on suitable specifications), deployment (setting the device up, installing standard software, and assigning it to a user, often called onboarding), active use (ongoing support, updates, and periodic health checks), and eventually retirement, when a device is decommissioned, its data securely wiped following your organization's data destruction policy, and the physical hardware disposed of or recycled responsibly. Employee offboarding is a particularly important moment in this lifecycle from a support perspective: when someone leaves the company, their device needs to be recovered, wiped, and reassigned, and, just as importantly, their accounts need to be disabled promptly so that a departed employee cannot retain access to company systems and data after their last day.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Backups, Security, and Asset Management Check",
+            "description": "Test your understanding of backup strategy, security hygiene, and IT asset lifecycle management.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "According to the 3-2-1 backup rule, how many total copies of important data should you keep?",
+                "points": 1,
+                "options": [
+                  { "text": "3 copies, on 2 different types of media, with 1 copy offsite", "is_correct": true },
+                  { "text": "1 copy, backed up once a year", "is_correct": false },
+                  { "text": "2 copies, both stored on the same external drive", "is_correct": false },
+                  { "text": "3 copies, all stored in the same office", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A backup that has never been tested with an actual restore should be considered fully reliable.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A user reports they clicked a link in a suspicious email and entered their password on the resulting page. What should you do first?",
+                "points": 1,
+                "options": [
+                  { "text": "Treat it urgently: reset the affected password immediately and check for signs of compromise", "is_correct": true },
+                  { "text": "Log it as a low-priority ticket to review next week", "is_correct": false },
+                  { "text": "Tell the user to ignore it since one click rarely matters", "is_correct": false },
+                  { "text": "Ask the user to click the link again to confirm what it does", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are common warning signs of a phishing email? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "A false sense of urgency, such as a threat to close an account within 24 hours", "is_correct": true },
+                  { "text": "A sender address that looks almost, but not quite, correct", "is_correct": true },
+                  { "text": "A link that, when hovered over, points somewhere different from the displayed text", "is_correct": true },
+                  { "text": "An email from a coworker you have exchanged messages with for years using their normal signature", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Why does disabling a departed employee's account promptly matter as part of asset and offboarding management?",
+                "points": 1,
+                "options": [
+                  { "text": "It prevents a former employee from retaining access to company systems and data after their last day", "is_correct": true },
+                  { "text": "It has no security relevance, only a cosmetic one", "is_correct": false },
+                  { "text": "It is only necessary for employees who were fired, not those who resign", "is_correct": false },
+                  { "text": "It automatically wipes all company backups", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Multi-factor authentication (MFA) reduces the impact of a stolen password because a password alone is no longer enough to log in.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 6: Professional Communication and the Simulated Helpdesk",
+      "description": "Sharpen professional communication and customer service, then bring every skill from the course together by running a simulated helpdesk end to end.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Professional Communication and Customer Service Excellence",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>The Fundamentals of Great Customer Service in IT</h2><p>Every user you support is, in effect, a customer of the IT department, even though they are colleagues rather than paying clients in the traditional sense. Great IT customer service rests on a few consistent habits: responding promptly, even if only to acknowledge a request and set expectations on timing; being honest about what you do and do not know, rather than guessing confidently and being wrong; following through on commitments, such as promised callback times or updates; and treating every interaction, no matter how small the technical problem, as an opportunity to build trust in the IT department as a whole.</p><p>Trust compounds over time. A user who has repeatedly had good experiences with support will give you the benefit of the doubt during a difficult incident, cooperate more readily with security requirements, and describe problems more clearly because they are not anxious about being judged. A user who has had consistently poor experiences will delay reporting problems, work around IT rather than with it, and describe issues defensively, all of which make your job measurably harder. Customer service is not a soft add-on to technical support; it is a direct multiplier on how effective your technical work can actually be.</p>"
+            },
+            {
+              "body": "<h2>Written Communication: Emails and Ticket Updates</h2><p>A large share of IT support communication happens in writing, through ticket updates and emails, where tone is easy to misjudge and there is no facial expression or vocal warmth to soften a blunt message. Keep written updates clear and structured: state the current status plainly, explain what has been done or found so far in plain language, and state clearly what happens next and by when. Avoid terse one-line responses like \"fixed\" or \"working on it\" with no further detail, which can come across as dismissive even when that is not the intent.</p><p>When delivering bad news in writing, such as a longer-than-hoped timeline or a limitation that cannot be fixed, be direct and honest rather than vague, but pair the honesty with a clear next step or alternative wherever possible (\"this part isn't fixable until the vendor releases a patch next month, but here's a workaround you can use in the meantime\"). Proofread before sending, particularly for tone; a message that reads as neutral to the person who wrote it can easily read as curt or annoyed to someone already frustrated by a broken computer.</p>"
+            },
+            {
+              "body": "<h3>Handling Complaints and Difficult Conversations</h3><p>When a user complains, whether about a slow response, a repeated problem, or a technician's own behavior, resist becoming defensive, even if the complaint feels unfair in the moment. Listen fully, acknowledge the specific concern rather than a vague, generic apology, and focus the conversation on what will be done differently going forward. If a complaint involves something genuinely outside your control, such as a budget decision or a vendor delay, be honest about that boundary rather than making excuses, while still taking ownership of the parts that are within your control, such as communication and follow-up. Difficult conversations handled well, with genuine accountability and a clear path forward, frequently strengthen a working relationship rather than damaging it, while the same conversations handled poorly, with defensiveness or deflection, can cause lasting damage to how a user perceives IT support as a whole.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Running the Simulated Helpdesk: Putting It All Together",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Bringing the Pieces Together</h2><p>Over the past six weeks you have learned each piece of the job individually: logging and prioritizing tickets, troubleshooting Windows and software systematically, managing accounts and printers, supporting users remotely, protecting data and systems, and communicating professionally under pressure. Real IT support work rarely presents these skills one at a time in a clean, isolated way; a single busy morning typically requires all of them simultaneously, in whatever order tickets happen to arrive. This lesson, and the simulated helpdesk assignment that follows it, is designed to give you practice doing exactly that: working a realistic queue of varied tickets the way you would on an actual job.</p><p>The goal is not to memorize a single script for a single type of problem, but to practice the full loop, receive a request, triage it correctly, apply the right troubleshooting method, communicate clearly throughout, document what you did, and know when and how to escalate, across a batch of tickets that differ wildly in urgency, technical area, and the kind of person reporting them. This is exactly the muscle that gets built on the job in the first few months of any real support role, and building it here, in a lower-stakes setting, gives you a genuine head start.</p>"
+            },
+            {
+              "body": "<h2>A Day in the Life Walkthrough</h2><p>Picture a realistic morning. At 9:02am, a P1 ticket arrives: the shared file server is unreachable for the entire finance team, right before a reporting deadline. You drop everything else, verify the outage, and either resolve it directly or escalate immediately with a clear note, while sending a brief, honest status update to those affected. At 9:20am, a routine password reset ticket comes in; you verify identity properly despite the pressure of the ongoing outage, and handle it correctly rather than cutting corners because you are busy. At 9:45am, a user emails, clearly frustrated, about a printer issue that has now happened three times this month; you acknowledge the frustration, check the ticket history to see if there is a documented pattern from previous instances, and troubleshoot with that history in mind rather than starting from zero.</p><p>At 10:15am, a lower-priority software request arrives, which you correctly triage as P4 and schedule appropriately rather than either ignoring it entirely or dropping everything else to handle it immediately. By late morning, the file server issue is resolved, documented, and closed with the finance team notified, the password reset is long closed, the printer issue is escalated with full history attached for a technician who can investigate a possible hardware fault, and the software request sits correctly queued for when time allows. This kind of triage discipline, applied consistently, is what separates a genuinely well-run helpdesk from constant, reactive firefighting.</p>"
+            },
+            {
+              "body": "<h3>Tips for the Capstone Assignment</h3><p>As you work through the simulated helpdesk assignment for this course, resist the urge to work tickets strictly in the order they are listed; instead, actually triage the full batch first, exactly as you learned in Week 1, before starting on any of them. Write real ticket notes for each one, as if a colleague genuinely needs to understand what happened from your notes alone. Where a ticket calls for escalation rather than a full fix, write the escalation note itself rather than skipping that step, since writing a clear escalation is very much part of the skill being assessed. Finally, be consistent in the persona you show throughout: professional, clear, and calm, exactly as you would want to be treated if you were the one submitting the ticket.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Career Paths: IT Support Officer to Small Business IT Manager",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Career Ladder in IT Support</h2><p>IT support is one of the most accessible entry points into a technology career, and the skills in this course form the foundation for several possible paths. Many people start as a <strong>Tier 1 / Helpdesk Support</strong> technician, handling the volume of common tickets covered throughout this course, before progressing to <strong>Tier 2 / Desktop Support</strong> or <strong>Systems Administrator</strong> roles, which involve deeper technical work such as server management, network configuration, and Active Directory administration. From there, paths branch further into specializations like network engineering, cybersecurity, cloud administration, or systems architecture, or into IT management roles overseeing a support team rather than working tickets directly.</p><p>What makes IT support such a strong starting point is the sheer breadth of exposure it gives you, in a short amount of time, to how an entire organization's technology actually works in practice, from the network, to individual applications, to how real people actually use (and struggle with) all of it day to day. That breadth of practical, hands-on exposure is genuinely difficult to get any other way, and it is why so many senior technical people, even in specialized roles today, started out exactly where you are now.</p>"
+            },
+            {
+              "body": "<h2>Running IT for a Small Business</h2><p>Many graduates of a course like this one end up as the sole IT person, or one of a very small team, at a small or growing business, sometimes called an \"IT Generalist\" or simply \"the IT person.\" In that setting, every skill from this course is applied constantly and without the luxury of narrow specialization: you are the helpdesk, the Windows troubleshooter, the account administrator, the remote support technician, the person who checks the backups actually work, and the person users go to when they simply do not know who else to ask. This role also typically involves vendor management (choosing and working with outside providers for things like internet service, specialized software, or hardware), basic budgeting for equipment and licenses, and making pragmatic calls about which security or infrastructure investments actually matter most for a smaller organization's size and risk level.</p><p>This generalist path suits people who enjoy variety and direct ownership over an entire small environment, rather than a narrow slice of a much larger one. It is also an excellent training ground for later moving into IT management at a larger organization, since very few other roles expose you this directly and this early to the full breadth of what running an IT function actually involves.</p>"
+            },
+            {
+              "body": "<h3>Certifications and Continued Learning</h3><p>While this course gives you a genuinely solid practical foundation, formal certifications can help validate your skills to employers, especially early in a career when you do not yet have a long work history to point to. Widely recognized entry-level options include CompTIA A+ (covering hardware, software, and troubleshooting fundamentals very close to this course's content), CompTIA Network+ (networking fundamentals), and, for those specifically drawn toward Microsoft environments, Microsoft's own certification paths covering Windows, Microsoft 365, and Azure administration. Beyond formal certifications, the single best way to keep growing is simply staying curious on the job: reading documentation for tools you use regularly, asking senior colleagues how they approach unfamiliar problems, and treating every difficult ticket as a small, ongoing education rather than only an obligation to close it quickly.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Professional Communication and Simulated Helpdesk Check",
+            "description": "Test your understanding of professional communication, customer service, and applying the full helpdesk workflow together.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why does customer service quality directly affect how effective IT support's technical work can be?",
+                "points": 1,
+                "options": [
+                  { "text": "Users who trust IT report problems sooner and describe them more clearly, making troubleshooting easier", "is_correct": true },
+                  { "text": "Customer service has no real impact on technical outcomes", "is_correct": false },
+                  { "text": "It only matters for external, paying customers, not colleagues", "is_correct": false },
+                  { "text": "It replaces the need for troubleshooting skill entirely", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "When working a batch of helpdesk tickets, it is best practice to triage the full batch before starting work, rather than simply working them in the order they arrived.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are recommended practices when delivering bad news to a user in writing? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Be direct and honest about the limitation or delay", "is_correct": true },
+                  { "text": "Pair the bad news with a clear next step or workaround where possible", "is_correct": true },
+                  { "text": "Proofread the message for tone before sending", "is_correct": true },
+                  { "text": "Keep the message vague so the user does not notice the delay", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which entry-level certification most closely covers hardware, software, and troubleshooting fundamentals similar to this course?",
+                "points": 1,
+                "options": [
+                  { "text": "CompTIA A+", "is_correct": true },
+                  { "text": "A university-only computer science degree", "is_correct": false },
+                  { "text": "A driving license", "is_correct": false },
+                  { "text": "There is no such certification available", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A sole IT generalist at a small business typically only ever needs one narrow specialization, unlike a helpdesk technician at a larger company.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Simulated Helpdesk: Ticket Triage and Resolution",
+      "description": "Apply the full helpdesk workflow to a realistic batch of sample support tickets, exactly as you would on a real job. You will triage, prioritize, troubleshoot, document, and where appropriate escalate a set of varied requests.",
+      "instructions": "You will be given (or should create for yourself, based on the examples in this course) a set of 8 to 10 realistic sample helpdesk tickets covering a mix of categories: at least one critical outage affecting multiple users, at least one account or password issue, at least one printer or peripheral issue, at least one email issue, and at least one low-priority request. For each ticket: 1) Assign a priority level (P1-P4) with a one-sentence justification. 2) Write out the troubleshooting steps you would take, in order, following the identify, gather information, hypothesize, test, verify method taught in Week 2. 3) Write the ticket resolution note exactly as you would enter it into a real ticketing system, including what was found and what was done. 4) For any ticket that genuinely requires escalation rather than a full resolution, write a proper escalation note following the structure taught in Week 1. Submit your completed set of ticket write-ups as your project.",
+      "requirements": "Every ticket has an assigned priority level with a justification\nTroubleshooting steps are written out following the identify-gather-hypothesize-test-verify method\nEach ticket includes a clear, professional resolution note or escalation note\nAt least one P1/critical ticket is handled with appropriate urgency\nAt least one ticket demonstrates proper identity verification before an account action\nWriting is clear, professional, and free of unexplained jargon\nAt least one ticket includes a documented decision to escalate, with a proper escalation note",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 180
+    },
+    {
+      "kind": "project",
+      "title": "Documented Troubleshooting Portfolio",
+      "description": "Build a portfolio of three real or realistic troubleshooting cases, written up to a professional standard, that you can show to a future employer as evidence of your practical problem-solving ability.",
+      "instructions": "Choose three technical problems you have personally solved, or realistically could solve, drawing on the topics covered across this course (for example: a slow computer, a failed Windows Update, a printer that will not connect, an Outlook profile issue, or a suspected phishing incident). For each of the three cases, write a structured case study covering: 1) The initial symptom, described exactly as a user would report it. 2) The information you gathered and why. 3) Your hypothesis and the reasoning behind it. 4) The steps you took to test and resolve the issue, including any dead ends and what you learned from them. 5) How you verified the fix actually worked. 6) A short knowledge-base-style summary of the fix that a colleague could use if they hit the same issue in the future. Compile all three into a single portfolio document.",
+      "requirements": "Portfolio contains exactly three distinct, realistic troubleshooting cases\nEach case follows the identify-gather-hypothesize-test-verify structure taught in this course\nEach case includes a short, reusable knowledge-base-style summary\nAt least one case involves a genuine dead end or incorrect first hypothesis, showing realistic problem-solving rather than a perfect first guess\nWriting is clear enough that another technician could follow the same steps\nNo unexplained technical jargon without a plain-language definition",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 150
+    }
+  ]
+}

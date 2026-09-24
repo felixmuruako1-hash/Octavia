@@ -23,3 +23,16 @@ Schedule::command('subscriptions:expire-stale')
     ->dailyAt('00:20')
     ->onOneServer()
     ->withoutOverlapping();
+
+// A live class is worth a reminder close to when it actually starts, not a
+// daily digest — checked often enough that "starting within the hour"
+// reliably catches every session once before it begins.
+Schedule::command('cohorts:send-session-reminders')
+    ->everyFifteenMinutes()
+    ->onOneServer()
+    ->withoutOverlapping();
+
+Schedule::command('cohorts:send-trial-ending-reminders')
+    ->dailyAt('09:00')
+    ->onOneServer()
+    ->withoutOverlapping();

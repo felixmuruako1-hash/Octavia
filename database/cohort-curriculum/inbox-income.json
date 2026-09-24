@@ -1,0 +1,830 @@
+{
+    "course": {
+        "title": "Inbox Income: Email Marketing That Converts",
+        "subtitle": "Build an ethical email list, write copy people actually open, and automate the sequences that turn subscribers into buyers",
+        "description": "A hands-on, 6-week email marketing program for complete beginners. You'll learn why a well-built email list consistently outperforms social media for sales and loyalty, how to grow that list the right way — with consent, not purchased contacts — and how to write subject lines, emails, and automated sequences that get opened and acted on. By the end, you'll have built a real lead-capture page and a full automated email sequence, and you'll know how to read your own performance data and package these skills as a service for paying clients.",
+        "category": "Cohort Programs",
+        "level": "beginner",
+        "status": "published",
+        "is_free": false,
+        "price_cents": 0,
+        "currency": "NGN",
+        "excluded_from_subscription": true,
+        "is_cohort_exclusive": true,
+        "estimated_minutes": 381,
+        "tags": ["email-marketing", "digital-marketing", "copywriting", "automation", "cohort"],
+        "prerequisites": []
+    },
+    "modules": [
+        {
+            "title": "Why Email Wins & Building Your List the Right Way",
+            "description": "Understand why email is the highest-leverage channel a business can own, and learn the consent-based rules for growing a list that converts instead of one that gets you flagged as spam.",
+            "order": 1,
+            "unlock_week": 1,
+            "lessons": [
+                {
+                    "title": "Why Email Still Wins: The Case for Owning Your Audience",
+                    "type": "text",
+                    "is_preview": true,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Channel Everyone Underestimates</h2><p>If you asked ten people to name the most exciting marketing channel, almost none of them would say email. It doesn't have the glamour of a viral video or the flash of a trending post. Yet independent studies from organizations like the Data & Marketing Association and Litmus have repeatedly put email's average return somewhere between $36 and $42 for every $1 spent — a figure that consistently outperforms paid social, display advertising, and often even search, across almost every industry measured. The reason is structural, not magical: email is the one channel you actually own. A social media following can vanish overnight if an account is suspended, a platform can quietly change its algorithm so your posts reach a fraction of the people who chose to follow you, and advertising costs on every paid channel keep climbing. Your email list, by contrast, is a direct line to a real person's most personal, most-checked piece of digital real estate — their inbox. No algorithm decides whether your message is seen; when you hit send, it lands, and the subscriber decides what happens next.</p><p>This isn't an argument that email replaces every other channel — it's an argument that email should sit at the center of your marketing, with social media, content, and ads all feeding people into it. A post can go viral today and be forgotten tomorrow. An email list, built and nurtured with care, compounds in value for years, because every new subscriber becomes someone you can reach again and again without paying a platform for the privilege. That is the mindset behind this entire course: build the one marketing asset you truly control, and use everything else to grow it.</p>"
+                        },
+                        {
+                            "body": "<h3>Email vs. Social Media, Side by Side</h3><ul><li><strong>Ownership</strong> — your list is yours, exportable, and portable between tools; a following belongs to the platform hosting it.</li><li><strong>Reach</strong> — an email to an engaged list typically reaches most of its recipients' inboxes; an organic post often reaches only a small percentage of followers before a platform limits its spread.</li><li><strong>Intent</strong> — someone who typed their email address into your form has made an active, specific decision to hear from you; a follow is often a much lower-commitment click.</li><li><strong>Longevity</strong> — a well-timed automated email sequence keeps working for new subscribers months or years after you build it; a single post's lifespan is usually measured in hours.</li><li><strong>Data</strong> — email gives you precise, first-party data on who opened, clicked, and bought; social platforms give you aggregated numbers you don't fully control or own.</li></ul><p>None of this means abandon social media — it means treat it as a discovery channel that feeds your list, not as the place where the relationship lives.</p>"
+                        },
+                        {
+                            "body": "<h3>Who This Course Is For, and What You'll Build</h3><p>This course assumes no prior marketing experience. Over six weeks, you'll move from first principles (why email works, how to grow a list ethically) into real, buildable skills: writing subject lines and copy that get read, building automated sequences that sell while you sleep, segmenting and testing your way to better results, and using AI as a drafting partner without losing your own voice. Along the way you will build two real deliverables you can point to: a working lead-capture page designed to convert visitors into subscribers, and a full automated email sequence ready to send. By the final week, you'll have everything you need to run email marketing for a business of your own or offer it as a paid service to others.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Anatomy of a High-Converting Email List",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>It's Not About List Size</h2><p>New email marketers almost always fixate on one number: how many subscribers they have. This is the wrong number to obsess over. A list of 500 people who genuinely asked to hear from you, open your emails, and trust your recommendations will out-earn a list of 50,000 people who signed up half-heartedly for a discount code and never engage again. Email service providers increasingly price their plans and judge your sender reputation based on engagement, not raw list size, which means a bloated, disengaged list can actually cost you money and hurt your deliverability — the industry term for whether your emails land in the inbox at all, rather than the spam folder. A smaller, engaged list is not a consolation prize for not having a bigger one; it is the actual goal.</p><p>This reframes how you should think about every list-building decision in this course: the question is never simply \"how do I get more email addresses,\" it's \"how do I attract the right people, and keep them engaged once they've joined.\" That means being deliberate about who you invite onto the list (people genuinely interested in what you offer), honest about what they'll get (so expectations match reality from the first email), and consistent about delivering value quickly, so subscribers have a reason to open the next email you send.</p>"
+                        },
+                        {
+                            "body": "<h3>The Subscriber Journey</h3><p>Every subscriber moves, or fails to move, through a predictable journey: <strong>Cold lead</strong> (just signed up, curious but unproven) → <strong>Engaged reader</strong> (opens and clicks regularly, starting to trust your voice) → <strong>Customer</strong> (has made at least one purchase or taken the action you're driving toward) → <strong>Repeat buyer or advocate</strong> (buys again, refers others, replies to your emails). Most of the strategy in this course — welcome sequences, segmentation, nurture flows — exists to move people deliberately through these stages rather than leaving it to chance. A subscriber who never hears from you after signing up simply stalls at \"cold lead\" and quietly disengages; one who receives a thoughtful, value-first sequence in their first week is far more likely to become an engaged reader within days.</p>"
+                        },
+                        {
+                            "body": "<h3>Metrics That Matter From Day One</h3><p>Even before you send your first campaign, track list health rather than just list size: your <em>signup-to-confirmed-subscriber rate</em> (how many people who start signing up actually confirm), your <em>early engagement rate</em> (do new subscribers open your welcome emails), and your <em>unsubscribe and complaint rate</em> (a signal that expectations and delivery don't match). We'll go much deeper on open rates, click rates, and conversion data in Module 5 — for now, the habit to build is simple: check your numbers weekly, and treat every metric as a question about your subscribers' experience, not just a scoreboard.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Consent, Compliance, and Ethics: Building a List the Right Way",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why Consent Is Non-Negotiable</h2><p>Permission-based marketing means exactly what it sounds like: you only email people who have clearly, affirmatively agreed to hear from you. This rules out buying, renting, or scraping email lists — practices that feel like a shortcut but reliably backfire. Purchased lists are full of people who never asked to hear from you, which produces high spam complaint rates, high bounce rates from outdated or fake addresses, and damage to your sender reputation that can get your domain blacklisted by major inbox providers, hurting deliverability for every future email you send, even to people who did opt in. Beyond the practical damage, it is simply a breach of trust: nobody enjoys being emailed by a stranger who somehow has their address, and the entire premise of email marketing's advantage over social media — that people chose this relationship — collapses the moment consent is faked or skipped.</p><p>The good news is that ethical list building isn't just the right thing to do; it's also the more profitable strategy. A list built on genuine consent starts warmer, opens more, clicks more, and converts more, because every person on it made an active choice to be there. Every technique in this course — lead magnets, opt-in forms, welcome sequences — is designed to earn that consent honestly, by offering real value in exchange for permission to follow up.</p>"
+                        },
+                        {
+                            "body": "<h3>The Legal Landscape You Should Know</h3><p>You don't need to be a lawyer to market ethically, but you should know the shape of the rules that govern this space, since they all point toward the same core practices. Nigeria's data protection framework (built around the Nigeria Data Protection Act and its predecessor regulation, the NDPR) requires clear notice and lawful basis — typically consent — before collecting and using someone's personal data, including their email address, for marketing. The EU's GDPR sets a similarly strict consent standard for anyone emailing subscribers in the EU, requiring an unambiguous, informed opt-in rather than a pre-ticked box or buried assumption. The US CAN-SPAM Act takes a slightly different approach — it doesn't require opt-in consent before the first email, but it does require honest \"From\" and subject line information, a physical postal address in every email, and a working, honored unsubscribe mechanism. If your list may include subscribers from multiple regions, the safest and simplest approach is to meet the strictest common standard: get clear opt-in consent, identify yourself honestly, and make unsubscribing effortless, every time.</p>"
+                        },
+                        {
+                            "body": "<h3>Best Practices for Ethical List Building</h3><ul><li><strong>Use double opt-in where possible</strong> — after someone submits their email, send a confirmation email they must click to finalize their subscription. This filters out mistyped addresses and bots, and proves genuine intent.</li><li><strong>Make the value exchange honest</strong> — describe your lead magnet and what subscribers will receive accurately; never promise one thing to get the signup and deliver another.</li><li><strong>Never buy, rent, or scrape lists</strong> — every address on your list should have arrived through a real opt-in action taken by that person.</li><li><strong>Make unsubscribing effortless</strong> — a visible link in every email, honored immediately, not after a delay or extra hoops.</li><li><strong>Identify yourself clearly</strong> — a recognizable sender name and a real way to contact you build trust and keep you compliant.</li></ul><p>Treat these not as a compliance checklist to survive but as the foundation your entire sender reputation and subscriber trust are built on.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Module 1 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Module 1 Check",
+                        "description": "A short check on why email marketing works and the fundamentals of consent-based, ethical list building.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which of the following best explains why email marketing tends to outperform organic social media for driving sales?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "You own the list directly, rather than renting reach on a platform whose algorithm controls what people see", "is_correct": true },
+                                    { "text": "Email software is completely free to use no matter how large your list grows", "is_correct": false },
+                                    { "text": "Social media platforms do not allow businesses to post promotional content", "is_correct": false },
+                                    { "text": "Email does not require the recipient's consent to receive messages", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "It is acceptable to purchase an email list from a third-party vendor, as long as you clearly disclose in the email that the list was purchased.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of the following are genuine best practices for ethical, consent-based list building?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Using double opt-in so subscribers confirm their intent to join", "is_correct": true },
+                                    { "text": "Making the unsubscribe link visible and honoring requests immediately", "is_correct": true },
+                                    { "text": "Buying a targeted list of email addresses to grow faster", "is_correct": false },
+                                    { "text": "Describing your lead magnet honestly and delivering exactly what was promised", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What does \"double opt-in\" refer to?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Sending every email twice to make sure it is seen", "is_correct": false },
+                                    { "text": "Requiring a subscriber to click a confirmation link after submitting their email to finalize the signup", "is_correct": true },
+                                    { "text": "Asking a subscriber for two different email addresses", "is_correct": false },
+                                    { "text": "Charging subscribers twice for a paid newsletter", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which best reflects the health of an email list, beyond its raw subscriber count?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "The total number of email addresses ever collected, including unengaged and bounced ones", "is_correct": false },
+                                    { "text": "How consistently subscribers open, click, and engage, alongside low unsubscribe and complaint rates", "is_correct": true },
+                                    { "text": "How many social media followers the business also has", "is_correct": false },
+                                    { "text": "Whether the list was built in under one week", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Lead Magnets, Signup Forms & Your Lead-Capture Page",
+            "description": "Design an irresistible lead magnet, place opt-in forms where they actually convert, and build a lead-capture page that turns visitors into subscribers.",
+            "order": 2,
+            "unlock_week": 2,
+            "lessons": [
+                {
+                    "title": "Lead Magnets That Actually Get Downloaded",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>What Makes a Lead Magnet Irresistible</h2><p>A lead magnet is the piece of value you offer in exchange for an email address — a checklist, template, guide, discount, or mini-course. Most lead magnets fail for one of two reasons: they're too broad to feel valuable to any specific person, or they promise something the visitor doesn't actually want badly enough to trade their email for it. A strong lead magnet is narrow, specific, and delivers a quick, tangible win rather than a vague promise of future value. \"10 Tips for Better Marketing\" is forgettable; \"The 5-Minute Subject Line Checklist That Doubled My Open Rate\" is specific enough to feel like a real answer to a real problem. The test to apply to any lead magnet idea: could someone use it and get a concrete result within the next 15 minutes? If not, it's too abstract.</p><p>The best lead magnets are also a natural preview of your paid offer. If you eventually plan to sell an email marketing course or service, a lead magnet like a \"Subject Line Swipe File\" or a \"Welcome Sequence Template\" attracts exactly the people who are likely to want more of what you teach, and it demonstrates your expertise in the process of delivering it — rather than a generic freebie unrelated to what you'll eventually offer.</p>"
+                        },
+                        {
+                            "body": "<h3>Lead Magnet Formats That Convert</h3><ul><li><strong>Checklists</strong> — fast to consume, high completion rate, ideal for process-driven topics.</li><li><strong>Templates</strong> — a fill-in-the-blank email, form, or plan people can use immediately.</li><li><strong>Mini-courses or email challenges</strong> — a short, structured series delivered over a few days, which also doubles as a natural welcome sequence.</li><li><strong>Discount codes</strong> — effective for e-commerce, where the incentive is directly tied to the eventual purchase.</li><li><strong>Quizzes or assessments</strong> — engaging and personalized, though more effort to build well.</li></ul><h3>Matching the Magnet to the Buyer Stage</h3><p>Someone just discovering your business needs a low-commitment, quick-win magnet (a checklist); someone closer to buying responds better to something that removes a specific final hesitation (a discount, a case study, a free consultation). Know which stage your traffic is mostly coming from before choosing a format.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Signup Forms and Opt-In Placement That Converts",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 13,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Form Fields: Less Is More</h2><p>Every additional field on a signup form reduces the number of people who complete it. Unless you have a specific, immediate use for a piece of information — a first name for personalization, or a phone number if you genuinely plan to text — leave it out at the point of signup. An email-only form will almost always outconvert a form that also asks for a name, company, phone number, and job title, because every field is a fresh moment of friction and a fresh reason to abandon the form. You can always ask for more information later, once trust is established, through a follow-up email or a preference center — asking everything upfront is the single most common conversion killer in list building.</p><p>If you do want a first name for personalization (which can meaningfully lift open rates when used well in subject lines and greetings), that is usually the one field worth the small trade-off in completion rate. Beyond that, resist the urge to \"qualify\" leads with extra fields at the top of the funnel; you can segment and qualify later, once someone is already on your list and engaging.</p>"
+                        },
+                        {
+                            "body": "<h3>Where to Place Opt-Ins for Maximum Visibility</h3><p>Don't rely on a single signup form buried in a footer. Effective placements include: a slide-in or exit-intent popup that appears as a visitor is about to leave, an inline \"content upgrade\" offered partway through a blog post or piece of content (directly relevant to what they're already reading), a dedicated bar or banner near the top of a page, and — most importantly for this module — a standalone lead-capture landing page you can link to directly from social media, ads, or a link in your bio. Using multiple placements is not spammy as long as each one is well-timed and easy to dismiss; it simply gives visitors more natural moments to say yes.</p><h3>Writing Microcopy That Reduces Friction</h3><p>The small text around your form matters. Replace a generic button like \"Submit\" with an action- and benefit-oriented label like \"Send Me the Checklist,\" and add one reassuring line beneath the form — \"No spam, unsubscribe anytime\" — which directly addresses the hesitation every visitor has before handing over their email.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Building Your Lead-Capture (Landing) Page",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Anatomy of a High-Converting Landing Page</h2><p>A dedicated lead-capture page exists for one purpose only: to convert a visitor into a subscriber. Unlike a homepage, it should have a single focus, with every element pointing toward the same action. The structure that reliably works: a clear <strong>headline</strong> stating the specific benefit of signing up (not your business name or a clever pun — the actual outcome the visitor gets); a short <strong>subheadline</strong> that adds one layer of specificity or removes a hesitation (who it's for, how long it takes); 3-5 <strong>benefit bullets</strong> describing what's inside the lead magnet in outcome language rather than a dry table of contents; optional but powerful <strong>social proof</strong> (a subscriber count, a short testimonial, or a credibility marker); the <strong>signup form</strong> itself, ideally just an email field and a clear button; and a final reassurance line about privacy and unsubscribing.</p><p>Every element that doesn't serve conversion should be removed from this page specifically — this is one of the few pages on your entire site where you actually want to strip out your normal navigation menu and links to other pages, because every extra link is an exit that isn't the one action you want.</p>"
+                        },
+                        {
+                            "body": "<h3>Design Principles for Landing Pages</h3><p>Keep the page's primary message and form visible without scrolling on both desktop and mobile — most traffic to a lead-capture page linked from social media or ads arrives on a phone, so design and test mobile-first. Use a single, obvious visual path down the page (headline, then supporting proof, then form) rather than competing sections fighting for attention. One strong, relevant image (a mockup of the lead magnet itself is often the highest-converting choice) beats several decorative ones.</p><h3>Writing Your Headline and CTA Copy</h3><p>Your headline should follow a simple, provable formula: <em>[Specific outcome] + [for whom] + [in what timeframe or way]</em> — for example, \"Get 10 Subject Lines That Get Opened, Written for Small Business Owners, in Under 5 Minutes.\" Your call-to-action button copy should restate the benefit, not just describe the mechanical action: \"Send Me the Subject Lines\" outperforms a plain \"Submit\" because it reminds the visitor, at the exact moment of decision, what they're about to receive.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "From Click to Subscriber: Confirmation, Welcome & First Impressions",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 12,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Double Opt-In Confirmation Email</h2><p>The moment someone submits your form is not the finish line — it's the start of the most important first impression you'll ever make with that subscriber. If you're using double opt-in, the confirmation email itself deserves real thought, not just a default system message. State clearly what action is needed (\"Click below to confirm your subscription and get your checklist\"), why it matters (\"this keeps your inbox spam-free and confirms it's really you\"), and make the confirmation button impossible to miss. A confirmation email buried in dull, robotic system language gets ignored far more often than one written in the same warm, human voice you'll use for the rest of your emails.</p>"
+                        },
+                        {
+                            "body": "<h3>Delivering on Your Promise Immediately</h3><p>The very next email — the actual delivery of your lead magnet — should arrive within minutes of confirmation, not hours or days. Any delay between the promise and the delivery erodes trust exactly when it matters most. Make the lead magnet itself easy to access (a clear download link or clean attachment, not a broken redirect), and use this email to briefly restate the value of what they're receiving, so the moment of delivery also reinforces why they signed up.</p><h3>Setting Expectations for What's Next</h3><p>Use this same delivery email, or the one immediately after it, to tell subscribers what to expect going forward: how often you'll email, what kind of content they'll get, and what to do if they want to reach you directly (replying is often the single highest-trust action a new subscriber can take, and inviting it explicitly — \"just hit reply, I read every one\" — pays off across the whole relationship). This sets the tone for the welcome sequence you'll build in Module 4.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Module 2 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Module 2 Check",
+                        "description": "A short check on lead magnets, signup forms, and building a converting lead-capture page.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which lead magnet idea is most likely to convert well, based on being specific and delivering a quick win?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "\"10 Marketing Tips\"", "is_correct": false },
+                                    { "text": "\"The 5-Minute Subject Line Checklist That Doubled My Open Rate\"", "is_correct": true },
+                                    { "text": "\"Everything You Need to Know About Business\"", "is_correct": false },
+                                    { "text": "\"A Free Gift\"", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Adding more fields to a signup form (name, phone, company, job title) generally increases the number of people who complete it.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which elements belong on an effective, high-converting lead-capture landing page?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "A clear headline stating the specific benefit of signing up", "is_correct": true },
+                                    { "text": "A full navigation menu linking to every other page on the site", "is_correct": false },
+                                    { "text": "A short, focused signup form (often just an email field)", "is_correct": true },
+                                    { "text": "3-5 benefit bullets describing what's inside the lead magnet", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Why should a lead-capture page typically remove the site's normal navigation menu?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Navigation menus are technically difficult to build", "is_correct": false },
+                                    { "text": "Every extra link is a potential exit from the one action the page exists to drive", "is_correct": true },
+                                    { "text": "Search engines penalize pages that include navigation", "is_correct": false },
+                                    { "text": "Visitors expect landing pages to look broken", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the primary purpose of the email that follows a double opt-in confirmation?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "To immediately pitch a paid product before delivering anything", "is_correct": false },
+                                    { "text": "To deliver the promised lead magnet quickly and set expectations for what's next", "is_correct": true },
+                                    { "text": "To ask the subscriber for additional personal information", "is_correct": false },
+                                    { "text": "To remove the subscriber from the list if they don't reply", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Writing Subject Lines & Emails That Get Opened and Acted On",
+            "description": "Master the craft of subject lines that earn the open, and email copy that reads naturally, builds trust, and drives a single clear action.",
+            "order": 3,
+            "unlock_week": 3,
+            "lessons": [
+                {
+                    "title": "Subject Lines: The 3-Second Decision",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why the Subject Line Is Half the Job</h2><p>No matter how good your email's content is, none of it matters if the subject line doesn't earn the open. A subscriber scanning a crowded inbox makes a keep-or-skip decision in roughly two to three seconds, based almost entirely on the subject line, the preview text beside it, and the sender name. This means a genuinely great email with a weak subject line will underperform a mediocre email with a compelling one — which is why professional email marketers routinely spend as much time writing and testing subject lines as they spend writing the email body itself.</p><p>A strong subject line does one of a small number of things well: it creates specific curiosity (raising a question the reader wants answered), it states a clear, concrete benefit (telling the reader exactly what's in it for them), or it signals timely relevance (referencing something happening now, or a deadline that's real). What all effective subject lines share is specificity — vague subject lines get skipped because the reader's brain has nothing concrete to latch onto or feel curious about.</p>"
+                        },
+                        {
+                            "body": "<h3>Proven Subject Line Formulas</h3><ul><li><strong>Curiosity gap</strong> — \"The subject line mistake that's quietly killing your open rate\"</li><li><strong>Direct benefit</strong> — \"5 email templates you can send today\"</li><li><strong>Personalization</strong> — including a first name or a detail specific to the recipient's situation, used sparingly so it stays genuine</li><li><strong>Numbers and specificity</strong> — \"3 changes that raised our open rate 12%\" reads as more credible than \"How to improve your open rate\"</li><li><strong>Genuine urgency</strong> — a real deadline or limited availability, never a fake countdown that resets</li></ul><h3>What Kills Open Rates</h3><p>Avoid ALL CAPS and excessive exclamation points, which read as spammy rather than exciting; avoid classic spam-trigger words like \"free money,\" \"act now,\" or \"guarantee\" stacked together, which can also affect spam filtering; and never write a subject line that misrepresents what's actually inside the email — a clickbait open that doesn't deliver damages trust and increases unsubscribes even though it briefly lifts the open rate.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Email Copywriting Fundamentals: Structure, Voice, and the One-CTA Rule",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Structure of a Converting Email</h2><p>Most effective marketing emails follow a simple, repeatable shape: a <strong>hook</strong> in the first line or two that earns the reader's attention and matches or expands on the subject line's promise; a <strong>body</strong> that delivers value, tells a relevant story, or makes a clear case — written the way you'd actually talk to one person, not a crowd; and a single, unmistakable <strong>call to action</strong> that tells the reader exactly what to do next. Readers skim email far more than they read it word for word, so short paragraphs, occasional bold text on key phrases, and generous white space matter more in email than in almost any other writing format. If a paragraph is more than three or four lines on a phone screen, look for a place to break it.</p>"
+                        },
+                        {
+                            "body": "<h3>Finding and Keeping Your Brand Voice</h3><p>Your emails should sound like one consistent person talking directly to one reader — not a company issuing a press release. Write in first person (\"I\" rather than \"we,\" for most solo creators and small businesses), use contractions the way you would in normal speech (\"you're\" rather than \"you are\"), and read every email out loud before sending; anything that sounds stiff or unnatural spoken aloud usually reads the same way in the inbox. Consistency matters more than personality type — a warm, casual voice and a sharp, expert voice can both work well, as long as every email in the sequence sounds like it came from the same person.</p><h3>Why One Email, One Goal</h3><p>Resist the temptation to include three links, two offers, and a survey in a single email. Every additional call to action divides the reader's attention and measurably reduces the click rate on the one action that actually matters. Decide, before you write a single word, what the single goal of this email is — then cut every sentence and link that doesn't serve it.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Persuasion Techniques That Don't Feel Salesy",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Ethical Persuasion Principles</h2><p>Good persuasion in email marketing isn't manipulation — it's making a genuine case clearly enough that a reader who would actually benefit says yes. Several well-documented psychological principles show up repeatedly in effective, honest marketing: <strong>reciprocity</strong> (people are more inclined to say yes to those who've already given them something of real value, which is exactly why your lead magnet and consistent free value matter so much); <strong>social proof</strong> (genuine testimonials, case studies, or usage numbers reduce a reader's uncertainty by showing others like them have already benefited); and <strong>honest scarcity</strong> (a real, time-limited bonus or genuinely limited capacity gives a reader a legitimate reason to decide now rather than \"someday\"). Used honestly, each of these simply helps a genuinely interested reader make a confident decision faster — the line into manipulation is crossed only when the proof is fabricated or the scarcity is fake.</p>"
+                        },
+                        {
+                            "body": "<h3>Using Story to Sell Without Selling</h3><p>A short, specific story — your own experience, or a client's — does more persuasive work than a list of features, because it lets the reader see themselves in a concrete before-and-after rather than an abstract claim. A story structure that works reliably in email: describe a relatable struggle, show the turning point or realization, and land on the result, connecting it naturally to what you're offering rather than bolting on a sales pitch at the end. Readers tolerate, and even enjoy, being sold to inside a good story in a way they never tolerate a direct pitch with no context.</p><h3>Avoiding Manipulative Tactics</h3><p>Fake countdown timers that reset for every visitor, invented testimonials, exaggerated results, and manufactured urgency all produce short-term clicks at the cost of long-term trust — and trust, once broken by a subscriber catching a dishonest tactic, rarely fully recovers. Every persuasion technique in this course should pass one test: would you be comfortable if the subscriber found out exactly how true your claim was?</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Formatting for the Inbox: Mobile, Scannability, and Deliverability Basics",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Designing for the Way People Actually Read Email</h2><p>More than half of all email opens happen on a phone, which means every email should be written and formatted mobile-first: short paragraphs, a single-column layout, a button (not just a small text link) for your primary call to action, and a font size large enough to read without zooming. Avoid large, heavy images at the very top of an email — beyond loading slowly on a weak connection, some inbox providers hide images by default until the reader clicks to load them, which means an image-only opening leaves your message blank until the reader takes an extra action they may never take.</p>"
+                        },
+                        {
+                            "body": "<h3>Deliverability Basics Every Marketer Should Know</h3><p>Deliverability is whether your email actually reaches the inbox rather than the spam folder, and it depends on more than just good copy. Three technical authentication records — <strong>SPF</strong>, <strong>DKIM</strong>, and <strong>DMARC</strong> — tell receiving mail servers that an email genuinely came from you and hasn't been tampered with; most reputable email service providers walk you through setting these up when you connect your sending domain, and skipping this step meaningfully increases the chance of landing in spam. Beyond authentication, your sender reputation is shaped by ongoing subscriber behavior: high open and click rates help it, while high bounce, spam-complaint, and unsubscribe rates hurt it. This is why list hygiene matters — periodically removing subscribers who haven't opened anything in many months protects the deliverability of every email you send to everyone else.</p><h3>Pre-Send Checklist</h3><p>Before every send: preview on both mobile and desktop, check that all links work and point where intended, confirm the subject line and preview text work together, and verify the unsubscribe link is present and functional. A short checklist habit prevents the most common and most damaging sending mistakes.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Module 3 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Module 3 Check",
+                        "description": "A short check on subject lines, email copywriting structure, ethical persuasion, and deliverability basics.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What do the most effective subject lines generally have in common?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "They are vague enough to appeal to as many people as possible", "is_correct": false },
+                                    { "text": "They are specific, creating curiosity, a clear benefit, or genuine relevance", "is_correct": true },
+                                    { "text": "They always use ALL CAPS to stand out in the inbox", "is_correct": false },
+                                    { "text": "They include as many exclamation points as possible", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Using ALL CAPS and multiple exclamation points in a subject line generally improves deliverability and open rates.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these are ethical, honest persuasion techniques (as opposed to manipulative tactics)?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Sharing a genuine testimonial or case study from a real customer", "is_correct": true },
+                                    { "text": "Using a countdown timer that secretly resets for every new visitor", "is_correct": false },
+                                    { "text": "Offering a real, time-limited bonus that actually expires as stated", "is_correct": true },
+                                    { "text": "Inventing exaggerated results to make an offer seem more impressive", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Why should a marketing email generally include only one call to action?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Email platforms technically only allow one link per email", "is_correct": false },
+                                    { "text": "Multiple competing calls to action divide attention and reduce clicks on the action that matters most", "is_correct": true },
+                                    { "text": "Subscribers are legally only allowed to click one link", "is_correct": false },
+                                    { "text": "It has no real effect on click rates either way", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the main purpose of SPF, DKIM, and DMARC records?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "They make email designs look better on mobile devices", "is_correct": false },
+                                    { "text": "They authenticate that an email genuinely came from you, improving deliverability and inbox trust", "is_correct": true },
+                                    { "text": "They automatically write subject lines for you", "is_correct": false },
+                                    { "text": "They track how many times a link was clicked", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Automations: Welcome Series, Follow-Ups & Abandoned Cart Flows",
+            "description": "Design automated email sequences that work continuously in the background — welcoming new subscribers, nurturing undecided leads, and recovering lost sales.",
+            "order": 4,
+            "unlock_week": 4,
+            "lessons": [
+                {
+                    "title": "Automation Fundamentals: Triggers, Sequences, and Flows",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 13,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>What Makes an Email \"Automated\"</h2><p>An automated email, sometimes called a flow or sequence, is one that sends automatically based on a specific action or condition, rather than being manually sent to your whole list on a chosen date. This is the single highest-leverage skill in email marketing, because a well-built automation is written once and then keeps working — welcoming, nurturing, or recovering sales — for every subscriber who meets its trigger condition, for as long as it stays active, without you lifting a finger after the initial setup. Where a one-time newsletter earns you attention once, a good automation compounds: the welcome sequence you build this week will still be onboarding new subscribers perfectly a year from now.</p>"
+                        },
+                        {
+                            "body": "<h3>Common Automation Triggers</h3><ul><li><strong>Signup</strong> — a new subscriber joins the list, triggering a welcome sequence.</li><li><strong>Purchase</strong> — a customer buys, triggering a receipt, onboarding, or cross-sell sequence.</li><li><strong>Tag or behavior added</strong> — a subscriber clicks a specific link or is manually tagged, triggering content relevant to that specific interest.</li><li><strong>Date-based</strong> — a birthday, anniversary, or renewal date approaching.</li><li><strong>Inactivity</strong> — no opens or clicks for a set period, triggering a re-engagement flow.</li></ul><h3>Mapping Your First Flow</h3><p>Before building any automation inside a tool, map it on paper first: what triggers it, how many emails, what's the goal of each individual email, and what happens if the subscriber takes the desired action partway through (they should generally exit the sequence rather than keep receiving emails aimed at convincing them of something they've already done). This planning step prevents the most common automation mistake: building a technically working sequence that doesn't actually move the reader anywhere.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Welcome Series: Your First Five Emails",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why the Welcome Series Is Your Highest-Converting Sequence</h2><p>New subscribers are, on average, more engaged in their first few days on your list than at almost any other point in the relationship — they just took an active action to join, your brand is fresh in their mind, and they haven't yet been trained by inconsistent or unhelpful emails to ignore you. Welcome sequences reliably achieve some of the highest open and click rates of any automation, which makes this the single most valuable sequence to get right, because it sets the tone and expectation for everything that follows.</p>"
+                        },
+                        {
+                            "body": "<h3>The 5-Email Welcome Sequence Blueprint</h3><ol><li><strong>Email 1 — Deliver and set expectations</strong>: fulfill the lead magnet promise immediately and briefly tell them what's coming next.</li><li><strong>Email 2 — Your story and credibility</strong>: a short, honest account of who you are and why you do this work, building the personal connection that makes future emails feel like they come from a real person.</li><li><strong>Email 3 — Teach something valuable</strong>: a genuinely useful tip or mini-lesson related to your topic, reinforcing that opening your emails is worth the reader's time.</li><li><strong>Email 4 — Social proof</strong>: a testimonial, case study, or result that builds trust in what you offer, framed around a relatable outcome rather than a hard sell.</li><li><strong>Email 5 — A soft, clear pitch</strong>: introduce your paid offer or main call to action naturally, having already earned attention and trust across the first four emails.</li></ol>"
+                        },
+                        {
+                            "body": "<h3>Timing and Cadence</h3><p>Space welcome emails one to two days apart — close enough to build momentum while trust and curiosity are high, far enough apart that no single day feels like an inbox takeover. If a subscriber takes your desired action partway through (replies, clicks through to buy), have the automation recognize that and adjust or stop rather than continuing to pitch something they've already said yes to.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Follow-Up Sequences and Nurture Flows",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Nurturing Leads Who Aren't Ready to Buy Yet</h2><p>Most subscribers who don't buy after your welcome series aren't a lost cause — they're simply not ready yet, and a nurture flow's job is to stay genuinely useful and visible until they are. Rather than repeating the same pitch, a nurture sequence should rotate through different forms of value: teaching content that solves a real problem, a relevant story or case study, and an occasional low-pressure reminder of what you offer, always in a ratio weighted heavily toward giving rather than asking. A common, effective rhythm is roughly three value-first emails for every one email that includes a direct offer.</p>"
+                        },
+                        {
+                            "body": "<h3>Building a Value-First Nurture Sequence</h3><p>Structure a nurture flow around a small number of common objections or questions your best customers had before they bought, and dedicate one email to genuinely addressing each — not as a disguised pitch, but as an honest answer that happens to build the case for your offer as a natural byproduct. This keeps the sequence useful even to someone who never buys, while steadily building trust with someone who eventually will.</p><h3>Re-Engagement Campaigns for Cold Subscribers</h3><p>For subscribers who haven't opened anything in several months, a short re-engagement flow (2-3 emails) can win back some of them and identify the rest for removal. Ask directly and warmly whether they still want to hear from you, offer a reminder of your best content or a fresh incentive, and if there's still no response, remove them from active sending. This protects your sender reputation and keeps your engagement metrics — and your understanding of your real audience — honest.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Abandoned Cart and Re-Engagement Automations",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Recovering Lost Sales with Abandoned Cart Emails</h2><p>An abandoned cart automation triggers when someone adds a product to a cart or begins a checkout process but leaves before completing the purchase — a strikingly common behavior, often driven by simple distraction or momentary hesitation rather than a firm no. Because the intent to buy was already real and recent, abandoned cart sequences are typically among the highest-converting automated emails a business can send, recovering a meaningful share of sales that would otherwise be lost entirely.</p>"
+                        },
+                        {
+                            "body": "<h3>The 3-Email Cart Recovery Sequence</h3><ol><li><strong>Email 1 — The gentle reminder</strong> (sent within a few hours): simply note that their cart is waiting, showing the item, with no pressure — often enough on its own to recover simple distraction.</li><li><strong>Email 2 — Address hesitation</strong> (sent roughly a day later): tackle common purchase objections directly — shipping details, a guarantee, a relevant testimonial or FAQ answer.</li><li><strong>Email 3 — A genuine incentive</strong> (sent a day or two after that, only if still unconverted): a real, limited-time discount or bonus, reserved for this final nudge rather than offered upfront, so it doesn't train customers to always wait for a discount.</li></ol>"
+                        },
+                        {
+                            "body": "<h3>Win-Back Campaigns for Lapsed Customers</h3><p>A related automation targets people who bought once but haven't returned in a while — triggered by time since last purchase rather than cart behavior. These sequences typically acknowledge the gap honestly (\"it's been a while\"), remind the customer what they loved the first time, and offer something new or a reason to return, treating a past customer's attention as valuable rather than assuming their interest has simply expired.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Module 4 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Module 4 Check",
+                        "description": "A short check on automation fundamentals, welcome sequences, nurture flows, and abandoned cart recovery.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which of the following is an example of an automation trigger?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "A subscriber signing up to your list", "is_correct": true },
+                                    { "text": "You manually deciding to send a newsletter today", "is_correct": false },
+                                    { "text": "Choosing a font for your email template", "is_correct": false },
+                                    { "text": "Writing a subject line", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A welcome series should generally lead with a direct sales pitch in the very first email, before delivering anything of value.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which elements typically appear across a well-built 3-email abandoned cart recovery sequence?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "An initial gentle reminder showing the item left in the cart", "is_correct": true },
+                                    { "text": "An email addressing common purchase hesitations or objections", "is_correct": true },
+                                    { "text": "A final, genuine limited-time incentive if earlier emails haven't converted", "is_correct": true },
+                                    { "text": "A request for the customer's full payment card details by email", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the main goal of a re-engagement campaign sent to subscribers who haven't opened emails in months?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "To immediately delete their contact information without any further email", "is_correct": false },
+                                    { "text": "To win back active attention where possible, and identify who should be removed to protect list health", "is_correct": true },
+                                    { "text": "To send them more emails than usual until they respond", "is_correct": false },
+                                    { "text": "To sign them up for a second, separate list without asking", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "In a 5-email welcome sequence, what typically comes first?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Delivering the promised lead magnet and setting expectations", "is_correct": true },
+                                    { "text": "A hard sales pitch for the most expensive product", "is_correct": false },
+                                    { "text": "A request for a testimonial", "is_correct": false },
+                                    { "text": "An abandoned cart reminder", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Segmentation, A/B Testing & Reading Your Data",
+            "description": "Stop sending the same email to everyone. Learn to segment your list, run valid A/B tests, and read open, click, and conversion data to make better decisions.",
+            "order": 5,
+            "unlock_week": 5,
+            "lessons": [
+                {
+                    "title": "Segmentation: Sending the Right Email to the Right Person",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why Batch-and-Blast Kills Results</h2><p>Sending the exact same email to your entire list, regardless of who they are or what they've done, is the fastest way to underperform. A subscriber who already bought a product doesn't need an email trying to sell it to them again; someone who's never opened an email in three months responds to a completely different message than someone who opens and clicks every week. Segmentation — dividing your list into meaningful groups and tailoring what you send to each — consistently produces higher open rates, higher click rates, and fewer unsubscribes, because every email feels more relevant to the specific person receiving it.</p>"
+                        },
+                        {
+                            "body": "<h3>Ways to Segment Your List</h3><ul><li><strong>Behavior</strong> — what links they've clicked, what content they've engaged with.</li><li><strong>Purchase history</strong> — customers vs. non-customers, or by specific product purchased.</li><li><strong>Engagement level</strong> — highly active, moderately active, or cold/inactive subscribers.</li><li><strong>Source</strong> — which lead magnet or channel brought them onto the list, which often signals their specific interest.</li><li><strong>Demographics or stated preference</strong> — information a subscriber has explicitly shared, such as a preference selected during signup.</li></ul><h3>Building Segments in Practice</h3><p>Start simple: even a basic split between \"customers\" and \"non-customers,\" or \"engaged\" and \"cold,\" delivers a meaningful improvement over sending everything to everyone. Add more granular segments as your list and available data grow, rather than trying to build a dozen segments on day one.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "A/B Testing Your Way to Better Emails",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>What A/B Testing Actually Tests</h2><p>An A/B test (also called split testing) sends two versions of an email — identical except for one changed element — to two random subsets of your list, then measures which version performs better on a specific metric. The entire value of the test depends on changing exactly one variable at a time: if you change both the subject line and the button color in the same test, you'll never know which change actually caused the difference in results. Common, high-impact elements to test include the subject line, the call-to-action wording or button placement, the sending time, and the overall email length.</p>"
+                        },
+                        {
+                            "body": "<h3>Running a Valid Test</h3><p>Split your list randomly and evenly between the two versions, send both at the same time to remove timing as a variable, and let the test run long enough to collect a meaningful sample size before declaring a winner — a test decided after only a handful of opens is likely to reflect random noise rather than a real difference. Most email platforms include built-in A/B testing tools that handle the random split and reporting automatically; use these rather than trying to split a list manually.</p><h3>What to Test First</h3><p>Start with subject lines, since they have the single largest impact on whether an email is opened at all, and test only elements you could plausibly act differently on going forward — testing something you have no intention of changing wastes the exercise. Keep a simple running log of what you've tested and what won, so insights compound over time instead of being rediscovered from scratch with every campaign.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Reading the Numbers: Opens, Clicks, Conversions, and What They Really Mean",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Core Email Metrics Explained</h2><p><strong>Open rate</strong> — the percentage of delivered emails that were opened; reflects subject line, sender name, and timing more than anything inside the email itself. <strong>Click-through rate (CTR)</strong> — the percentage of delivered emails where a link was clicked; reflects how compelling the body and call to action were. <strong>Click-to-open rate (CTOR)</strong> — clicks divided by opens rather than total sends; this isolates how good your content and CTA were, independent of how many people opened in the first place, making it one of the most useful metrics for judging the email body specifically. <strong>Conversion rate</strong> — the percentage who completed the actual desired action (a purchase, a signup) after clicking through. <strong>Unsubscribe rate</strong> and <strong>spam complaint rate</strong> — signals that expectations and delivery are mismatched, worth watching closely even when they're individually small. <strong>Bounce rate</strong> — the percentage of emails that couldn't be delivered at all, often signaling outdated or invalid addresses that should be cleaned from the list.</p>"
+                        },
+                        {
+                            "body": "<h3>Benchmarks and What \"Good\" Looks Like</h3><p>Benchmarks vary significantly by industry and list type, so treat any single published average as a rough reference point rather than a hard target — your own list's history is a far more useful benchmark than an industry-wide figure. What matters more than hitting a specific number is the trend over time for your own list: is your open rate holding steady or declining as the list grows, are click rates improving as your copy improves, and is your unsubscribe rate staying low and stable rather than spiking after specific sends.</p><h3>Turning Data Into Decisions</h3><p>Data is only useful if it changes what you do next. A declining open rate points you toward subject line testing or list cleaning; a strong open rate but weak CTOR points you toward the email body and CTA rather than the subject line; a healthy CTR but weak conversion rate points you toward the landing page or offer the email links to, not the email itself. Always ask which part of the funnel a metric is actually describing before deciding what to change.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Module 5 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Module 5 Check",
+                        "description": "A short check on segmentation, A/B testing fundamentals, and reading email performance data.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the main benefit of segmenting an email list rather than sending the same email to everyone?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "It lets you send fewer emails overall", "is_correct": false },
+                                    { "text": "Each email feels more relevant to its specific recipient, improving opens, clicks, and reducing unsubscribes", "is_correct": true },
+                                    { "text": "It automatically improves your sender's domain authentication", "is_correct": false },
+                                    { "text": "It removes the need to write subject lines", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A valid A/B test should change only one variable at a time between the two versions being tested.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of the following are legitimate core email performance metrics?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Open rate", "is_correct": true },
+                                    { "text": "Click-through rate", "is_correct": true },
+                                    { "text": "Number of employees at the sending company", "is_correct": false },
+                                    { "text": "Unsubscribe rate", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Click-to-open rate (CTOR) is best described as:",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Clicks divided by total emails sent", "is_correct": false },
+                                    { "text": "Clicks divided by opens, isolating how compelling the email body and CTA were", "is_correct": true },
+                                    { "text": "The number of subscribers who unsubscribed after clicking", "is_correct": false },
+                                    { "text": "The percentage of emails that bounced", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "An email has a strong click-through rate but a weak conversion rate. Where should you likely focus first?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "The subject line, since the email clearly isn't being opened", "is_correct": false },
+                                    { "text": "The landing page or offer the email links to, since people are clicking but not completing the action", "is_correct": true },
+                                    { "text": "The sender's authentication records", "is_correct": false },
+                                    { "text": "Nothing — a strong click-through rate means no changes are needed anywhere", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "AI-Assisted Copy & Running Email Marketing as a Service",
+            "description": "Use AI to draft copy quickly, edit it into your own authentic voice, assemble a complete campaign, and package these skills into a service you can sell to clients.",
+            "order": 6,
+            "unlock_week": 6,
+            "lessons": [
+                {
+                    "title": "Using AI to Draft Email Copy Fast",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>AI as a First-Draft Machine, Not a Replacement</h2><p>AI writing tools are genuinely useful for email marketing, but they're most valuable used the way a professional writer uses a first draft: something to react to, cut, and improve, not something to send as-is. Used well, AI can compress the time it takes to go from a blank page to a workable draft from an hour to a few minutes — generating subject line variations to test, a first pass at a welcome email, or several ways to phrase a tricky sentence. Used poorly — sent directly to subscribers with no review — it produces generic, forgettable copy that could have come from any business, which defeats the entire premise of email as the personal, relationship-driven channel you learned about in Module 1.</p>"
+                        },
+                        {
+                            "body": "<h3>Prompting AI for Email Copy</h3><p>The quality of an AI draft depends almost entirely on the quality of what you give it to work with. A strong prompt includes: who the audience is and what they care about, what the single goal of this specific email is, what tone or voice to use (ideally with 2-3 example sentences from your own past writing), any specific facts, numbers, or story details that must be included, and what to avoid (generic phrases, exclamation-heavy hype, or claims you can't back up). The more real context and constraint you provide, the less generic the output will be — a vague prompt like \"write a marketing email\" reliably produces vague, generic copy.</p><h3>What AI Is Bad At (and Why You Still Matter)</h3><p>AI cannot know your actual subscribers, your specific results, or the true story behind your business unless you tell it — which means the most persuasive, trust-building elements of good email copy (specific numbers, real anecdotes, an authentic voice) have to come from you, with AI helping you phrase and structure them rather than inventing them.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Editing AI Drafts Into Your Own Voice",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 13,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Edit Pass: Turning Generic Into Genuine</h2><p>Treat every AI draft as raw material requiring a deliberate edit pass before it goes anywhere near a subscriber. Read it out loud first — anything that doesn't sound like something you'd actually say gets rewritten or cut. Replace generic phrases AI tends to overuse (\"in today's fast-paced world,\" \"unlock your potential,\" \"game-changing\") with your own specific language. Cut anywhere the draft is longer or more repetitive than it needs to be — AI drafts often over-explain a point that a single sharp sentence would make better.</p>"
+                        },
+                        {
+                            "body": "<h3>A Voice Checklist</h3><ul><li>Would I actually say this sentence out loud to a friend?</li><li>Does this include a specific detail (a real number, a real story) rather than a generic claim?</li><li>Have I added at least one sentence AI couldn't have written, because it's specific to my own experience?</li><li>Does the tone match the rest of my emails, so this doesn't read like it came from someone else?</li></ul><h3>Fact-Checking and Compliance Review</h3><p>Before sending, verify every factual claim, statistic, and testimonial the AI draft includes — AI tools can generate confident-sounding but inaccurate or fabricated specifics, and sending an inaccurate claim under your name is your responsibility, not the tool's. Also confirm the draft still includes everything covered in Module 1 and Module 3: an honest subject line, a working unsubscribe link, and no manipulative or fabricated urgency.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Assembling a Full Campaign: From Strategy to Send",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 15,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Campaign Planning From Goal to Calendar</h2><p>A full email campaign starts with a single clear goal — launch a product, promote an event, re-engage a segment — and works backward from there: what action do you want the reader to take, what sequence of emails moves them toward it, what segment should receive it, and on what calendar. Map this on paper (or a simple spreadsheet) before writing a single email: list each email's day, subject line angle, single goal, and call to action in one row per email, so you can see the whole campaign's shape and catch redundant or missing steps before you start writing copy.</p>"
+                        },
+                        {
+                            "body": "<h3>The Pre-Launch Checklist</h3><p>Before a campaign goes live: confirm segmentation is correctly set up so the right people receive the right emails, test every automation trigger and link path, preview every email on mobile and desktop, double-check the unsubscribe link and sender authentication, and send a full test version to yourself and at least one other person to catch anything you've gone blind to after staring at the same copy repeatedly.</p><h3>Post-Send Review</h3><p>After a campaign completes, review it against the goal you set at the start — not just the open and click rates in isolation, but whether the underlying business outcome (sales, signups, event registrations) happened. Write down one or two specific things you'd change next time, applying the segmentation and A/B testing skills from Module 5 to make the next campaign measurably better rather than just repeating the same approach.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Offering Email Marketing as a Service: Packaging, Pricing, and Pitching Clients",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 14,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Packaging Your Skills Into an Offer</h2><p>Rather than offering vague \"email marketing help,\" package your skills into a specific, describable service a business owner can immediately understand: a <strong>Welcome Sequence Build</strong> (design and write a 5-email automated welcome series), a <strong>Monthly Campaign Management</strong> retainer (plan, write, and send regular campaigns plus report on results), or a <strong>List Audit and Growth Plan</strong> (review an existing list's health and recommend a lead magnet and opt-in strategy). A specific package is easier to price, easier to explain in a single sentence, and easier for a prospective client to say yes to than an open-ended offer to \"do email marketing.\"</p>"
+                        },
+                        {
+                            "body": "<h3>Pricing Models</h3><ul><li><strong>Per-project</strong> — a flat fee for a defined deliverable, such as building one automated sequence; simplest to quote and easiest for a new client to approve.</li><li><strong>Monthly retainer</strong> — ongoing campaign planning and sending, priced for recurring, predictable revenue on your side and consistent output on theirs.</li><li><strong>Performance-based</strong> — a lower base fee plus a percentage tied to revenue the campaigns generate; appealing to some clients but requires clean tracking and clear agreement on attribution up front.</li></ul><p>As a beginner, per-project pricing is usually the easiest starting point — it lets you build a portfolio of completed, describable work before negotiating the more complex retainer or performance structures.</p>"
+                        },
+                        {
+                            "body": "<h3>Finding and Pitching Your First Clients</h3><p>Your first clients are most likely to come from your own network, small businesses with a visibly outdated or absent email presence, or referrals once you've delivered one solid result. When pitching, lead with a specific, observed problem (\"I noticed your last few campaigns had a plain-text welcome email with no automation\") rather than a generic introduction, and offer a small, low-risk first project — a single welcome sequence rather than a full retainer — so a hesitant client can see real results before committing further. Every skill in this course — ethical list building, subject lines and copy, automation, segmentation and testing — is exactly what you'll be delivering, so your own course projects double as the portfolio pieces you show prospective clients.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Module 6 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Module 6 Check",
+                        "description": "A short check on using AI for email copy responsibly, assembling a full campaign, and packaging email marketing as a service.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the best way to think about AI-generated email drafts?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "As final copy, ready to send directly to subscribers", "is_correct": false },
+                                    { "text": "As a first draft to edit, fact-check, and rewrite into your own authentic voice", "is_correct": true },
+                                    { "text": "As a tool that should never be used for marketing copy under any circumstance", "is_correct": false },
+                                    { "text": "As a replacement for knowing your own audience", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "AI-generated statistics and testimonials should be fact-checked before being sent to subscribers, since AI tools can generate confident-sounding but inaccurate specifics.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which are legitimate pricing models for offering email marketing as a service?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Per-project flat fee for a defined deliverable", "is_correct": true },
+                                    { "text": "Monthly retainer for ongoing campaign management", "is_correct": true },
+                                    { "text": "Performance-based pricing tied to revenue generated", "is_correct": true },
+                                    { "text": "Offering the service for free indefinitely to build a reputation", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What should happen before a full email campaign goes live, according to the pre-launch checklist?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Skip testing to save time, since campaigns rarely have errors", "is_correct": false },
+                                    { "text": "Test automation triggers and links, preview on mobile and desktop, and send a test to yourself and someone else", "is_correct": true },
+                                    { "text": "Remove the unsubscribe link so more people stay on the list", "is_correct": false },
+                                    { "text": "Send it only to your most engaged segment, permanently, with no plan for the rest of the list", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Why is a specific, named service package (such as a \"Welcome Sequence Build\") generally easier to sell than a vague offer to \"do email marketing\"?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "It is easier for a prospective client to understand, price, and say yes to a defined deliverable", "is_correct": true },
+                                    { "text": "Vague offers are illegal to advertise", "is_correct": false },
+                                    { "text": "Specific packages never need to be priced", "is_correct": false },
+                                    { "text": "Clients prefer not knowing what they are paying for", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "assignments": [
+        {
+            "kind": "project",
+            "title": "Build Your Lead-Capture Page",
+            "description": "Design and write the copy for a complete, real lead-capture landing page, built around a specific lead magnet, using the structure and principles from Module 2.",
+            "instructions": "Choose a real or realistic business, offer, or personal brand to build this for. Define one specific, narrow lead magnet for it (a checklist, template, mini-course, or discount) that passes the \"quick, tangible win\" test from Module 2. Then write the complete copy for a lead-capture landing page: a benefit-driven headline, a supporting subheadline, 3-5 benefit bullets describing the lead magnet, an optional line of social proof, a single-field or two-field signup form description, a call-to-action button label, and a privacy/reassurance line. You may build this as an actual live page using any simple website or landing page tool, or submit it as a fully written, laid-out document/mockup if you don't have page-building tools available. Also write the confirmation email and the delivery email a new subscriber would receive immediately after signing up.",
+            "requirements": "- A specific, narrow lead magnet defined in one sentence\n- A benefit-driven headline following the [outcome] + [for whom] + [timeframe] formula\n- A subheadline adding specificity or removing a hesitation\n- 3-5 benefit bullets describing what's inside the lead magnet\n- A short, low-friction signup form (1-2 fields maximum) with clear button copy\n- A privacy/reassurance line near the form\n- A written confirmation email and a written delivery email for the new subscriber\n- No purchased or scraped data referenced anywhere — the page must describe a genuine opt-in flow",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 150
+        },
+        {
+            "kind": "project",
+            "title": "Design a Full Automated Email Sequence",
+            "description": "Write a complete, ready-to-send 5-email automated sequence (a welcome series, a nurture flow, or an abandoned cart sequence) using the copywriting, persuasion, and automation principles from Modules 3 and 4.",
+            "instructions": "Pick one automation type to build in full: a 5-email welcome series, a nurture flow, or a 3-email abandoned cart sequence (extend it to 5 total emails by adding two supporting emails, such as a follow-up teaching email and a check-in email, if you choose the cart flow). For every email in the sequence, write: the trigger or timing (when it sends relative to the previous email), a complete subject line, the full email body copy following the hook-body-CTA structure from Module 3, and a single, clear call to action. At least one email in your sequence must incorporate a genuine, non-manipulative persuasion technique (reciprocity, social proof, or honest scarcity) and you must explain, in one sentence per email, why that email is placed where it is in the sequence.",
+            "requirements": "- 5 complete emails with trigger/timing, subject line, full body copy, and one clear CTA each\n- Follows the hook-body-CTA structure for every email\n- At least one email uses a named, ethical persuasion technique, correctly applied\n- No fabricated testimonials, fake countdowns, or invented statistics\n- Includes a one-sentence rationale per email explaining its placement in the sequence\n- Copy is mobile-readable: short paragraphs, no single block of unbroken text\n- Every email includes a functioning-in-concept unsubscribe reference (described, even if not built in live software)",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 180
+        }
+    ]
+}

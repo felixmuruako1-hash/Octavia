@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAnalyticsController;
+use App\Http\Controllers\Admin\AdminCohortController;
+use App\Http\Controllers\Admin\AdminCohortEnrollmentController;
+use App\Http\Controllers\Admin\AdminCohortSessionController;
 use App\Http\Controllers\Admin\AdminCourseCategoryController;
 use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Admin\AdminCourseImportController;
@@ -60,6 +63,28 @@ Route::middleware(['auth', 'verified', 'role:administrator'])->prefix('admin')->
     Route::post('/subscription-plans/{plan:interval}/sync', [AdminSubscriptionPlanController::class, 'sync'])->name('subscription-plans.sync');
 
     Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics.index');
+
+    Route::get('/cohorts', [AdminCohortController::class, 'index'])->name('cohorts.index');
+    Route::get('/cohorts/create', [AdminCohortController::class, 'create'])->name('cohorts.create');
+    Route::post('/cohorts', [AdminCohortController::class, 'store'])->name('cohorts.store');
+    Route::get('/cohorts/{cohort:slug}/edit', [AdminCohortController::class, 'edit'])->name('cohorts.edit');
+    Route::put('/cohorts/{cohort:slug}', [AdminCohortController::class, 'update'])->name('cohorts.update');
+    Route::put('/cohorts/{cohort:slug}/status', [AdminCohortController::class, 'updateStatus'])->name('cohorts.status');
+    Route::post('/cohorts/{cohort:slug}/courses', [AdminCohortController::class, 'attachCourse'])->name('cohorts.courses.attach');
+    Route::delete('/cohorts/{cohort:slug}/courses/{course:slug}', [AdminCohortController::class, 'detachCourse'])->name('cohorts.courses.detach');
+
+    Route::prefix('cohorts/{cohort:slug}/sessions')->name('cohort-sessions.')->group(function () {
+        Route::get('/', [AdminCohortSessionController::class, 'index'])->name('index');
+        Route::get('/create', [AdminCohortSessionController::class, 'create'])->name('create');
+        Route::post('/', [AdminCohortSessionController::class, 'store'])->name('store');
+        Route::get('/{session:ulid}/edit', [AdminCohortSessionController::class, 'edit'])->name('edit');
+        Route::put('/{session:ulid}', [AdminCohortSessionController::class, 'update'])->name('update');
+        Route::post('/{session:ulid}/recording', [AdminCohortSessionController::class, 'attachRecording'])->name('recording.attach');
+    });
+
+    Route::get('/cohort-enrollments', [AdminCohortEnrollmentController::class, 'index'])->name('cohort-enrollments.index');
+    Route::post('/cohort-enrollments/{cohortEnrollment:ulid}/confirm-payment', [AdminCohortEnrollmentController::class, 'confirmPayment'])->name('cohort-enrollments.confirm-payment');
+    Route::put('/cohort-enrollments/{cohortEnrollment:ulid}/referral', [AdminCohortEnrollmentController::class, 'updateReferralStatus'])->name('cohort-enrollments.referral');
 });
 
 // Track and category authoring is delegated to instructors alongside

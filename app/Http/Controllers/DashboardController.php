@@ -78,6 +78,8 @@ class DashboardController extends Controller
 
         $mentor = $user->mentors()->with('mentorProfile')->first();
 
+        $cohortEnrollment = $user->cohortEnrollments()->with(['cohort', 'course'])->latest('created_at')->first();
+
         $weekStart = now()->startOfWeek();
         $lessonsThisWeek = $user->lessonProgress()
             ->whereNotNull('completed_at')
@@ -92,6 +94,7 @@ class DashboardController extends Controller
             'completedCount' => $enrollments->where('status', EnrollmentStatus::Completed)->count(),
             'pendingPayments' => $pendingPayments,
             'mentor' => $mentor,
+            'cohortEnrollment' => $cohortEnrollment,
             'certificatesCount' => $user->certificates()->count(),
             'lessonsThisWeek' => $lessonsThisWeek,
         ]);

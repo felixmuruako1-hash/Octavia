@@ -106,6 +106,7 @@ class CourseImportService
             'currency' => $data['currency'] ?? 'NGN',
             'is_free' => $isFree,
             'excluded_from_subscription' => (bool) ($data['excluded_from_subscription'] ?? false),
+            'is_cohort_exclusive' => (bool) ($data['is_cohort_exclusive'] ?? false),
             'estimated_minutes' => $data['estimated_minutes'] ?? 0,
             'published_at' => $status === PublishStatus::Published ? now() : null,
         ]);
@@ -177,6 +178,10 @@ class CourseImportService
             'title' => $data['title'],
             'description' => $data['description'] ?? null,
             'order' => $data['order'] ?? $order,
+            // Which cohort week this module unlocks in (1-6) — null for
+            // every non-cohort course, entirely inert outside the Cohort
+            // gating check in LessonController.
+            'unlock_week' => $data['unlock_week'] ?? null,
         ]);
 
         foreach ($data['lessons'] ?? [] as $lessonIndex => $lessonData) {

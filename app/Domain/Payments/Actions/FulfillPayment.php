@@ -2,6 +2,8 @@
 
 namespace App\Domain\Payments\Actions;
 
+use App\Domain\Cohorts\Actions\UnlockCohortPaidTier;
+use App\Domain\Cohorts\Models\CohortEnrollment;
 use App\Domain\Courses\Models\Course;
 use App\Domain\Learning\Actions\EnrollUserInCourse;
 use App\Domain\Payments\Events\PaymentSucceeded;
@@ -72,10 +74,10 @@ class FulfillPayment
             app(EnrollUserInCourse::class)->handle($payment->user, $payable);
         } elseif ($payable instanceof Subscription) {
             app(ActivateSubscription::class)->handle($payable);
+        } elseif ($payable instanceof CohortEnrollment) {
+            app(UnlockCohortPaidTier::class)->handle($payable);
         }
 
-        // Mentorship/cohort purchases plug in here as those payable types
-        // are introduced — same reference-based idempotency guard covers
-        // them without changes to the webhook handler.
+        // Mentorship purchases plug in here the same way, if introduced.
     }
 }

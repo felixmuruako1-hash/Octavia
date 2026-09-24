@@ -88,6 +88,20 @@
         </div>
 
         <div class="lg:col-span-4 space-y-gutter flex flex-col">
+            @if ($cohortEnrollment)
+                <div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+                    <h3 class="text-body-md font-body-md font-bold text-on-surface-variant uppercase tracking-wider mb-4">{{ $cohortEnrollment->cohort->title }}</h3>
+                    <p class="text-body-sm text-on-background mb-1">{{ $cohortEnrollment->course->title }}</p>
+                    <span class="inline-flex items-center px-2 py-1 bg-surface-variant rounded text-code-md font-code-md text-on-surface-variant mb-4">
+                        {{ $cohortEnrollment->hasAccess() ? 'Paid — weeks 3-6 unlocked' : 'Free trial — weeks 1-2' }}
+                    </span>
+                    <a href="{{ route('cohorts.dashboard', $cohortEnrollment->cohort) }}" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-surface-container-highest border border-outline-variant rounded font-label-caps text-label-caps text-on-background uppercase hover:border-primary transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">groups</span>
+                        Go to cohort dashboard
+                    </a>
+                </div>
+            @endif
+
             <div class="bg-surface-container border border-outline-variant rounded-xl p-6">
                 <h3 class="text-body-md font-body-md font-bold text-on-surface-variant uppercase tracking-wider mb-4">Your mentor</h3>
                 @if ($mentor)

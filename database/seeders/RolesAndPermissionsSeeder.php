@@ -35,6 +35,7 @@ class RolesAndPermissionsSeeder extends Seeder
         'view-analytics',
         'manage-notifications',
         'manage-settings',
+        'manage-cohorts',
         'moderate-community',
         'moderate-messages',
         'review-assignments',

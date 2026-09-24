@@ -16,6 +16,7 @@ class CoursePurchaseController extends Controller
     public function store(Request $request, Course $course, InitiatePayment $initiatePayment): RedirectResponse
     {
         abort_if($course->is_free, 422, 'This course is free — enroll directly.');
+        abort_if($course->is_cohort_exclusive, 422, 'This course is only available through cohort enrollment.');
         abort_if($course->isEnrolledBy($request->user()), 422, 'Already enrolled.');
         abort_if($course->hasIncompletePrerequisiteFor($request->user()), 422, 'Complete the prerequisite course(s) first.');
 

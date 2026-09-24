@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Domain\Certificates\Models\Certificate;
+use App\Domain\Cohorts\Models\CohortEnrollment;
 use App\Domain\Courses\Models\Course;
 use App\Domain\Identity\Notifications\QueuedResetPassword;
 use App\Domain\Identity\Notifications\QueuedVerifyEmail;
@@ -192,6 +193,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function subscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class);
+    }
+
+    public function cohortEnrollments(): HasMany
+    {
+        return $this->hasMany(CohortEnrollment::class);
     }
 
     /**

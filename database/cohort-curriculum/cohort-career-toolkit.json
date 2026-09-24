@@ -1,0 +1,266 @@
+{
+    "course": {
+        "title": "Cohort Career Toolkit",
+        "subtitle": "Turn your new skills into paid work — CV writing, gig-hunting, and interview confidence",
+        "description": "A focused, practical bonus course for every Cohort 1 student, no matter which technical track you're studying. You'll rebuild your CV so it actually gets read, learn exactly where people in your field find their first paying clients or jobs, and walk into interviews and client calls prepared. This isn't generic career advice — every lesson gives you a concrete template, script, or checklist you can use this week.",
+        "category": "Cohort Programs",
+        "level": "beginner",
+        "status": "published",
+        "is_free": false,
+        "price_cents": 0,
+        "currency": "NGN",
+        "excluded_from_subscription": true,
+        "is_cohort_exclusive": true,
+        "estimated_minutes": 195,
+        "tags": ["career", "cv", "resume", "job-search", "cohort"],
+        "prerequisites": []
+    },
+    "modules": [
+        {
+            "title": "CV & Resume That Get Noticed",
+            "description": "Rebuild your CV from the ground up using a structure and language that survives both a recruiter's 7-second scan and an ATS keyword filter.",
+            "order": 1,
+            "unlock_week": 3,
+            "lessons": [
+                {
+                    "title": "What Actually Gets a CV Shortlisted",
+                    "type": "text",
+                    "is_preview": true,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The 7-Second Reality</h2><p>Here is the uncomfortable truth about hiring: for an entry-level role, a recruiter or hiring manager typically spends somewhere between 7 and 20 seconds on a first pass of your CV, and often that CV is one of 150-300 applications for the same posting. They are not reading. They are scanning for a shape: does this person's most recent line match the job title, does the skills section contain the words from the job ad, and is there anything alarming in the top third of the page (an unexplained multi-year gap, a CV that runs to four pages, a wall of text with no white space). If the shape looks wrong, the CV goes in the \"no\" pile before a single sentence is actually read. This means your job is not to prove, in order, everything you have ever done — it is to win the next 20 seconds so a human commits to reading properly.</p><p>Practically, this means the top third of your first page carries the whole weight. Your name, a role-focused headline (not just \"Job Seeker\" — something like \"Frontend Developer | React & JavaScript\"), and a 2-3 line summary need to answer, instantly, \"what does this person do and are they relevant to this role.\" If a recruiter has to hunt for that answer, you have already lost most of your 20 seconds.</p><h3>Why One Page Is Non-Negotiable Early On</h3><p>If you have fewer than roughly 3-5 years of professional experience, keep your CV to a single page. This is not a stylistic preference — it signals seniority calibration. A two-page CV from someone with six months of project work reads as someone who does not yet know how to prioritize what matters, which is itself a red flag for hiring managers screening junior candidates. Cutting is a skill: every line on the page should answer \"why does this make me a safer, more capable hire,\" and anything that does not clear that bar gets removed, not shrunk with smaller font.</p>"
+                        },
+                        {
+                            "body": "<h2>The Structure That Works</h2><p>Use this order, every time, regardless of track: <strong>Header</strong> (full name, phone number, professional email, city and country, and a link to your portfolio or GitHub if you have one) → <strong>Professional Summary</strong> (2-3 lines: who you are, what you trained in, what you can do for an employer — written in the third-person-free, active voice, e.g. \"Junior frontend developer trained in React and responsive design, with three shipped practice projects including a live e-commerce demo\") → <strong>Skills</strong> (grouped under 2-4 short category headers relevant to your track, such as \"Languages & Frameworks\", \"Diagnostic Tools\", or \"Marketing Platforms\", so a scanning eye can match keywords fast) → <strong>Projects &amp; Experience</strong> (merged into one section if you don't yet have paid work — list your strongest training projects using the same bullet format a job would use) → <strong>Education &amp; Training</strong> (your cohort program, certifications, prior schooling) → optionally <strong>Certifications</strong> if you hold any that are relevant and verifiable.</p><p>Within every section, list items in reverse-chronological order — most recent first. This is the order a reader expects, and breaking it forces them to work harder to build a timeline of you, which costs you attention you cannot afford to lose.</p><p>Do not create a section called \"Objective\" — it is outdated and reads as filler. Your Professional Summary already does that work, more efficiently and specifically.</p>"
+                        },
+                        {
+                            "body": "<h3>Formatting Rules That Keep You in the \"Yes\" Pile</h3><p>Use one professional, widely-available font (Calibri, Arial, or a similar sans-serif) at 10-11.5pt for body text and slightly larger for your name and section headers. Keep bullet style, spacing, and date formatting completely consistent across every section — inconsistency reads as carelessness, and carelessness is exactly what a hiring manager is screening for on a CV. Skip a photo unless the specific industry or country norm explicitly expects one; for most corporate and tech screening, a photo adds nothing and can introduce unconscious bias risk that works against you. Save your final file as a PDF (unless a job posting explicitly asks for a Word document), and name the file professionally: <code>FirstName-LastName-CV.pdf</code>, never <code>CV_final_v3_ACTUALLY_FINAL.pdf</code>.</p><p>Many companies, especially larger ones, run your CV through an Applicant Tracking System (ATS) before a human ever sees it. These systems extract your text to check for keyword matches, and they frequently mangle tables, text boxes, multi-column layouts, images, and headers/footers that contain contact information — sometimes dropping that content entirely. Keep your CV as a single-column document using standard section headings (\"Experience\", \"Skills\", \"Education\") rather than creative alternatives, so both the software and the human parsing it can find what they're looking for.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Turning Coursework and Projects Into Quantified Achievements",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>You Have More \"Experience\" Than You Think</h2><p>The biggest mistake early-career candidates make is treating their training projects as less legitimate than a job, and writing them accordingly: \"Built a website as part of coursework.\" That sentence tells an employer nothing about what you can actually do. Instead, treat every project exactly the way you would treat a paid role: describe the problem, the action you took, and the measurable result. This is the industry-standard <strong>CAR framework</strong> — Context, Action, Result. For example, instead of \"Learned to fix computer hardware issues,\" write: \"Diagnosed and resolved hardware faults across 15+ practice laptops during hands-on lab sessions, restoring 90% to full working order without part replacement, cutting average repair time from 2 hours to 45 minutes through a standardized triage checklist.\" The second version proves competence; the first only claims it.</p><p>If you genuinely have no employer to name, that's fine — name the project instead, and treat it as the \"employer\" line: <strong>\"Personal Project — Inventory Management App\"</strong> or <strong>\"Cohort Capstone — Client Onboarding Automation\"</strong> with dates, exactly as you would format a job. This keeps your CV format familiar to a reader's eye while being fully honest about your actual work history.</p>"
+                        },
+                        {
+                            "body": "<h3>Quantify Even When You Think You Can't</h3><p>Numbers are what separate a forgettable bullet from a memorable one, and you can find a number in almost any project if you look for the right kind: <em>scale</em> (how many users, records, devices, posts, tickets), <em>speed</em> (how much faster, how many hours saved), <em>scope</em> (how many features, pages, platforms), or <em>quality</em> (error rate reduced, uptime achieved, engagement increased). If you truly cannot measure something, estimate conservatively and say so honestly in interviews rather than inventing a false-precision number — but in practice, almost every technical or service project has a countable output: \"repaired 12 devices,\" \"wrote content that reached 4,000 views across three platforms,\" \"secured a test network against 5 simulated attack vectors,\" \"resolved 30 simulated support tickets with a 95% first-contact resolution rate.\"</p><p>Start every bullet with a strong action verb in the past tense — Built, Diagnosed, Automated, Configured, Migrated, Designed, Resolved, Secured — never \"Responsible for\" or \"Worked on,\" which describe a duty rather than an accomplishment. Aim for 3-5 bullets per project, each one line, each following the pattern: <strong>[Action verb] + [what you did] + [quantified result or scope] + [how, if it adds credibility]</strong>.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Tailoring Your CV Per Opportunity — and the Mistakes That Get You Rejected",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>One CV, Tailored Every Time</h2><p>Sending the exact same CV to every opportunity is one of the fastest ways to get filtered out, because job ads tell you almost exactly what keywords a recruiter or ATS is scanning for. Before you apply, read the posting and highlight the specific skills, tools, and phrases it repeats — then check that those exact words appear somewhere in your CV (assuming you genuinely have that skill; never claim one you don't). If a posting says \"React\" three times and your CV says \"JavaScript frameworks,\" change it to name React specifically. This isn't dishonest tailoring, it's translation: making sure the reader (human or software) can see the match that's already true about you.</p><p>Keep a \"master CV\" document with every project and bullet you've ever written, longer than one page, that you never send out as-is. For each application, copy from the master into a one-page tailored version, choosing the 3-4 most relevant projects and reordering your skills section to lead with what that specific posting cares about most. This takes 10-15 minutes per application and meaningfully raises your shortlist rate compared to a single generic version sent everywhere.</p>"
+                        },
+                        {
+                            "body": "<h3>Mistakes That Get CVs Rejected Before They're Read</h3><ul><li><strong>Typos and inconsistent formatting</strong> — a single typo in a technical CV reads as \"doesn't check their own work,\" which is fatal for technical and detail-driven roles. Read your CV backwards, line by line, to catch errors your brain auto-corrects when reading normally, and have one other person proofread it.</li><li><strong>An unprofessional email address</strong> — replace it with a simple firstname.lastname@ format.</li><li><strong>Listing responsibilities instead of achievements</strong> — \"Attended training sessions\" says nothing; \"Completed 40 hours of hands-on network configuration labs, including VLAN setup and firewall rule troubleshooting\" says everything.</li><li><strong>Unexplained or oddly formatted gaps</strong> — if you took time off, a short, honest one-liner (\"Career break for caregiving, 2023\") outperforms silence, which invites the reader to imagine worse.</li><li><strong>Generic, unquantified summaries</strong> — \"Hardworking team player passionate about technology\" could describe anyone; cut it entirely if you can't make it specific.</li></ul><h3>Listing Your Portfolio or GitHub Credibly</h3><p>A portfolio link only helps you if it's current and functional — test every link before you submit, and make sure your GitHub profile has a README, your best 2-3 repositories pinned, and clean commit messages, since employers who click through are judging what they find. List it in your header as a clean URL (e.g. <code>github.com/yourusername</code>), never as a raw, untitled hyperlink buried in a paragraph.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "CV & Resume Self-Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "CV & Resume Self-Check",
+                        "description": "A short check on CV structure, quantifying achievements, and tailoring for the ATS.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "If you have less than 3-5 years of professional experience, your CV should generally be kept to one page.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which bullet is written using the CAR (Context, Action, Result) framework correctly?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Responsible for computer repairs during training", "is_correct": false },
+                                    { "text": "Diagnosed and resolved hardware faults across 15+ practice laptops, restoring 90% to working order without part replacement", "is_correct": true },
+                                    { "text": "Learned about hardware troubleshooting", "is_correct": false },
+                                    { "text": "Worked on various repair tasks as assigned", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these are things an Applicant Tracking System (ATS) commonly struggles to parse correctly?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Multi-column layouts and text boxes", "is_correct": true },
+                                    { "text": "Contact information placed in a header or footer", "is_correct": true },
+                                    { "text": "Standard section headings like \"Experience\" and \"Skills\"", "is_correct": false },
+                                    { "text": "Tables used for page layout", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "It's best practice to send the exact same CV, unchanged, to every job you apply for.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "A candidate has no paid work history but completed several strong training projects. What should they do?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Leave the Experience section empty until they get a real job", "is_correct": false },
+                                    { "text": "List the projects in a \"Projects & Experience\" section, formatted the same way a job entry would be, with quantified bullets", "is_correct": true },
+                                    { "text": "Invent a fake employer to avoid looking inexperienced", "is_correct": false },
+                                    { "text": "Only describe the projects verbally in an interview, never in writing", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Finding and Winning Gigs & Freelance Work",
+            "description": "Learn exactly where early-career talent in tech, repair, marketing, and IT support finds real paying work, how to pitch cold, and how to price your first gigs.",
+            "order": 2,
+            "unlock_week": 3,
+            "lessons": [
+                {
+                    "title": "Where Early-Career People Actually Find Paid Work",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Four Real Channels, Not One Magic Platform</h2><p>Most beginners fixate on one channel — usually a freelance marketplace — and get discouraged when it's slow. In reality, your first paid work is likely to come from a mix of four channels, and you should be working all of them at once rather than waiting on one. <strong>1. Freelance platforms</strong> (relevant to web/software development, content writing, marketing, and design) work best once you have 2-3 portfolio pieces and a tightly written profile targeting one specific service rather than \"I do everything.\" Expect your first few proposals to go unanswered — this is normal, not a sign you're unqualified — and treat your first 2-3 completed jobs as building a review history more than earning meaningfully. <strong>2. Local business outreach</strong> is often faster and less competitive for repair, IT support, networking, and security services: small businesses, schools, and local offices frequently need help with device repair, network setup, or basic security hardening and have no easy way to find someone — a short, direct visit or call often converts faster than any online application.</p><p><strong>3. Referrals through your own network</strong> — family, neighbours, former classmates, cohort peers, and your cohort's community itself — convert at a far higher rate than cold applications, because trust is already partially established; simply telling everyone you know what you now do (\"I fix phones and laptops now\" or \"I build websites and manage social pages\") generates leads you'd never find by searching. <strong>4. Showing a portfolio directly</strong> — a simple one-page site, a document, or even a folder of before/after screenshots — turns an abstract claim (\"I can do social media marketing\") into visible proof, and should be ready before you start any outreach.</p>"
+                        },
+                        {
+                            "body": "<h3>Matching Channel to Track</h3><p>Different tracks favor different channels, and knowing this saves you wasted effort. Web and software-adjacent work (Frontend, Backend, AI Content, Channel/Content work) fits freelance platforms and referral-driven small business websites well. Repair-adjacent work (Laptop Doctor, Phone Fix Pro) converts best through local outreach — flyers at internet cafés, WhatsApp/Telegram community groups, partnerships with phone/laptop accessory shops willing to refer customers needing repairs, and word of mouth after your first few successful jobs. Marketing and content work (Inbox Income, AI Content Studio, Channel on Autopilot) converts well on freelance platforms but also directly through cold outreach to small businesses with a visibly outdated or absent online presence — you can literally point at their weak Instagram page as your opening line. Security and networking work (Cyber Shield, Network Navigator, IT Support Pro) is harder to find on general marketplaces early on; local SMEs, schools, religious/community organizations, and referrals from other early-career technicians in your same field tend to be the most realistic first doors, since larger clients usually want a track record you won't have yet.</p><p>Whatever your track, treat your first three to five gigs primarily as reputation-building, not income-maximizing — the testimonial, the referral, and the portfolio piece they generate are usually worth more to your next twelve months than the fee itself.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Cold Outreach That Works: Templates and Scripts",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Anatomy of a Message That Gets Answered</h2><p>Cold outreach fails almost every time for the same reason: it's about the sender, not the recipient. A message that opens with \"Hi, I'm a web developer looking for opportunities\" asks the reader to do the work of figuring out why they should care. Flip it: lead with something specific to them. A working template for a local business: <em>\"Hi [Name], I noticed [Business]'s website doesn't display properly on mobile / your Instagram hasn't posted in a few months / your Wi-Fi setup looked like it might be due for a review when I visited. I'm a [track] specialist based in [area] and I help small businesses like yours with exactly this — would you be open to a quick 10-minute chat this week about what a fix might look like?\"</em> This works because it names a real, specific, visible problem (do actual reconnaissance before sending), offers a low-commitment next step (10 minutes, not \"hire me\"), and positions you as solving their problem rather than needing a favor.</p><p>For referral asks to your own network, be direct and specific rather than vague: instead of \"let me know if you hear of anything,\" try <em>\"I've just finished training in [skill] and I'm looking for my first 2-3 clients to build my portfolio — if you know anyone who needs [specific service, e.g. their laptop fixed or a simple website], I'd really appreciate an introduction.\"</em> Specificity makes it easy for someone to actually think of a person and act on your behalf.</p>"
+                        },
+                        {
+                            "body": "<h3>Following the Rules of the Room</h3><p>On freelance platforms, your proposal should open with the one sentence proving you read the actual job post (mention a specific detail from it), followed by one or two lines on relevant experience with a number if possible, and end with a direct question or next step — never a generic copy-pasted paragraph, which experienced clients recognize and skip instantly. Keep proposals under 150 words; brevity itself signals competence and respect for the client's time.</p><p>Whatever channel you use, send a follow-up if you hear nothing after 4-5 business days — one polite, short message, not repeated pestering: <em>\"Hi [Name], just following up on my note from last week in case it got buried — happy to answer any questions or share more examples of my work.\"</em> Most beginners give up after zero replies to a single message; a single well-timed follow-up meaningfully raises response rates because inboxes are noisy and a good message is often simply missed the first time, not rejected.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Pricing Your First Gigs and Turning Clients Into Testimonials",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Pricing When You Have No Track Record Yet</h2><p>Pricing your first few gigs is less about \"what am I worth\" in the abstract and more about a deliberate strategy: price low enough relative to the market to remove hesitation and win the job, while never pricing so low that the client assumes the work is low quality or that you don't value your own time. A workable approach is to research 3-5 comparable service listings or ask peers/mentors what similar early-career work commands locally, then price at the lower end of that realistic range — not at zero, and not dramatically undercutting everyone, which attracts the wrong kind of client and devalues the whole field. State your price clearly and confidently rather than apologetically (\"My rate for this is ₦[X]\" rather than \"I was thinking maybe around ₦[X], if that's okay?\"), and for project-based work (a repair, a website, a marketing campaign), quote a flat project fee rather than an hourly rate when possible — clients generally find a fixed number easier to say yes to than an open-ended hourly estimate.</p><p>Once you have 3-5 completed gigs and visible proof of quality, raise your rates — most freelancers under-price for far too long out of fear of losing clients, when in reality a rate increase after real proof of competence is expected and rarely costs you the clients worth keeping.</p>"
+                        },
+                        {
+                            "body": "<h3>Asking For and Using Testimonials</h3><p>A testimonial is one of the highest-leverage assets you can build in your first months, and most clients are happy to give one — they simply need to be asked at the right moment, with the right prompt. Ask immediately after delivering the work and receiving positive feedback (not weeks later, when the moment and their goodwill have faded), and make it easy by asking a specific question rather than \"can you write me a review\": <em>\"I'm building out my portfolio — would you be willing to share a couple of sentences on what it was like working together and what changed after the work was done? Even 2-3 lines would help a lot.\"</em> Specific prompts produce specific, more credible testimonials than generic ones.</p><p>Once collected, use testimonials in three places: on your portfolio page next to the relevant project, as a screenshot you can share in future proposals (with the client's permission), and as a direct quote pulled into your CV's summary line if it's strong enough (\"Client feedback: 'fixed our network issue same-day, explained everything clearly'\"). A handful of specific, attributed testimonials from real people will do more to win your next client than almost anything else you can put in a pitch, because they remove the single biggest hesitation a new client has: not knowing if you'll actually deliver.</p>"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Interviews and Professional Presence",
+            "description": "Prepare for interviews and client calls with a repeatable framework, set up a simple professional online presence, and follow up in a way that keeps doors open.",
+            "order": 3,
+            "unlock_week": 3,
+            "lessons": [
+                {
+                    "title": "Preparing for and Running a Strong Interview or Client Call",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Preparation That Actually Changes the Outcome</h2><p>Most interview anxiety comes from uncertainty, and most uncertainty is fixable with concrete preparation rather than generic \"just be confident\" advice. Before any interview or client call, do three things: research the company or client (their website, recent social posts, what they seem to need), prepare 3-4 stories from your training or projects using the STAR framework (Situation, Task, Action, Result — a close cousin of the CAR framework from your CV work) so you can answer behavioral questions on the spot, and prepare 2-3 specific questions to ask them (about the role, the team, or, for a client, their business goals) — asking nothing signals disinterest, and generic questions like \"what's the culture like\" signal you didn't prepare.</p><p>On the practical side: test your tech setup (camera, mic, internet) at least an hour before any video call, join 2-3 minutes early rather than exactly on time, dress a notch more formally than you think is necessary, and have a notepad ready to jot down details you'll want to reference in your follow-up message. For an in-person interview or client visit, confirm the location the day before and plan to arrive 10-15 minutes early, no more.</p>"
+                        },
+                        {
+                            "body": "<h3>Handling Nerves and Difficult Questions in the Room</h3><p>If you're asked something you don't know, do not bluff — bluffing is far more damaging than an honest \"I haven't worked with that specifically, but here's how I'd approach figuring it out\" followed by a genuine attempt at reasoning through it out loud. Interviewers and clients are often testing your problem-solving process, not just your existing knowledge, and a thoughtful \"I don't know, but here's my plan to find out\" frequently lands better than a shaky guess. If your mind goes blank, it's completely acceptable to say \"That's a good question, give me a moment to think\" and pause — a two-second silence feels much longer to you than it does to the person listening.</p><p>For salary or rate questions, have a number ready in advance (from your pricing research) rather than being caught off guard, and if pressed before you want to answer, it's fine to say \"I'd like to understand the full scope of the role/work first, but I'm expecting something in the range of ₦[X]-₦[Y] based on my research.\" Ending the call, thank them specifically for something discussed (\"Thanks especially for walking me through the team's current project\") rather than a generic \"thanks for your time\" — it's a small detail that makes you memorable.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "The \"Tell Me About a Project You Built\" Framework",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why This Question Decides So Much</h2><p>For early-career candidates with no long job history, \"tell me about a project you've built\" or \"walk me through something you've worked on\" is often the single most important question in the whole interview or client call, because it's your best chance to demonstrate real competence rather than describe it abstractly. Most candidates answer it badly by either rushing through a flat technical summary or rambling without structure. Use this four-part structure every time: <strong>1. The problem</strong> — one sentence on what the project was for and why it mattered (\"I built a small inventory tracker because a local shop owner was managing stock on paper and losing track of items\"). <strong>2. Your specific role and approach</strong> — what you actually did and why you made the choices you made, not just a list of technologies (\"I chose a simple spreadsheet-backed system rather than a full database because the shop had no reliable internet, and it needed to work offline\"). <strong>3. A challenge and how you solved it</strong> — this is the part interviewers listen for most closely, because it reveals how you think under difficulty, not just whether things went smoothly (\"Partway through, I realized the barcode scanner I'd planned to use wasn't compatible, so I reworked the input to use a simple product-code lookup instead\"). <strong>4. The result and what you'd do differently</strong> — a concrete outcome plus one honest note on what you'd improve with more time, which shows self-awareness rather than false perfection.</p>"
+                        },
+                        {
+                            "body": "<h3>Practicing It Out Loud</h3><p>Write out this four-part answer for your two or three strongest projects in advance, then practice saying it out loud — not reading it — until it takes 60-90 seconds and sounds natural rather than memorized. Recording yourself on your phone and listening back is one of the fastest ways to catch filler words (\"um\", \"like\", \"basically\") and rambling tangents. Keep your first pass short and structured; if the interviewer or client wants more technical depth, they will ask a follow-up question, and diving into unrequested technical detail too early is a common way candidates lose an interviewer's attention. This same structure works identically well whether you're talking to a technical hiring manager or a non-technical small business client — only the level of technical vocabulary in step 2 should change.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Your Simple Professional Online Presence",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Minimum That Actually Matters</h2><p>You do not need a complicated personal website to look credible online — you need three things to exist and be consistent: a simple portfolio (even a single page listing 2-4 projects with a short description, the tools used, and a link or screenshot each), a professional profile on a career networking platform with a clear headline and summary matching your CV's language, and consistency of your name, photo, and description across both so someone checking you out finds the same person and story everywhere. A one-page portfolio can genuinely be built in an afternoon using a simple site builder, a document shared as a public link, or even a well-organized folder of screenshots and descriptions shared as a PDF — polish matters far less than clarity and evidence of real work.</p><p>Your professional profile summary should mirror your CV's positioning: lead with what you do and for whom (\"I help small businesses fix and maintain their laptops and networks\" rather than \"Aspiring IT professional\"), and update it the moment you finish a new project or gig, since an outdated profile is often worse than none at all — it signals inactivity to anyone checking before reaching out to you.</p>"
+                        },
+                        {
+                            "body": "<h3>What It Means to Be Considered for an Internship Referral</h3><p>As you build a track record through this cohort — completed modules, strong project work, positive gig outcomes — you may be flagged internally as a candidate the platform considers for its internship referral program with partner organizations. It's worth understanding honestly what that means: being considered for a referral reflects demonstrated performance during the program, not a placement guarantee. A referral is an introduction — it gets your profile and work in front of a partner organization, but the partner organization always makes its own independent hiring decision, based on its own process and needs at that time. Treat a referral, if it comes, the same way you'd treat any other warm introduction: a valuable opening you still have to earn through your own preparation, professionalism, and follow-through — not a finish line. The most reliable way to be well-positioned for it is simply the work this whole course has covered: a strong CV, real completed project work, and consistent, professional communication.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Following Up Professionally After an Interview or Gig Pitch",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Follow-Up Most People Skip</h2><p>A thoughtful follow-up message is one of the easiest ways to stand out, precisely because most candidates never send one. Within 24 hours of an interview or client call, send a short thank-you message that does three things: thanks them for their time, references one specific detail from the conversation (proving you were genuinely engaged, not sending a template), and reaffirms your interest or next step. For example: <em>\"Thank you for taking the time to speak with me today, especially for walking me through how your team handles [specific detail discussed]. I'm excited about the opportunity to [contribute X / help with Y], and I'm happy to share any further examples of my work if useful. Looking forward to hearing about next steps.\"</em> Keep it under 100 words — this is a courtesy note, not another pitch.</p><p>If you haven't heard back within the timeframe they mentioned (or after about a week if no timeframe was given), one polite check-in is appropriate and expected, not pushy: <em>\"Hi [Name], I hope you're well — just checking in on the status of [the role / the project discussion], as I remain very interested. Happy to answer any further questions in the meantime.\"</em> Send at most one follow-up after that; beyond that, respect their timeline and move your energy to your other active leads.</p>"
+                        },
+                        {
+                            "body": "<h3>Handling Outcomes Either Way</h3><p>If you're turned down, reply graciously and ask one specific question: <em>\"Thank you for letting me know, and for considering my application. If you have a moment, I'd really appreciate any feedback on what I could improve for future opportunities.\"</em> Many rejections come with no explanation by default, but a polite, specific ask sometimes produces genuinely useful feedback, and even when it doesn't, responding professionally keeps the door open — hiring managers and clients remember candidates who handled a \"no\" with grace, and roles/gigs reopen more often than people expect. If you're offered the role or gig, confirm details in writing (start date, pay, scope) before you begin, so both sides share the same expectations from day one — a simple written confirmation prevents the majority of early disputes over scope or payment.</p>"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "assignments": [
+        {
+            "kind": "project",
+            "title": "Build Your Tech CV/Resume",
+            "description": "Rewrite your CV from scratch using the structure, quantification, and tailoring techniques from Module 1, aimed specifically at your cohort track.",
+            "instructions": "Using the framework from \"CV & Resume That Get Noticed,\" write a complete, one-page CV tailored to the technical track you're studying in this cohort. Start from a real or realistic job posting or gig listing in your field (find an actual one online, or use a description of typical entry-level work in your track), and tailor your CV's language and skills section to match it. Include a Header, Professional Summary, Skills (grouped by category), Projects & Experience (using at least 2 of your cohort projects written with quantified CAR-framework bullets), Education & Training, and Certifications if applicable. Submit your finished CV as a single PDF, along with a one-sentence note on which job/gig posting you tailored it to.",
+            "requirements": "- One page maximum\n- Includes a 2-3 line Professional Summary tailored to your track\n- Skills grouped under clear category headings\n- At least 2 project bullets written using the CAR framework (Context, Action, Result) with a real number in each\n- No spelling or formatting inconsistencies (proofread at least once)\n- Includes a working link to a portfolio, GitHub, or professional profile if you have one\n- Saved and submitted as a PDF named FirstName-LastName-CV.pdf\n- A one-sentence note identifying the job/gig posting you tailored the CV to",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 120
+        }
+    ]
+}

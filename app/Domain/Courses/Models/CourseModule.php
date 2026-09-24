@@ -11,7 +11,14 @@ class CourseModule extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['course_id', 'title', 'description', 'order'];
+    protected $fillable = ['course_id', 'title', 'description', 'order', 'unlock_week'];
+
+    protected function casts(): array
+    {
+        return [
+            'unlock_week' => 'integer',
+        ];
+    }
 
     public function course(): BelongsTo
     {

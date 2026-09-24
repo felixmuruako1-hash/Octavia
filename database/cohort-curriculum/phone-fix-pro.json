@@ -1,0 +1,759 @@
+{
+  "course": {
+    "title": "Phone Fix Pro: Hardware & Software Repair Bootcamp",
+    "subtitle": "A 6-week hands-on bootcamp in smartphone hardware and software repair, from first screwdriver to first paying customer.",
+    "description": "Phone Fix Pro is a 6-week hands-on bootcamp that turns absolute beginners into confident smartphone repair technicians. Over six structured weeks you'll learn how phones are built, how to diagnose hardware and software faults, and how to safely repair screens, batteries, charging ports, and water-damaged boards. You'll also master the software side of repair, including backups, data recovery, and OS troubleshooting, plus the ethics and business skills needed to run a trustworthy repair practice. By the end, you'll be able to handle the most common phone repairs and start taking on real customers.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 550,
+    "tags": ["phone-repair", "smartphones", "computer-engineering", "hardware", "cohort"],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Smartphone Anatomy & Safe Opening",
+      "description": "Learn how a smartphone is built, from its motherboard and screen to its battery and charging circuit, and how to open a device safely without causing damage.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "Welcome to Phone Fix Pro: How This Bootcamp Works",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Welcome to the Bootcamp</h2><p>Over the next six weeks you're going to learn how to take apart, diagnose, and repair the device that most of your customers will carry every single day: the smartphone. This course is split into two halves. Weeks 1 and 2 are free for every enrolled student and cover the foundations you need before you touch a screwdriver: how phones are built, and how to think like a technician when a customer hands you a broken device. Weeks 3 through 6 are the paid, hands-on core of the program, where you'll actually replace screens, batteries, and charging ports, recover water-damaged boards, fix software problems, and learn how to run a repair business the right way.</p><p>Every module ends with a short quiz to check your understanding before you move on, and the course includes two practical assignments where you'll apply what you've learned to a real or simulated device. Treat this like an apprenticeship: read carefully, take notes, and don't skip the diagnostic thinking in favor of jumping straight to fixing things.</p>" },
+            { "body": "<h3>The Repair Technician's Mindset</h3><p>The best repair technicians are not the fastest with a screwdriver, they are the most disciplined about safety and diagnosis. Three habits will separate you from someone who just watched a video once: first, always diagnose before you disassemble, because guessing wastes parts and customer trust. Second, always protect the customer's data and property, since a phone often holds someone's entire digital life. Third, always know where the ethical and legal line is, especially around device locks and ownership, which we cover in detail in Week 6.</p><p>You'll also build a habit of documenting your work. Every repair in this course should be treated as if a customer is watching over your shoulder: note the symptoms, the tools you used, and the outcome. This habit alone will make you dramatically better at diagnosing similar faults faster in the future.</p>" },
+            { "body": "<h3>What You'll Be Able to Do by Week 6</h3><ul><li>Explain how a smartphone's board, screen, battery, and charging circuit work together</li><li>Run a structured diagnosis on no-charge, boot loop, network, and water-damage faults</li><li>Replace a screen, battery, and charging port safely</li><li>Recover a water-damaged phone and troubleshoot board-level faults</li><li>Reinstall software, back up data safely, and recover data from damaged devices</li><li>Price repairs fairly and refuse jobs that raise ethical or legal red flags</li></ul>" }
+          ]
+        },
+        {
+          "title": "Anatomy of a Smartphone: Boards, Screens, and Batteries",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>The Motherboard: Brain of the Phone</h2><p>The motherboard (or mainboard) is the central circuit board that everything else connects to. At its heart sits the System-on-Chip (SoC), which packages the processor, graphics unit, and often the modem into a single chip. Next to it you'll usually find RAM and storage, either as separate chips or stacked together in a package-on-package design. A component called the PMIC, or Power Management IC, regulates and distributes power from the battery to every other chip on the board at the correct voltage. Damage or failure of the PMIC is one of the most common reasons a phone will not power on at all, and we'll cover diagnosing it in Module 4.</p><p>Ribbon or flex cables connect the motherboard to the screen, battery, charging port, speakers, and cameras. These thin, foldable cables are one of the most fragile parts of any repair, since a crease, tear, or bent pin can cause a fault that looks like a completely different problem, such as a phone that reboots randomly after being dropped.</p>" },
+            { "body": "<h3>Screens: LCD vs OLED</h3><p>A phone screen is actually two layers bonded together: the display, which produces the image, and the digitizer, which senses your touch. On an LCD (Liquid Crystal Display), a backlight shines through liquid crystal layers and color filters to produce the image, meaning the backlight is a separate, replaceable-in-theory layer. On an OLED (Organic Light-Emitting Diode) display, every individual pixel produces its own light, so there is no separate backlight layer at all. This is why OLED screens can achieve true black (pixels simply turn off) and tend to be thinner and more flexible, but it also makes them more prone to pressure marks, creasing, and burn-in over time.</p><p>When a customer says only the touch is broken but the picture looks fine, or the picture is broken but touch still works in the affected area, that tells you whether you're dealing with a digitizer fault, a display fault, or in most modern phones, a single fused assembly that must be replaced as one unit.</p>" },
+            { "body": "<h3>Batteries: Chemistry and Safety</h3><p>Nearly all modern phones use lithium-ion or lithium-polymer batteries. These batteries store a large amount of energy in a small package, which is exactly why they must be handled with care. A punctured, bent, overheated, or overcharged lithium battery can catch fire or explode. A batteries's chemical cells can degrade with age and heavy use, causing the pack to physically swell, a serious warning sign that means the battery must be replaced immediately and never bent, punctured, or forced back into a tight case. You will practice safe battery handling extensively in Module 3.</p>" }
+          ]
+        },
+        {
+          "title": "Charging Circuits and Power Delivery Explained",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>How Charging Actually Works</h2><p>When you plug a cable into a phone, power travels from the wall adapter, through the cable, into the charging port, across a small flex cable or board connector, and into the charging IC on the motherboard. The charging IC negotiates how much voltage and current to accept (this is what USB Power Delivery and fast-charging standards are managing), then feeds regulated power to the battery charge controller, which safely tops up the battery cells without overcharging them. Once the phone is unplugged, the PMIC takes over, drawing power out of the battery and distributing it to the rest of the board at the voltages each component needs.</p><p>Understanding this chain matters because a no-charge complaint could be caused by a fault at almost any link: a worn cable, a damaged port, a failed charging IC, a swollen or dead battery, or even a software bug that mismanages charging. Module 2 will give you a structured way to work through this chain instead of guessing.</p>" },
+            { "body": "<h3>Common Charging Circuit Components</h3><ul><li><strong>Charging IC</strong>: negotiates power delivery and manages the charge current going to the battery</li><li><strong>Filter and protection components</strong>: small capacitors, inductors (coils), and fuses that smooth and protect the power path</li><li><strong>Charging port</strong>: the physical connector, either a separate flex cable assembly or soldered directly to the board</li><li><strong>Battery connector</strong>: a small clip-in connector linking the battery to the board, often the first thing you disconnect during any repair</li></ul><p>Each of these can fail independently, which is why experienced technicians test the charging path step by step rather than assuming the whole thing is broken.</p>" },
+            { "body": "<h3>Why Charging Faults Are So Common</h3><p>The charging port is one of the most mechanically stressed parts of a phone. It is plugged and unplugged thousands of times, collects pocket lint and dust, and sits at the bottom edge of the device where liquid is most likely to enter and where drops cause the most physical shock. Corrosion from even a small splash can bridge pins inside the port and cause anything from a no-charge fault to a dangerous short circuit. This is why charging port cleaning and inspection is often the very first physical check in any diagnostic workflow, well before you assume a part needs replacing.</p>" }
+          ]
+        },
+        {
+          "title": "Building Your Repair Toolkit and Safe Opening Techniques",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Your Essential Toolkit</h2><ul><li>Precision screwdriver set (Phillips, Torx, and pentalobe bits for various phone brands)</li><li>Plastic spudgers and opening picks (never metal, to avoid scratching or short-circuiting the board)</li><li>Suction cup or opening tool for lifting screens</li><li>Heat gun or hot air rework station, for softening adhesive</li><li>Anti-static wrist strap and mat</li><li>Fine-tipped tweezers</li><li>A digital multimeter</li><li>A magnetic screw mat or small labeled containers to track screw positions</li></ul><p>You do not need every advanced tool on day one. Start with the screwdriver set, spudgers, a suction cup, and a heat source, and add a multimeter and soldering equipment as you progress into Modules 3 and 4.</p>" },
+            { "body": "<h3>Safe Opening Procedure</h3><p>Before opening any device, power it off completely. Apply gentle, even heat around the screen edges or back cover to soften the factory adhesive, then use a suction cup and plastic pick to create a small gap, working around the edge slowly rather than forcing one corner. As soon as you're inside the case, the very first thing you should do is disconnect the battery connector from the motherboard. This removes power from the board entirely, protecting you from short circuits and protecting the board from a spudger accidentally bridging two contacts while live.</p><p>As you remove screws, place them in a labeled layout (a screw mat or a photo of each step works well) since screws of different lengths in the wrong holes can punch through the board on reassembly. Keep flex cable connectors seated until you specifically need to remove them, and always lift connectors straight up rather than peeling at an angle.</p>" },
+            { "body": "<h3>ESD and Workspace Safety</h3><p>Electrostatic discharge (ESD), the static shock you sometimes feel touching a doorknob, is usually harmless to you but can silently destroy sensitive board components. Wear an anti-static wrist strap connected to a grounded mat whenever you're working on an open board, and avoid working on carpet in dry weather without grounding yourself first. Keep your workspace organized and free of clutter, work under good lighting, and never eat or drink near an open device, since a spilled drink at your own bench causes exactly the kind of water damage you're learning to repair for customers.</p>" }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 1 Check: Smartphone Anatomy & Safe Opening",
+            "description": "Test your understanding of smartphone components, charging circuits, and safe device-opening procedures.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the primary role of the PMIC in a smartphone?",
+                "points": 1,
+                "options": [
+                  { "text": "It manages and regulates power distribution across the board", "is_correct": true },
+                  { "text": "It stores user photos and app data", "is_correct": false },
+                  { "text": "It displays the image on the screen", "is_correct": false },
+                  { "text": "It connects the phone to the cellular network", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "OLED displays require a separate backlight layer, just like LCD screens.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What should you do first after opening a smartphone's case for repair?",
+                "points": 1,
+                "options": [
+                  { "text": "Disconnect the battery connector from the motherboard", "is_correct": true },
+                  { "text": "Immediately power the device on to check it still works", "is_correct": false },
+                  { "text": "Remove and clean the SIM card", "is_correct": false },
+                  { "text": "Apply glue to any loose-looking components", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are standard items in a basic phone repair toolkit? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Precision screwdriver set", "is_correct": true },
+                  { "text": "Anti-static wrist strap", "is_correct": true },
+                  { "text": "Plastic spudger or prying tools", "is_correct": true },
+                  { "text": "Heat gun or hot air station", "is_correct": true },
+                  { "text": "Metal kitchen knife", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A swollen lithium-ion battery should be handled carefully and never punctured or bent.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Building a Fault-Diagnosis Workflow",
+      "description": "Develop a systematic approach to diagnosing common phone problems, from no-charge symptoms to boot loops, network faults, and water damage, before you ever pick up a tool.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "The Repair Technician's Mindset: Diagnose Before You Fix",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Why Diagnosis Comes First</h2><p>New technicians often want to jump straight to a fix: the phone won't charge, so they order a new charging port. Sometimes that's correct, but often the real problem is a bent pin, a software glitch, or a dead battery, and the customer ends up paying for a part they didn't need while the actual fault remains. A structured diagnosis costs a few extra minutes up front but saves you wasted parts, wasted time, and damaged trust. Professional shops that build a reputation for honesty almost always share this one habit: they diagnose thoroughly and explain their reasoning to the customer before recommending a repair.</p>" },
+            { "body": "<h3>The Diagnostic Interview</h3><p>Every diagnosis starts with good questions to the customer, since they know things you can't observe just by looking at the device. Ask when the problem started, whether it followed a drop or exposure to liquid, whether it happens with every charger and cable or only specific ones, and whether any troubleshooting has already been attempted (like a factory reset, which changes what you should suspect). Write these answers down. They will guide which checks you run first and can save you from disassembling a phone unnecessarily.</p>" },
+            { "body": "<h3>Isolating Variables</h3><p>Diagnosis is largely about isolating variables one at a time. If a phone won't charge, don't assume the phone is at fault, test with a cable and adapter you know are good first. If a screen looks discolored, test whether the discoloration moves when you gently flex the assembly (suggesting a connector issue) or stays fixed (suggesting panel damage). This swap-test methodology, changing one variable at a time and observing the result, is the single most valuable diagnostic habit you can build, and it applies to hardware and software problems alike.</p>" }
+          ]
+        },
+        {
+          "title": "No-Power and No-Charge Faults: A Diagnostic Checklist",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>No Power vs No Charge</h2><p>These two complaints sound similar but point to different problems. A no-charge phone still turns on and runs normally on whatever battery charge remains, but the battery percentage does not go up when plugged in. A no-power phone will not turn on at all, even when plugged into a wall charger, which usually points further upstream in the chain, toward the battery, the PMIC, or a deeper board fault. Correctly separating these two symptoms during your customer interview will save you significant diagnostic time.</p>" },
+            { "body": "<h3>A Step-by-Step Checklist</h3><ul><li>Visually inspect the charging port for lint, corrosion, or bent pins using a flashlight and magnification</li><li>Try at least two different known-good cables and two different adapters</li><li>Check whether the device shows any charging indicator (a charging icon, a vibration, or an LED) at all</li><li>Measure voltage at the port with a multimeter if the phone shows absolutely no response</li><li>Check the battery's own voltage after disconnecting it from the board</li><li>Inspect the battery connector and board-side pins for corrosion or damage</li></ul><p>Work through this list in order, from least invasive (visual inspection) to most invasive (opening the device), and note the result of each step in your repair log.</p>" },
+            { "body": "<h3>When to Escalate to Board-Level Diagnosis</h3><p>If the port is clean, the cables and adapters are confirmed good, and the battery itself reads a normal voltage, but the phone still shows zero response, you're likely looking at a deeper fault: a failed charging IC, a blown fuse, or PMIC damage. These faults require the board-level diagnostic tools and techniques covered in Module 4, including multimeter testing in diode mode and short-circuit detection. Recognizing when a problem has moved beyond basic checks, rather than continuing to guess, is what separates a competent technician from a frustrated one.</p>" }
+          ]
+        },
+        {
+          "title": "Boot Loops, Network Issues, and Software Symptoms",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Boot Loops Explained</h2><p>A boot loop happens when a phone starts to power on, shows a logo or brief flash of life, then restarts or shuts off again, repeating the cycle without ever fully loading. Boot loops can be caused by a corrupted operating system, a failed software update that didn't complete cleanly, a battery that can't sustain enough current for the boot process, or in more serious cases, hardware damage to the board itself. Because the same symptom can point to very different causes, a boot loop is a perfect example of why you diagnose in a structured order rather than immediately reflashing the software or immediately replacing hardware.</p>" },
+            { "body": "<h3>Network and Signal Faults</h3><p>A phone showing no service or weak signal can be affected by several unrelated causes: a damaged antenna flex cable (common after a drop or a screen replacement where a connector wasn't reseated properly), a SIM card that isn't seated correctly or has failed, a genuine network outage from the carrier, a corrupted baseband (the software that manages cellular radio functions), or in some cases, a carrier lock that restricts which networks the phone can join. Testing with a different SIM card, checking signal in a different location, and confirming whether other phones on the same network have service are quick, low-cost ways to narrow down the cause before opening the device.</p>" },
+            { "body": "<h3>Software vs Hardware Symptoms: A Quick Triage</h3><p>As a general rule, symptoms that are inconsistent, or that appeared right after an update, restart, or app install, lean toward software causes. Symptoms that are consistent, that appeared right after a drop or liquid exposure, or that change when you physically flex or press the device, lean toward hardware causes. This is only a starting heuristic, not a final answer, but it will help you decide where to begin: with a software reinstall (Module 5) or with a physical inspection (Modules 3 and 4).</p>" }
+          ]
+        },
+        {
+          "title": "Water Damage: Immediate Response and Safe Triage",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>The First Ten Minutes Matter</h2><p>What happens in the minutes right after a phone gets wet often determines whether it can be saved. If a device is still on, power it off immediately, since a live circuit sitting in moisture is far more likely to short and cause permanent damage than the same circuit powered off. Do not plug it in to charge, do not press the power button repeatedly to test it, and remove the SIM tray if it's easily accessible. Every one of these instincts, checking if it still works, trying to charge it, is exactly the wrong move, because it risks driving current through a wet, potentially bridging circuit.</p>" },
+            { "body": "<h3>Isolating the Battery Before Power-On</h3><p>This is one of the most important safety rules in this entire course: never power on a device you suspect has water damage before you have opened it and disconnected the battery. Moisture inside the case can bridge two points on the board that were never meant to touch, and applying power, even just by pressing the power button, can complete a short circuit through that bridge. This can permanently destroy components that might otherwise have survived, and in rare cases creates a real fire risk from a shorted lithium battery. Always disassemble, disconnect the battery connector, and visually inspect for moisture and corrosion before any power is reapplied to the board.</p>" },
+            { "body": "<h3>Drying and Initial Assessment</h3><p>Skip the popular rice myth, rice does not reliably draw out moisture from inside a sealed phone and can leave dust in the ports. Once the battery is disconnected, gently pat the visible components dry and let the open board air-dry in a low-humidity area. At this stage your job is assessment, not full recovery: look for white or green corrosion buildup on connectors and board pins, note which areas show moisture, and photograph what you find. Module 4 covers the full professional cleaning process using isopropyl alcohol; for now, focus on stopping further damage and documenting what you observe.</p>" }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 2 Check: Fault-Diagnosis Workflow",
+            "description": "Test your ability to diagnose no-charge faults, boot loops, network issues, and safely triage water damage.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A phone won't turn on with any charger, but a multimeter shows normal voltage at the charging port. What should you suspect?",
+                "points": 1,
+                "options": [
+                  { "text": "A fault further along the charging path, such as the battery or a board component", "is_correct": true },
+                  { "text": "The wall socket is broken", "is_correct": false },
+                  { "text": "The phone's case is too tight", "is_correct": false },
+                  { "text": "The SIM card is faulty", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Boot loops are always caused by a hardware fault.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are common causes of network or signal issues on a phone? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Damaged antenna flex cable", "is_correct": true },
+                  { "text": "SIM card not seated properly", "is_correct": true },
+                  { "text": "Carrier network outage", "is_correct": true },
+                  { "text": "Corrupted baseband software", "is_correct": true },
+                  { "text": "A new wallpaper image", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the single most important first action when a device has been dropped in water?",
+                "points": 1,
+                "options": [
+                  { "text": "Power it off immediately and do not attempt to charge it", "is_correct": true },
+                  { "text": "Plug it in to see if it still charges", "is_correct": false },
+                  { "text": "Shake it vigorously to remove water", "is_correct": false },
+                  { "text": "Place it in direct sunlight to dry", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Before powering on a water-damaged device, you should disconnect the battery and inspect for corrosion first.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Screen, Battery & Charging Port Replacement",
+      "description": "Get hands-on with the three most common smartphone repairs: screen replacement, battery replacement, and charging port repair, plus safe reassembly and testing.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "Screen Replacement Walkthrough: LCD vs OLED",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            { "body": "<h2>Preparing for Screen Replacement</h2><p>Start every screen replacement the same way: power the device off, open the case using the heat-and-pry technique from Module 1, and disconnect the battery connector before touching the screen's own connectors. Most screens are held down with a combination of screws around the frame and strong adhesive along the edges. Apply gentle, even heat to soften this adhesive, and lift the old screen slowly, watching for one or two small flex cables (for the display and the fingerprint sensor or home button on some models) still connecting it to the board. Disconnect these carefully with a plastic pick, lifting straight up rather than peeling sideways, which can tear the delicate connector.</p>" },
+            { "body": "<h3>LCD vs OLED Replacement Differences</h3><p>Because OLED panels are thinner and more flexible than LCD panels, they are more sensitive to pressure during removal and installation, a firm press in the wrong spot can create a permanent dark spot or line. OLED replacement parts also vary more widely in quality, since some are new, some are refurbished with a reused frame, and lower-quality aftermarket panels may show a slight color or brightness mismatch. LCD replacements are generally more tolerant of handling but are usually thicker, and because they use a physical backlight, a damaged backlight layer can sometimes be diagnosed and, on some repairable models, is a distinct failure from the LCD glass itself.</p>" },
+            { "body": "<h3>Testing Before Final Assembly</h3><p>Before you commit to a final, glued-down assembly, reconnect the battery and power the phone on with the new screen still loosely in place, resting on top of the frame rather than sealed. Check that the full display lights up evenly with no dead spots, and test touch responsiveness across the entire surface, including the very edges, where digitizer faults often show up first. Only once you've confirmed the new screen works correctly should you disconnect the battery again and proceed to permanent adhesive application. Skipping this test step is one of the most common and costly mistakes new technicians make, since discovering a faulty replacement part after full reassembly means redoing the entire job.</p>" }
+          ]
+        },
+        {
+          "title": "Battery Replacement: Safety, Adhesive Removal, Calibration",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            { "body": "<h2>Battery Safety First</h2><p>Lithium batteries are the single highest safety risk in phone repair. Never puncture, bend, crush, or apply excessive heat to a battery, whether it's the old one you're removing or the new replacement. If a battery is already visibly swollen, treat it as an active hazard: handle it minimally, keep it away from anything flammable, and dispose of it through a proper battery recycling channel rather than regular trash. If a battery is punctured or begins to smoke or swell rapidly while you're working, move it to a safe, non-flammable surface immediately and do not attempt to extinguish a lithium fire with water.</p>" },
+            { "body": "<h3>Removing Adhesive Safely</h3><p>Most modern batteries are held in place with adhesive pull-tabs designed to let you stretch and remove the strip cleanly. Pull these tabs slowly and at a low, consistent angle rather than yanking them, since a torn tab forces you to fall back on prying, which is far riskier. When tabs fail or a device has no pull-tabs, apply a small amount of isopropyl alcohol along the battery edge to help soften the adhesive, wait for it to work in, and use a plastic (never metal) prying tool with patience, working from multiple edges rather than forcing one corner. Speed is the enemy here; nearly every battery-related workshop accident comes from forcing a stuck battery rather than taking the extra few minutes to loosen it properly.</p>" },
+            { "body": "<h3>Calibration After Replacement</h3><p>A brand-new battery's fuel gauge (the software system estimating charge percentage) is not yet calibrated to the battery's real characteristics, which can cause the percentage reading to jump erratically or misreport for the first few cycles. After installing a new battery, let the customer's device run a full charge to 100 percent, then use it normally down to a low single-digit percentage, and charge back to full at least once. This calibration cycle helps the phone's software learn the accurate voltage curve of the new battery and produces a much more reliable percentage readout going forward.</p>" }
+          ]
+        },
+        {
+          "title": "Charging Port Repair: Micro-soldering Basics",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            { "body": "<h2>When to Replace vs Repair the Port</h2><p>Some phones use a charging port mounted on its own small flex cable assembly, which can simply be unplugged and swapped for a new one, no soldering required. Other phones, especially many flagship and slim designs, solder the charging port connector directly onto the motherboard, which means a damaged port requires desoldering the old connector and soldering on a new one. Always check which design your specific device uses before quoting a repair, since board-soldered ports take significantly longer and require micro-soldering skill.</p>" },
+            { "body": "<h3>Micro-soldering Fundamentals</h3><p>Micro-soldering charging ports requires a hot air rework station with accurate, adjustable temperature control, a fine-tipped soldering iron, quality flux, and ideally a microscope or strong magnification, since the connector pins are extremely small and closely spaced. Apply flux generously before heating, since it helps solder flow cleanly and prevents bridging between adjacent pins. Work at the manufacturer-recommended temperature for the specific solder and components involved, applying heat evenly rather than concentrating it in one spot, which risks damaging the board's laminate layers.</p>" },
+            { "body": "<h3>Common Mistakes to Avoid</h3><ul><li>Overheating components near the port, which can damage unrelated chips sitting close by</li><li>Using too little flux, causing solder bridges between adjacent tiny pins</li><li>Moving the board while solder is still cooling, which creates weak, unreliable joints</li><li>Skipping a continuity test after the repair, missing a bridged or cold joint before reassembly</li></ul><p>Micro-soldering is a skill built through practice on scrap boards before you attempt it on a paying customer's device. If you're not yet confident, it's more professional to refer a board-soldered port repair to a technician with more experience than to risk permanently damaging a customer's motherboard.</p>" }
+          ]
+        },
+        {
+          "title": "Reassembly, Waterproofing Seals, and Post-Repair Testing",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Reassembly Order and Adhesive</h2><p>Reassemble in the reverse order you disassembled, referring back to your screw layout and photos from the teardown. Many modern phones include a water-resistance rating (like an IP68 rating) that depends on rubber gaskets and specific adhesive strips around the screen, back cover, and ports. When you replace a screen or back cover, always replace the waterproofing gasket or adhesive strip as well, since reusing an old, already-compressed gasket will not reliably reseal the device even if it looks intact. Use the correct screw in each hole, since a screw that's slightly too long can punch through the board or a battery.</p>" },
+            { "body": "<h3>Post-Repair Test Checklist</h3><ul><li>Touchscreen response across the full display, including edges and corners</li><li>Display brightness, color accuracy, and no dead pixels or lines</li><li>Charging with at least two cables, confirming the percentage climbs steadily</li><li>Camera, both front and rear, along with flash if applicable</li><li>Speaker, microphone, and vibration motor</li><li>Face or fingerprint unlock, if the repair touched related components</li></ul><p>Run this checklist every time, even for a repair that seems simple, since it catches problems (like a pinched connector or a missed screw) before the customer discovers them at home.</p>" },
+            { "body": "<h3>Customer Handover</h3><p>When you return the device, briefly walk the customer through what was repaired and demonstrate that the fixed function now works. Provide a simple written note of what was replaced and any warranty you're offering on the part and labor. This documentation habit protects you if a related issue comes up later and builds the kind of trust that turns a one-time repair into a repeat customer.</p>" }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 3 Check: Screen, Battery & Charging Port Replacement",
+            "description": "Test your understanding of safe screen, battery, and charging port replacement procedures.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Why should you test a new screen before fully gluing it into the frame?",
+                "points": 1,
+                "options": [
+                  { "text": "To confirm the display and touch work correctly before committing to a permanent seal", "is_correct": true },
+                  { "text": "To make the phone look shinier", "is_correct": false },
+                  { "text": "It has no real benefit and can be skipped", "is_correct": false },
+                  { "text": "It automatically voids the manufacturer warranty", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "OLED screens are generally more prone to pressure marks and crease damage than LCD screens.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the safest way to loosen a battery's adhesive strips during replacement?",
+                "points": 1,
+                "options": [
+                  { "text": "Use isopropyl alcohol and gentle heat, then pry slowly with plastic tools", "is_correct": true },
+                  { "text": "Pry hard and fast with a metal screwdriver", "is_correct": false },
+                  { "text": "Bend the battery until it pops loose", "is_correct": false },
+                  { "text": "Heat it with an open flame", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which precautions matter most during micro-soldering on a charging port? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Controlling hot air station temperature carefully", "is_correct": true },
+                  { "text": "Using an appropriate amount of flux", "is_correct": true },
+                  { "text": "Protecting nearby components from excess heat", "is_correct": true },
+                  { "text": "Keeping the board steady while solder cools", "is_correct": true },
+                  { "text": "Working without any magnification for speed", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "After replacing a battery, a full charge and discharge cycle helps recalibrate the battery percentage reading.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Water Damage Recovery & Advanced Hardware Fault-Finding",
+      "description": "Learn professional water-damage recovery techniques and board-level diagnostic skills to fix hardware faults that basic part-swapping cannot solve.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Water Damage Recovery: Cleaning and Corrosion Removal",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            { "body": "<h2>Full Teardown for Liquid Damage</h2><p>Unlike a screen or battery swap, proper water-damage recovery requires a much fuller teardown. Moisture and contaminants can travel along flex cables and settle in connectors far from the point of entry, so a professional recovery inspects every connector, shield, and component the board exposes, not just the areas that look wet. Remove the motherboard from the frame entirely where possible, along with daughter boards, cameras, and connectors, so each part can be inspected and cleaned individually rather than cleaned while still assembled.</p>" },
+            { "body": "<h3>Cleaning with Isopropyl Alcohol</h3><p>High-percentage isopropyl alcohol (90% or higher; the higher the concentration, the less water content it carries and the faster it evaporates) is the standard cleaning agent for water-damaged boards. Apply it with a soft, non-metallic brush, working it gently into connectors and around chip edges to dissolve mineral residue and displace trapped moisture. An ultrasonic cleaner, if available, improves results significantly by using sound-wave agitation to work alcohol into tiny gaps a brush can't reach. After cleaning, allow the board to air dry fully, ideally for several hours, before reconnecting the battery or applying any power.</p>" },
+            { "body": "<h3>Corrosion and Its Long-Term Effects</h3><p>A key lesson for new technicians: a phone that powers on again after a quick clean is not necessarily fully recovered. White or greenish corrosion residue on connector pins is a chemical reaction that can continue very slowly even after the initial event, gradually degrading contact quality over weeks or months. A phone that seems to work perfectly on handover can develop an intermittent fault later if hidden corrosion wasn't fully addressed. Thorough cleaning, and where appropriate a repeat cleaning pass, meaningfully reduces this risk and should be part of your standard water-damage service, not an optional upsell.</p>" }
+          ]
+        },
+        {
+          "title": "Board-Level Diagnostics: Multimeters and Schematics",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            { "body": "<h2>Using a Multimeter on a Phone Board</h2><p>A digital multimeter set to diode mode lets you test power rails on a board for shorts, a reading of zero or near-zero ohms across a rail that should carry resistance usually indicates a shorted component pulling that rail down. Set your multimeter's black probe to a known ground point on the board and walk the red probe across test points along a suspect rail, comparing readings to a known-good board of the same model when possible. Continuity testing (checking whether two points are electrically connected) helps confirm whether a connector, fuse, or trace has failed open.</p>" },
+            { "body": "<h3>Reading Basic Schematics</h3><p>A full schematic maps every component and connection on a board, and while official schematics aren't always available to independent repair shops, board-view diagrams and general block diagrams for popular models are often available through repair communities. Learning to read even a simplified block diagram, tracing which rail powers which chip, helps you narrow a fault down from the whole board to a small handful of suspect components, rather than testing every solder joint at random.</p>" },
+            { "body": "<h3>Short Detection with a Bench Power Supply</h3><p>A bench power supply with adjustable current limiting is one of the most valuable tools for advanced fault-finding. By powering the board through the supply at a low current limit and battery input point, you can watch which components heat up first, a shorted component will draw current and heat noticeably faster than its neighbors, and can often be located quickly just by carefully touching component cases (with appropriate care) or using a thermal camera if one is available. This technique turns an invisible electrical fault into something you can physically locate.</p>" }
+          ]
+        },
+        {
+          "title": "Common Component Failures: PMIC, Charging IC, Backlight",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>PMIC Failures</h2><p>The Power Management IC distributes and regulates power to the rest of the board, so its failure produces some of the most serious symptoms a phone can show: complete failure to power on even when the battery and charging path test fine, or random shutdowns that happen even under light use. PMIC replacement is a delicate, board-level micro-soldering repair, since the chip is often small with many closely spaced connection points, and is generally attempted only after simpler charging-path and battery causes have been ruled out.</p>" },
+            { "body": "<h3>Charging IC and Filter Faults</h3><p>A failing charging IC often produces more specific symptoms than a PMIC fault: the phone may charge extremely slowly, may fail to detect that a cable is even connected, or may charge briefly before overheating and stopping. Because the charging IC sits closer to the port in the power-delivery chain, these faults are usually easier to diagnose in isolation by testing voltage at different points along that chain.</p>" },
+            { "body": "<h3>Backlight and Display Driver Faults</h3><p>On LCD-based phones, a screen that shows no image but the phone otherwise still works and even vibrates or plays sound normally often points to a backlight failure rather than the LCD panel itself. Shining a bright flashlight at an angle against the dark screen can sometimes reveal a very faint, dim image underneath, a strong sign the backlight has failed but the panel and its driving circuitry are otherwise fine. This distinction matters because a backlight-only fault is sometimes a cheaper fix than a full display replacement, depending on the model's design.</p>" }
+          ]
+        },
+        {
+          "title": "Advanced Fault-Finding Case Studies",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Case Study: The Phone That Charges But Won't Turn On</h2><p>A customer brings in a phone that shows a charging animation when plugged in, so the charging path is clearly functional, but pressing the power button does nothing. Working through the diagnostic chain: the battery holds charge (confirmed by the animation), so suspicion moves to the power button itself (a stuck or damaged mechanical switch, testable by checking continuity across the button's flex cable) and, if that tests fine, to the PMIC's power-on sequencing logic. In many real cases like this, the fault turns out to be a damaged power button flex cable following a drop, a simple flex cable replacement rather than a board-level repair, which is exactly why working through possibilities from simplest to most complex saves significant time and cost.</p>" },
+            { "body": "<h3>Case Study: Random Reboots After a Drop</h3><p>A phone that worked fine before being dropped now restarts unpredictably, sometimes during normal use and sometimes sitting idle. Since the fault appeared immediately after physical shock, hardware is the leading suspect over software. A likely cause is a hairline crack in the board itself, or a connector that was jarred slightly loose, either can cause an intermittent break in a power or data connection that only shows up when the phone flexes or vibrates a certain way. Gently flexing the assembled phone by hand while it's running (carefully, and only as a diagnostic test) can sometimes reproduce the reboot on demand, confirming a physical, flex-related cause rather than a software one.</p>" },
+            { "body": "<h3>Building Your Own Case Log</h3><p>Keep a simple written or digital log of every non-trivial repair: the symptom reported, what you tested, what you found, and what fixed it. Over time this log becomes a personal reference more valuable than any single course, since it reflects the specific models and fault patterns you actually see in your own repair practice. Many experienced technicians can diagnose a returning fault pattern in seconds simply because they've written it down once before.</p>" }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 4 Check: Water Damage Recovery & Advanced Fault-Finding",
+            "description": "Test your knowledge of water-damage cleaning, board-level diagnostics, and common component failures.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the recommended cleaning agent for removing corrosion from a water-damaged board?",
+                "points": 1,
+                "options": [
+                  { "text": "High-percentage (90% or higher) isopropyl alcohol", "is_correct": true },
+                  { "text": "Tap water", "is_correct": false },
+                  { "text": "Cooking oil", "is_correct": false },
+                  { "text": "Household bleach", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A phone that powers on right after water damage is definitely fully recovered and needs no further cleaning.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Using a multimeter in diode mode on a board is most useful for detecting what?",
+                "points": 1,
+                "options": [
+                  { "text": "Shorted components or damaged power rails", "is_correct": true },
+                  { "text": "Screen resolution", "is_correct": false },
+                  { "text": "Battery brand", "is_correct": false },
+                  { "text": "Network carrier", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which symptoms suggest a possible PMIC failure? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Device won't power on at all despite a good battery and charging path", "is_correct": true },
+                  { "text": "Random shutdowns even with a healthy battery", "is_correct": true },
+                  { "text": "One specific camera app crashes on launch", "is_correct": false },
+                  { "text": "Charging is not detected despite a clean, undamaged port", "is_correct": true }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Keeping a case log of past repairs can help you diagnose similar faults faster in the future.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Software Repair, Backup & Data Recovery",
+      "description": "Master the software side of repair: reinstalling operating systems, fixing storage and app issues, and safely backing up and recovering customer data.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "Operating System Reinstalls and Firmware Updates",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>When Software Reinstall Is the Right Fix</h2><p>Persistent crashes, a device stuck at a logo screen, a failed update that leaves the phone unresponsive, or apps that consistently misbehave across a factory reset are all strong signals that a full operating system reinstall is worth attempting before assuming hardware is at fault. Because a reinstall is non-destructive to the hardware and relatively quick, it's often a sensible early step once you've ruled out obvious physical damage, especially for boot loop cases that don't match the physical-damage patterns covered in Module 2.</p>" },
+            { "body": "<h3>The Reinstall Process</h3><p>Always source firmware directly from the manufacturer's official recovery tools or official servers, never from unofficial forum uploads or unknown file-sharing links, which can contain modified or malicious firmware and put the customer's device and data at serious risk. Manufacturers provide official recovery and flashing tools specifically designed for this purpose; follow their documented process for the exact model, since steps and required cables or modes vary meaningfully between brands and even between models from the same brand. Take special care to select firmware that matches the specific model and region, since installing the wrong regional firmware can cause functionality problems or, in the worst cases, prevent the device from booting entirely.</p>" },
+            { "body": "<h3>After the Reinstall</h3><p>Once reinstalled, verify that the update completed correctly, check the phone's IMEI and baseband information are intact (accessible in the device's settings or via a manufacturer code), and re-run your hardware test checklist from Module 3 to confirm the software fix didn't mask an underlying hardware issue. A phone that boots cleanly after reinstall but shows problems again within a day or two often has a hardware cause that a software fix only temporarily papered over.</p>" }
+          ]
+        },
+        {
+          "title": "Diagnosing App Crashes, Storage Issues, and Performance Problems",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Storage Full and Performance Symptoms</h2><p>A phone that has become sluggish, laggy, or slow to open apps is very often suffering from nearly full storage rather than a hardware problem. Modern operating systems need a reasonable amount of free storage space to manage temporary files, app caches, and background processes efficiently; when storage runs critically low, this housekeeping breaks down and the whole device feels slow. Checking available storage in the device's settings should be one of your very first checks for any performance complaint, well before suspecting the processor or memory.</p>" },
+            { "body": "<h3>App-Specific vs System-Wide Crashes</h3><p>If only one app crashes repeatedly while everything else runs fine, the fault usually sits with that app: clearing its cache and stored data, or fully reinstalling it, resolves the majority of these cases. If most or all apps crash, or the whole system behaves erratically, suspect a deeper OS-level issue, an incompatible update, corrupted system files, or in some cases a genuine hardware memory fault, and consider whether a full software reinstall is warranted.</p>" },
+            { "body": "<h3>Malware and Unwanted Software</h3><p>Unexpected pop-up ads, apps the customer doesn't remember installing, rapid battery drain alongside performance issues, and unusual data usage can all indicate unwanted or malicious software. Removing it usually involves identifying and uninstalling the offending app, running a reputable security scan, and in stubborn cases, backing up personal data and performing a factory reset. Take the opportunity to educate the customer on safer app-installation habits, such as only installing from official app stores, since this prevents the same problem recurring.</p>" }
+          ]
+        },
+        {
+          "title": "Data Backup Strategies Before Any Repair",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>Why Backup Comes Before Every Repair</h2><p>Any repair, even one that seems purely mechanical like a screen swap, carries some risk to the customer's data: a battery might need to be fully drained and never power back on, a board might be damaged during work, or a software step might be required that resets the device. Treat backing up the customer's data, whenever it's possible to do so, as a mandatory first step in your workflow rather than an afterthought, both because it's the right thing to do and because it protects you if something unexpected goes wrong during the repair.</p>" },
+            { "body": "<h3>Backup Methods</h3><p>Cloud backup through the device's built-in account (assuming the customer is logged in and has connectivity) is often the fastest, lowest-effort option when the phone is still functional enough to complete one. A local backup to a computer using the manufacturer's official desktop software gives you a copy that doesn't depend on the customer's internet connection or cloud storage limits. When a device is too damaged to run a full backup tool, manually copying accessible files, such as photos, straight from the device if it can still connect to a computer, may be the only option, and is still worth doing for what it can save.</p>" },
+            { "body": "<h3>Setting Customer Expectations</h3><p>Be upfront when a backup cannot be completed or completed fully, for example when a broken screen makes it impossible to unlock the device to authorize a backup. Document clearly, in writing, what could and could not be backed up before you proceed with the repair, and get the customer's acknowledgment. This single habit prevents the vast majority of disputes over lost data and shows the customer you're treating their information with real care.</p>" }
+          ]
+        },
+        {
+          "title": "Data Recovery Techniques for Damaged Devices",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Recovering Data From a Dead or Damaged Phone</h2><p>When a phone won't boot normally but still has functioning storage, several paths can still recover data. Many devices have a diagnostic or recovery mode that can be reached via a specific button combination, which sometimes allows a data-only backup even when the normal operating system won't load. If the screen is broken but the board still functions, connecting the device to a computer via cable can sometimes allow file access or a backup tool to run without ever needing to see the display. In more advanced cases, technicians remove the storage chip itself and read it with specialized equipment, though this is a delicate, specialist-level technique typically reserved for high-value data recovery cases.</p>" },
+            { "body": "<h3>Limits of Data Recovery</h3><p>Data recovery has real limits you should communicate honestly to customers. A device protected by encryption and a passcode, which is standard on modern phones, cannot have its personal data extracted without that passcode, even by the device's legitimate owner, without specialized and often costly forensic tools, if it's possible at all. Severe physical damage to the storage chip itself can make data permanently unrecoverable no matter how skilled the technician. Set expectations honestly rather than promising a recovery you cannot guarantee.</p>" },
+            { "body": "<h3>Chain of Custody and Privacy</h3><p>Any time you access, back up, or recover a customer's personal data, you are handling deeply private information, photos, messages, financial apps, and more. Keep any backup you make solely for the purpose of the repair, store it securely, and delete your working copy once the repair is verified and the data is safely back with the customer, unless the customer specifically asks you to retain it. Never look through a customer's personal files beyond what's strictly necessary for the repair, and never share, discuss, or retain customer data beyond what the job requires.</p>" }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 5 Check: Software Repair, Backup & Data Recovery",
+            "description": "Test your knowledge of OS reinstalls, storage and app troubleshooting, and safe data backup and recovery practices.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Before reinstalling firmware on a device, where should you source it from?",
+                "points": 1,
+                "options": [
+                  { "text": "Official manufacturer tools or servers", "is_correct": true },
+                  { "text": "Any forum download that seems popular", "is_correct": false },
+                  { "text": "A friend's copied file of unknown origin", "is_correct": false },
+                  { "text": "It doesn't matter where firmware comes from", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A slow phone with nearly full storage may improve after clearing cache and freeing up space.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What should generally happen before starting a repair that could risk the phone's data?",
+                "points": 1,
+                "options": [
+                  { "text": "Back up the customer's data where possible and set clear expectations", "is_correct": true },
+                  { "text": "Immediately perform a factory reset", "is_correct": false },
+                  { "text": "Delete the customer's photos to save time", "is_correct": false },
+                  { "text": "Ignore the data entirely since it isn't your responsibility", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are appropriate data backup methods before a repair? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "Cloud backup through the device's built-in account", "is_correct": true },
+                  { "text": "Local backup to a computer using official software", "is_correct": true },
+                  { "text": "Manually copying key files when a full backup isn't possible", "is_correct": true },
+                  { "text": "Assuming the customer's data doesn't matter", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "You should keep copies of a customer's recovered personal data indefinitely on your own devices without asking.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Running a Phone Repair Business",
+      "description": "Bring it all together: learn how to handle customers, price your repairs, run a shop, and apply strict ethical standards, including a full supervised repair walkthrough from intake to handover.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Customer Handling and Setting Expectations",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            { "body": "<h2>The Intake Conversation</h2><p>A good repair starts before you touch the device. When a customer brings in a phone, document its exact condition (scratches, cracks, missing parts), take dated before-photos, and record the reported symptoms in the customer's own words alongside your own observations. This protects both you and the customer: it prevents disputes over pre-existing damage and ensures you're diagnosing the actual reported problem rather than something you assumed.</p>" },
+            { "body": "<h3>Managing Expectations and Communication</h3><p>Give the customer a realistic timeline and a clear cost estimate before starting work, and explain upfront what could go wrong, particularly for water-damaged devices or older batteries where a successful outcome can't be fully guaranteed. If you discover a more serious issue partway through a repair, pause and communicate before proceeding rather than presenting a surprise bill at handover. Clear, proactive communication is what most reliably turns a first-time customer into a repeat one.</p>" },
+            { "body": "<h3>Handling Difficult Situations</h3><p>Not every device can be repaired, and not every customer will be happy with your assessment. When a repair isn't cost-effective or a device is beyond reasonable repair, say so plainly and explain your reasoning rather than attempting a repair you know is unlikely to hold. When disagreements arise over pricing or outcomes, stay calm, refer back to the documentation and estimate you provided upfront, and treat every interaction as a reflection of your professional reputation, not just a single transaction.</p>" }
+          ]
+        },
+        {
+          "title": "Ethics and Legality: Locks, Ownership, and Stolen Devices",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Never Bypass Activation Locks Without Proof of Ownership</h2><p>Activation locks such as iCloud Activation Lock, Google Factory Reset Protection (FRP), and similar carrier or manufacturer locks exist specifically to make stolen phones useless to a thief, protecting device owners everywhere. As a technician, you must never attempt to bypass one of these locks on a device unless you have solid, verifiable proof that the person asking you to do it is the legitimate owner. Bypassing a lock on a device that isn't confirmed to belong to the customer is unethical, frequently illegal, exposes you to serious legal liability, and directly enables device theft to continue. This is a firm, non-negotiable line, not a judgment call to make case by case under pressure.</p>" },
+            { "body": "<h3>Verifying Ownership</h3><p>Reasonable proof of ownership includes a matching government-issued ID alongside a purchase receipt, the original retail packaging with a matching IMEI or serial number, or account access records showing the device has been associated with the person's own accounts. If a customer cannot produce any credible evidence of ownership and is asking you to remove a lock, the professional and ethical choice is to decline the job, even if it means turning away paying work. Keep a simple record of ownership checks for lock-related jobs you do accept.</p>" },
+            { "body": "<h3>Refusing Suspected Stolen Devices</h3><p>Watch for red flags: a story about how the customer obtained the device that keeps changing or doesn't add up, pressure to work quickly and quietly, an unusually low price being offered for what should be an expensive repair, or a customer asking specifically for lock removal with no other repair work needed. Where available, checking a device's IMEI against a lost-or-stolen device registry is a useful additional check. When you have genuine reason to suspect a device is stolen, refuse the job, and where your local laws require it, report the attempt to the appropriate authorities. Protecting device owners and staying on the right side of the law is worth far more than any single job.</p>" }
+          ]
+        },
+        {
+          "title": "Pricing Your Repairs and Managing a Repair Shop",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            { "body": "<h2>Pricing Models</h2><p>A straightforward and defensible pricing approach is parts cost plus a labor charge plus a reasonable margin, adjusted based on your local market and the complexity of the specific repair. Some shops charge a small diagnostic fee for complex fault-finding work that doesn't lead to a repair, which fairly compensates your time even when you correctly advise against proceeding. Research what repair shops in your area charge for common jobs like screen and battery replacement to price competitively without underselling your skill and time.</p>" },
+            { "body": "<h3>Inventory and Parts Sourcing</h3><p>Replacement parts vary enormously in quality: original, refurbished-original, and aftermarket parts each come with different price points and different reliability. Being transparent with customers about which quality tier you're installing, and pricing accordingly, builds trust. Vet your suppliers carefully, particularly for batteries, since a poor-quality or counterfeit battery is a genuine safety risk to the customer, not just a quality issue, and reputable suppliers with consistent quality control are worth paying slightly more for.</p>" },
+            { "body": "<h3>Building Reputation</h3><p>A clear, honest warranty policy on both parts and labor reassures customers and differentiates you from informal, unaccountable repair sellers. Encourage satisfied customers to leave reviews, and treat every repeat customer and referral as a sign you're building the kind of reputation that sustains a repair business long-term, far more valuable than any single transaction.</p>" }
+          ]
+        },
+        {
+          "title": "Full Supervised Repair Walkthrough: From Intake to Handover",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            { "body": "<h2>Steps 1 to 3: Intake, Diagnosis, Backup</h2><p>Bring together everything from this bootcamp into one continuous workflow. Start with a thorough intake: document the device's condition, take before-photos, and interview the customer about symptoms and history using the diagnostic interview technique from Module 2. Run your structured diagnosis, isolating variables one at a time to identify the actual root cause rather than the first plausible guess. Before opening the device, back up the customer's data wherever possible, and clearly document anything that couldn't be backed up, getting their acknowledgment in writing.</p>" },
+            { "body": "<h3>Steps 4 to 6: Repair, Testing, Reassembly</h3><p>Open the device safely, disconnecting the battery first, and perform the identified repair, whether that's a screen, battery, or charging port replacement, board-level fault-finding, or a software reinstall. Test the repair before final reassembly wherever your earlier lessons recommend it, such as testing a new screen before gluing it down. Reassemble carefully, using correct screws in their original positions and replacing any waterproofing seals disturbed during the repair.</p>" },
+            { "body": "<h3>Steps 7 and 8: Quality Check and Handover</h3><p>Run your full post-repair test checklist covering touch, display, charging, cameras, audio, and any biometric unlock features. Walk the customer through what was fixed, demonstrate the repaired function working, and hand over clear written documentation of the work performed, parts used, and any warranty offered. This full loop, from careful intake through to a documented, tested handover, is what separates a professional repair practice from an informal one, and it's the exact process you should follow for every job you take on going forward.</p>" }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "is_preview": false,
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Module 6 Check: Running a Phone Repair Business",
+            "description": "Test your understanding of customer handling, repair ethics and legality, pricing, and the full repair workflow.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A customer asks you to bypass the iCloud activation lock on a phone they say they 'found'. What should you do?",
+                "points": 1,
+                "options": [
+                  { "text": "Refuse the job, since ownership cannot be verified", "is_correct": true },
+                  { "text": "Bypass it quickly for a standard fee", "is_correct": false },
+                  { "text": "Bypass it only if they pay extra", "is_correct": false },
+                  { "text": "Do it but keep no record of the job", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Verifying proof of ownership before performing lock-related repairs helps protect both the customer and the technician legally.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is a common and fair way to price a repair?",
+                "points": 1,
+                "options": [
+                  { "text": "Parts cost plus labor plus a reasonable margin", "is_correct": true },
+                  { "text": "Always charge the exact same price no matter the device", "is_correct": false },
+                  { "text": "Charge whatever the customer looks like they can afford", "is_correct": false },
+                  { "text": "Perform every repair for free", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are red flags that a device might be stolen? (Select all that apply)",
+                "points": 1,
+                "options": [
+                  { "text": "The story about how they got the device keeps changing", "is_correct": true },
+                  { "text": "They pressure you to bypass a lock quickly and quietly", "is_correct": true },
+                  { "text": "The IMEI shows as reported lost or stolen", "is_correct": true },
+                  { "text": "They provide a receipt and matching ID", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A full supervised repair walkthrough should end with a final testing checklist and clear handover documentation for the customer.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Hands-On Repair Practice Log",
+      "description": "Apply the diagnostic and repair skills from this bootcamp to a real test device, and document your process the way a professional technician would for a customer job.",
+      "instructions": "Select one test device, an old phone of your own or an inexpensive second-hand unit works well, that has at least one genuine fault (a cracked screen, a weak battery, a charging issue, or water exposure are all good candidates). Before opening the device, complete a written diagnostic checklist following the process from Module 2: interview yourself about the symptoms and history as if you were the customer, then isolate variables to identify the likely cause. Take clear before-photos and note the exact symptoms. Following the safe-opening procedure from Module 1 (heat, gentle prying, disconnecting the battery first), open the device and perform at least one hardware repair or component replacement covered in Module 3, such as a screen, battery, or charging port replacement. Record every step you take, every tool you use, and every observation along the way in a repair log. After reassembly, run the full post-repair test checklist from Module 3 to confirm the repair was successful. Submit your repair log along with a short written summary of what worked well and what you would do differently next time.",
+      "requirements": "- Select one test device with at least one real, verifiable fault\n- Complete a written diagnostic checklist before opening the device\n- Take dated before-photos and record the exact reported symptoms\n- Safely open the device, disconnecting the battery connector before any other work\n- Perform at least one hardware repair or component replacement (screen, battery, or charging port)\n- Keep a detailed repair log noting each step, tool used, and observation\n- Run the full post-repair test checklist and record the results\n- Submit the repair log with a summary of lessons learned and what you would change next time",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 180
+    },
+    {
+      "kind": "project",
+      "title": "Build a Fault-Diagnosis Decision Tree",
+      "description": "Design a decision-tree style checklist a repair technician could follow step by step to diagnose the most common phone faults covered in this course, turning the diagnostic workflow from Module 2 into a reusable practical tool.",
+      "instructions": "Create a decision tree covering at least four fault categories: no charge or no power, boot loops, network or signal issues, and water damage. For each category, start with the customer's reported symptom, then branch out into a series of yes/no or multiple-choice diagnostic questions (for example, does the device respond to any charger and cable? does a charging indicator appear at all?), with each branch leading either to a likely cause, a recommended next diagnostic step, or a reference to which module's repair technique applies. Your tree can be built as a text outline, a flowchart-style document, or a simple diagram, whichever format makes it clearest and easiest to follow. Test your own tree by walking through at least one realistic scenario per fault category from start to a final diagnosis, and adjust any branch that doesn't lead somewhere useful.",
+      "requirements": "- Cover at least four fault categories: no charge/no power, boot loops, network issues, and water damage\n- Each branch starts from a customer-reported symptom\n- Each branch includes at least one diagnostic question with clear yes/no or multiple-choice paths\n- Each end point names a likely cause or a specific next diagnostic step\n- Reference which course module's technique applies at relevant end points\n- Walk through at least one realistic scenario per fault category to confirm the tree works\n- Submit the finished decision tree in a clear, readable format (outline, flowchart, or diagram)",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 150
+    }
+  ]
+}

@@ -1,0 +1,835 @@
+{
+  "course": {
+    "title": "Network Navigator: Networking Essentials from Zero",
+    "subtitle": "From cables to connectivity troubleshooting — a hands-on 6-week path into networking fundamentals",
+    "description": "Network Navigator takes you from \"what is a network?\" to confidently setting up, configuring, and troubleshooting real home and office networks. Over six structured weeks you'll learn how data actually moves across LANs, WANs, and the internet, get hands-on with IP addressing, routers, switches, and Wi-Fi, and build the diagnostic instincts every IT professional needs. By the end, you'll have planned and verified a small network from scratch, walked through real troubleshooting scenarios, and laid the groundwork for entry-level networking certifications.",
+    "category": "Cohort Programs",
+    "level": "beginner",
+    "status": "published",
+    "is_free": false,
+    "price_cents": 0,
+    "currency": "NGN",
+    "excluded_from_subscription": true,
+    "is_cohort_exclusive": true,
+    "estimated_minutes": 500,
+    "tags": ["networking", "tcp-ip", "wifi", "it-fundamentals", "cohort"],
+    "prerequisites": []
+  },
+  "modules": [
+    {
+      "title": "Week 1: How Networks Work",
+      "description": "Start from first principles: what a network is, how LANs, WANs, and the internet relate, and the models that describe how data travels.",
+      "order": 1,
+      "unlock_week": 1,
+      "lessons": [
+        {
+          "title": "Welcome to Networking: What Is a Network?",
+          "type": "text",
+          "is_preview": true,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>What Exactly Is a Network?</h2><p>A computer network is simply two or more devices connected so they can share information and resources. That's it at its core — everything else you'll learn in this course is detail on top of that idea. Your phone talking to your laptop over Wi-Fi, a printer shared across an office, or a video call routed halfway around the world are all the same basic concept scaled up: devices exchanging data over a medium, following agreed-upon rules.</p><p>Networks exist because working in isolation is inefficient. Before networks, sharing a file meant physically carrying a disk from one computer to another — a practice engineers jokingly called \"sneakernet.\" Networks let us share printers, storage, internet connections, and applications instantly, and they let people collaborate regardless of physical location. Every network, no matter how large, is built from the same basic ingredients: <strong>devices</strong> (computers, phones, servers, printers), <strong>a medium</strong> (cables or radio waves) that carries signals between them, and <strong>rules</strong> (protocols) that both ends agree to follow so the data means something on arrival.</p><p>Throughout this course you'll repeatedly return to three questions whenever you look at any network: What are the devices? What medium connects them? What protocol governs their conversation? Getting comfortable asking those three questions is the single most useful habit you can build in your first week.</p>"
+            },
+            {
+              "body": "<h3>LAN, WAN, and the Internet</h3><p>Networks are usually classified by their size and ownership. A <strong>LAN (Local Area Network)</strong> covers a small physical area — a home, a floor, or a single office building — and is typically owned and managed by one organization or person. Your home Wi-Fi network is a LAN. A <strong>WAN (Wide Area Network)</strong> connects LANs across a larger geographic area, often spanning cities or countries, usually leased from or provided by telecom carriers. A company with offices in Lagos and Abuja might connect those two LANs with a WAN link so both sites can share files and applications as though they were in the same building.</p><p>The <strong>internet</strong> is the largest WAN of all: a global \"network of networks\" connecting millions of LANs and WANs owned by different organizations, all agreeing to speak the same underlying protocols (which you'll meet in the next lesson). No single company owns the internet — it works because Internet Service Providers (ISPs), universities, governments, and businesses all voluntarily interconnect their networks and route traffic for one another.</p><p>Other terms you'll encounter include <strong>MAN (Metropolitan Area Network)</strong>, spanning a city, and <strong>PAN (Personal Area Network)</strong>, covering just a few metres — think Bluetooth connecting your phone to a headset. You don't need to memorize every acronym, but you should be able to look at any network diagram and immediately classify each piece as local, wide-area, or personal in scope.</p>"
+            }
+          ]
+        },
+        {
+          "title": "LAN, WAN, and the Internet in Practice",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>How a LAN Actually Looks</h2><p>Picture a small office with ten computers, a printer, and a Wi-Fi router. Every device plugs into (or wirelessly joins) a central <strong>switch</strong> or the router's built-in switch ports, forming the LAN. Inside this LAN, devices can talk to each other directly and instantly — printing a document or transferring a file between two desks doesn't need to leave the building at all. This is why LANs are fast and cheap to operate: the physical distances are short, and the organization controls all the equipment.</p><p>Every device on a LAN gets a <strong>private IP address</strong> (you'll study these in depth in Module 2) so the router and switch know where to deliver traffic internally. When a device on the LAN wants to reach something outside — a website, for example — the router acts as the gateway, forwarding the request out to the ISP and, eventually, across the WAN links that make up the internet.</p><p>A key design idea to internalize now: a LAN is defined by what it does <em>not</em> need to leave. If two devices can communicate through switches alone, without a router making a routing decision, they are on the same LAN segment.</p>"
+            },
+            {
+              "body": "<h3>Connecting LANs Into a WAN</h3><p>Now imagine that small office has a second branch across town, or in another country. To let both offices share files and applications as one system, the company needs a WAN connection — commonly a leased line, an MPLS circuit, or increasingly a secure tunnel called a <strong>VPN (Virtual Private Network)</strong> running over the public internet. The WAN link connects the two routers at each site, so traffic destined for the other office is forwarded across that link instead of out to the general internet.</p><p>WAN links are typically slower and more expensive per unit of bandwidth than LAN connections, because they involve real infrastructure — fiber runs, satellite links, or carrier equipment — spanning long distances. This is why network designers try to minimize unnecessary WAN traffic: local file servers, local printers, and local caching all exist partly to keep traffic that can stay local from clogging the more expensive WAN link.</p><p>The internet, in turn, is simply the largest possible WAN: instead of one company's routers connecting two of its own sites, it's thousands of ISPs' and organizations' routers connecting everyone's networks together, using a shared addressing scheme and shared routing protocols (like BGP, which you don't need for this course but may hear mentioned) so that a packet from Lagos can find its way to a server in Singapore in well under a second.</p>"
+            }
+          ]
+        },
+        {
+          "title": "The OSI Model: Seven Layers of Communication",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why We Need a Model at All</h2><p>Networking involves an enormous number of moving parts: electrical signals, cabling standards, addressing schemes, error checking, and application software all have to cooperate. The <strong>OSI (Open Systems Interconnection) model</strong> was created to break this complexity into seven distinct, well-defined layers, each responsible for one job and each only needing to know how to talk to the layers directly above and below it. This is one of the most important mental tools in all of networking — once you can place a technology or problem at the right layer, troubleshooting and learning new topics becomes far easier.</p><p>The seven layers, from bottom to top, are: <strong>1. Physical</strong> (cables, radio signals, voltages), <strong>2. Data Link</strong> (MAC addresses, switches, framing bits into frames), <strong>3. Network</strong> (IP addresses, routers, routing between networks), <strong>4. Transport</strong> (TCP and UDP, ports, reliability), <strong>5. Session</strong> (establishing and managing conversations between applications), <strong>6. Presentation</strong> (data formatting, encryption, compression), and <strong>7. Application</strong> (the actual software the user interacts with, like a web browser or email client). A common mnemonic for remembering the order bottom-up is \"Please Do Not Throw Sausage Pizza Away.\"</p><p>Data doesn't literally travel through all seven layers as separate steps in every device — but conceptually, every layer adds its own header (and sometimes trailer) of information as data moves down the stack on the sending side, a process called <strong>encapsulation</strong>. The receiving side strips each header off in reverse order as it moves up its own stack, called <strong>de-encapsulation</strong>.</p>"
+            },
+            {
+              "body": "<h3>Walking Through a Real Example</h3><p>Say you type a URL into your browser. At <strong>Layer 7 (Application)</strong>, your browser generates an HTTP request. At <strong>Layer 6 (Presentation)</strong>, if you're using HTTPS, that data gets encrypted. At <strong>Layer 5 (Session)</strong>, a session is tracked so the back-and-forth exchange with the server stays organized. At <strong>Layer 4 (Transport)</strong>, TCP wraps the data with a source and destination <strong>port number</strong> (port 443 for HTTPS) and adds sequencing information so lost data can be detected and resent. At <strong>Layer 3 (Network)</strong>, your device's IP address and the destination server's IP address are attached, so routers along the way know where to forward the packet. At <strong>Layer 2 (Data Link)</strong>, a MAC address is attached so the very next device on the wire (often your router) knows which physical device to hand the frame to. Finally, at <strong>Layer 1 (Physical)</strong>, all of that becomes electrical signals, light pulses, or radio waves that actually travel down the cable or through the air.</p><p>Troubleshooting benefits hugely from this model. If a colleague says \"the internet is down,\" you can systematically check: is the cable plugged in and the link light on (Layer 1)? Is the device getting a valid IP address (Layer 3)? Can you reach a website by IP but not by name (suggesting a Layer 7 DNS issue rather than a lower-layer fault)? Learning to ask \"which layer is this problem at?\" is a skill that will serve you for your entire networking career.</p>"
+            }
+          ]
+        },
+        {
+          "title": "The TCP/IP Model: How Data Actually Travels",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>OSI's Practical Cousin</h2><p>While the OSI model is the gold standard for teaching networking concepts, the protocols actually running on the internet today are built around a simpler four-layer model called <strong>TCP/IP</strong> (named after its two most important protocols). Its layers are: <strong>Network Access</strong> (combining OSI's Physical and Data Link layers), <strong>Internet</strong> (equivalent to OSI's Network layer, home of IP), <strong>Transport</strong> (equivalent to OSI's Transport layer, home of TCP and UDP), and <strong>Application</strong> (combining OSI's Session, Presentation, and Application layers). You'll see both models referenced throughout your career — OSI for precise conceptual discussion, TCP/IP for describing what's actually implemented in real devices.</p><p>The <strong>Internet Protocol (IP)</strong> is responsible for addressing every device uniquely and getting packets from a source to a destination across potentially many networks, using routers to make forwarding decisions hop by hop. IP itself is a \"best effort\" protocol — it doesn't guarantee delivery, ordering, or error recovery on its own. That job falls to the Transport layer above it.</p><p>At the Transport layer, <strong>TCP (Transmission Control Protocol)</strong> adds reliability: it establishes a connection (the well-known \"three-way handshake\": SYN, SYN-ACK, ACK), numbers every segment of data, waits for acknowledgments, and retransmits anything lost. This makes TCP ideal for things like web pages, email, and file transfers, where every byte matters. <strong>UDP (User Datagram Protocol)</strong>, by contrast, sends data without any handshake or guarantee of delivery — it's faster and has less overhead, which makes it the protocol of choice for live video calls, online gaming, and DNS lookups, where a dropped packet is better tolerated than a delay waiting for retransmission.</p>"
+            },
+            {
+              "body": "<h3>Packets, Segments, and Frames</h3><p>As data moves down the TCP/IP stack, it gets a different name at each layer, which is worth knowing so technical conversations and packet-capture tools make sense. At the Application layer, it's just <strong>data</strong>. Once wrapped with a TCP or UDP header at the Transport layer, it's called a <strong>segment</strong> (TCP) or <strong>datagram</strong> (UDP). Once wrapped with a source and destination IP address at the Internet layer, it's called a <strong>packet</strong>. Once wrapped with source and destination MAC addresses at the Network Access layer, ready to go out onto the physical wire, it's called a <strong>frame</strong>.</p><p>Understanding this vocabulary matters because tools like Wireshark, and even everyday conversations among network engineers, use these terms precisely: someone troubleshooting \"packet loss\" is talking about the Internet layer, while someone worried about \"frame errors\" is looking at the Network Access layer. Getting the vocabulary right early will save you a lot of confusion as your studies deepen.</p><p>One more concept worth planting now: the <strong>Maximum Transmission Unit (MTU)</strong>, typically 1500 bytes on Ethernet networks, limits how much data can fit in a single frame. Anything larger has to be broken into multiple packets — a detail that occasionally explains mysterious performance problems on networks with mismatched MTU settings, a topic you'll revisit briefly during troubleshooting week.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 1 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "How Networks Work: Module 1 Check",
+            "description": "Test your understanding of LANs, WANs, the internet, and the OSI and TCP/IP models.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which term describes a network confined to a single office building or home, typically owned by one organization?",
+                "points": 1,
+                "options": [
+                  { "text": "LAN (Local Area Network)", "is_correct": true },
+                  { "text": "WAN (Wide Area Network)", "is_correct": false },
+                  { "text": "ISP (Internet Service Provider)", "is_correct": false },
+                  { "text": "VPN (Virtual Private Network)", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "The internet can be accurately described as the largest WAN in existence, connecting millions of smaller networks.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "In the OSI model, at which layer do routers primarily operate, making forwarding decisions based on IP addresses?",
+                "points": 1,
+                "options": [
+                  { "text": "Layer 1: Physical", "is_correct": false },
+                  { "text": "Layer 2: Data Link", "is_correct": false },
+                  { "text": "Layer 3: Network", "is_correct": true },
+                  { "text": "Layer 7: Application", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are true about TCP compared to UDP?",
+                "points": 1,
+                "options": [
+                  { "text": "TCP establishes a connection using a three-way handshake", "is_correct": true },
+                  { "text": "TCP guarantees delivery through acknowledgments and retransmission", "is_correct": true },
+                  { "text": "TCP has less overhead than UDP, making it faster", "is_correct": false },
+                  { "text": "TCP is generally preferred for live video calls over UDP", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the correct name for a unit of data at the Internet layer of the TCP/IP model, after an IP header has been added?",
+                "points": 1,
+                "options": [
+                  { "text": "Frame", "is_correct": false },
+                  { "text": "Segment", "is_correct": false },
+                  { "text": "Packet", "is_correct": true },
+                  { "text": "Datagram stream", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A WAN link connecting two office branches is typically faster and cheaper per unit of bandwidth than a LAN connection within one office.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 2: IP Addressing, Subnetting, DNS, DHCP, and Ports",
+      "description": "Learn how devices get addressed, how networks are divided into subnets, how names resolve to addresses, and how ports let many services share one address.",
+      "order": 2,
+      "unlock_week": 2,
+      "lessons": [
+        {
+          "title": "IP Addresses Explained: IPv4 and IPv6",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>What an IP Address Actually Is</h2><p>An <strong>IP address</strong> is a numeric label assigned to every device on a network so it can be uniquely identified and reached. The version you'll encounter most in everyday troubleshooting is <strong>IPv4</strong>, written as four numbers from 0-255 separated by dots, such as <code>192.168.1.10</code>. Each of those four numbers represents one byte (8 bits), so a full IPv4 address is 32 bits long, giving roughly 4.3 billion possible addresses — a number that seemed huge in the 1980s and is now effectively exhausted for public use, which is the main reason <strong>IPv6</strong> was developed.</p><p>IPv6 addresses are 128 bits long, written as eight groups of four hexadecimal digits separated by colons, such as <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>. Leading zeros in each group can be omitted, and one run of consecutive all-zero groups can be collapsed to <code>::</code>, so that address could also be written <code>2001:db8:85a3::8a2e:370:7334</code>. IPv6's enormous address space (approximately 340 undecillion addresses) means every device on Earth, and many more besides, can have a globally unique address without needing the workarounds IPv4 requires.</p><p>Every IP address is split conceptually into a <strong>network portion</strong> and a <strong>host portion</strong>. The network portion identifies which network a device belongs to; the host portion identifies the specific device within that network. This split is what the <strong>subnet mask</strong> (covered in the next lesson) defines, and it's the foundation of how routers decide whether to forward traffic locally or send it elsewhere.</p>"
+            },
+            {
+              "body": "<h3>Public vs Private, Static vs Dynamic</h3><p>Not all IP addresses are created equal in scope. <strong>Public IP addresses</strong> are globally unique and routable across the internet — your ISP assigns one to your router. <strong>Private IP addresses</strong> are reserved for use inside LANs and are not routable on the public internet; the same private address, like <code>192.168.1.5</code>, can be reused inside millions of different homes and offices without conflict, because a technology called <strong>NAT (Network Address Translation)</strong>, running on your router, translates between the private addresses inside your LAN and the single public address your ISP gave you.</p><p>The reserved private IPv4 ranges, defined by RFC 1918, are <code>10.0.0.0</code>–<code>10.255.255.255</code>, <code>172.16.0.0</code>–<code>172.31.255.255</code>, and <code>192.168.0.0</code>–<code>192.168.255.255</code>. Almost every home router uses an address in the <code>192.168.x.x</code> range by default.</p><p>Addresses can also be assigned <strong>statically</strong> (manually configured and unchanging, common for servers and printers so they're always reachable at the same address) or <strong>dynamically</strong> (automatically assigned by a DHCP server, which you'll study in a later lesson, and potentially changing over time). As a rule of thumb: assign static addresses to infrastructure that other devices need to find reliably, and let everything else use dynamic addressing to keep administration simple.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Subnetting Fundamentals: Breaking Networks into Pieces",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>Why Subnet at All?</h2><p><strong>Subnetting</strong> is the practice of dividing one large network into smaller, more manageable pieces called subnets. There are three main reasons to do this: reducing broadcast traffic (devices in one subnet don't hear every broadcast from every other subnet, which improves performance), improving security (you can isolate sensitive systems like finance servers into their own subnet and control access with firewall rules between subnets), and organizing addressing logically (a subnet per floor, per department, or per site makes a network far easier to document and troubleshoot).</p><p>Subnetting works through the <strong>subnet mask</strong>, a 32-bit value that, paired with an IP address, tells a device which bits represent the network and which represent the host. A common example is <code>255.255.255.0</code>, often written in <strong>CIDR notation</strong> as <code>/24</code>, meaning the first 24 bits (the first three of the four dotted numbers) identify the network, leaving the last 8 bits for host addresses. A network like 192.168.1.0/24 can therefore hold 256 addresses (192.168.1.0 through 192.168.1.255), though two are reserved: the very first address is the <strong>network address</strong> (identifying the subnet itself, not assignable to a device) and the very last is the <strong>broadcast address</strong> (used to reach every device on that subnet at once). That leaves 254 usable host addresses.</p><p>CIDR notation is used constantly in real configuration screens and documentation, so getting comfortable reading a slash number and immediately picturing how many addresses it represents is one of the most practical skills in this whole course.</p>"
+            },
+            {
+              "body": "<h3>Working a Subnetting Example</h3><p>Suppose your office has 192.168.10.0/24 and you need to split it into four smaller subnets for four departments, without wasting the whole block. Borrowing 2 bits from the host portion turns a /24 into a /26 (24 + 2 = 26), which creates exactly four subnets, each with 64 addresses (62 usable, after subtracting the network and broadcast addresses). Those four subnets would be: <code>192.168.10.0/26</code> (addresses .1–.62), <code>192.168.10.64/26</code> (addresses .65–.126), <code>192.168.10.128/26</code> (addresses .129–.190), and <code>192.168.10.192/26</code> (addresses .193–.254).</p><p>The general formula worth memorizing: borrowing <em>n</em> bits from the host portion creates 2^n subnets, and each resulting subnet has 2^(32 minus new prefix length) total addresses, minus 2 for the network and broadcast addresses. So a /24 borrowing 2 bits becomes a /26, giving 2^2 = 4 subnets of 2^(32-26) = 64 addresses each.</p><p>You won't be expected to do complex subnetting math from memory for this course, but you should be comfortable with the core relationship: a smaller number after the slash means more host addresses per subnet but fewer subnets overall, while a larger number after the slash means more subnets but fewer hosts in each. This trade-off is the single most important intuition in IP addressing, and it comes up constantly when planning real networks in Module 4.</p>"
+            }
+          ]
+        },
+        {
+          "title": "DNS: The Internet's Phone Book",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Why We Need DNS</h2><p>Computers route traffic using IP addresses, but humans are far better at remembering names than long strings of numbers. The <strong>Domain Name System (DNS)</strong> bridges that gap by translating human-readable domain names, like <code>example.com</code>, into the IP addresses computers actually use to connect. Every time you type a web address into a browser, a DNS lookup happens behind the scenes, usually in a fraction of a second, before your browser can even attempt to connect to the server.</p><p>DNS works as a distributed, hierarchical system rather than one giant database. At the top sit the <strong>root servers</strong>, which know how to direct queries to <strong>TLD (Top-Level Domain) servers</strong> responsible for domains like <code>.com</code>, <code>.org</code>, or <code>.ng</code>. Those TLD servers, in turn, point to the <strong>authoritative name servers</strong> for a specific domain, which hold the actual records for that domain — including its IP address. Your device typically doesn't talk to all of these directly; instead it asks a <strong>recursive resolver</strong> (often run by your ISP, or a public option like <code>1.1.1.1</code> or <code>8.8.8.8</code>) to do the walk through the hierarchy on its behalf and return just the final answer.</p><p>To avoid repeating this lookup process for every single request, DNS answers are <strong>cached</strong> for a period of time defined by the record's <strong>TTL (Time To Live)</strong>. This is why changes to DNS records can take anywhere from minutes to a day or more to be visible everywhere — old, cached answers linger until their TTL expires.</p>"
+            },
+            {
+              "body": "<h3>Common DNS Record Types and Troubleshooting</h3><p>A handful of DNS record types cover almost everything you'll encounter day to day. An <strong>A record</strong> maps a name to an IPv4 address; an <strong>AAAA record</strong> maps a name to an IPv6 address. A <strong>CNAME record</strong> is an alias, pointing one name to another name rather than directly to an address (useful when multiple names should resolve to the same underlying server). An <strong>MX record</strong> specifies which mail servers handle email for a domain. A <strong>TXT record</strong> holds arbitrary text, frequently used for domain verification or email security policies like SPF.</p><p>DNS problems produce a very distinctive symptom worth recognizing immediately: a website is unreachable by name, but the same server responds fine when you connect directly by its IP address. That pattern almost always points to a DNS issue rather than a routing or connectivity issue, because it proves the network path and the server itself are both working — only the name-to-address translation is failing. Tools like <code>nslookup</code> or <code>dig</code> let you query DNS directly and see exactly what a name resolves to, which is one of the first things any network technician should reach for when someone reports \"the site won't load.\"</p><p>Keep this troubleshooting pattern in mind — it resurfaces directly in Module 5, where you'll practice diagnosing exactly this kind of fault using real command-line tools.</p>"
+            }
+          ]
+        },
+        {
+          "title": "DHCP and Ports: How Devices Get Addresses and Talk to Services",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>DHCP: Automatic Address Assignment</h2><p>Manually configuring an IP address on every device on a network would be slow and error-prone, especially on networks where laptops and phones join and leave constantly. <strong>DHCP (Dynamic Host Configuration Protocol)</strong> solves this by automatically assigning IP addresses, along with related settings, to devices as they connect. Almost every home router and office network runs a DHCP server, whether built into the router itself or running on dedicated server infrastructure in larger environments.</p><p>The process follows four steps, remembered by the mnemonic <strong>DORA</strong>: <strong>Discover</strong> (the device broadcasts a request asking if any DHCP server is present), <strong>Offer</strong> (a DHCP server responds with a proposed IP address and settings), <strong>Request</strong> (the device formally asks to use that offered address), and <strong>Acknowledge</strong> (the server confirms the assignment, and the device configures itself accordingly). Along with the IP address itself, DHCP typically hands out the subnet mask, the default gateway (usually the router's own address), and one or more DNS server addresses — everything a device needs to fully participate on the network without any manual configuration.</p><p>DHCP assignments are given for a limited <strong>lease time</strong> rather than permanently, after which the device must renew its lease. This matters in troubleshooting: a device holding onto a stale lease, or a DHCP server running out of available addresses in its pool, are both common real-world causes of \"my device won't get online\" tickets.</p>"
+            },
+            {
+              "body": "<h3>Ports: Letting One Address Run Many Services</h3><p>A single device might run many network services simultaneously — a web server, an email server, and a file-sharing service can all run on one machine with one IP address. <strong>Ports</strong> solve the problem of directing traffic to the correct service once it arrives at the right device. A port is simply a number, from 0 to 65535, appended to the conversation at the Transport layer (recall TCP and UDP from Module 1), telling the receiving device which application or service the data is meant for.</p><p>Certain port numbers are reserved by convention for well-known services, called <strong>well-known ports</strong> (0–1023). The most important to memorize for this course: <strong>port 80</strong> for unencrypted HTTP web traffic, <strong>port 443</strong> for encrypted HTTPS web traffic, <strong>port 22</strong> for SSH (secure remote command-line access), <strong>port 25</strong> for SMTP (sending email), <strong>port 53</strong> for DNS, and <strong>port 3389</strong> for RDP (Windows Remote Desktop). When you see an address written as <code>192.168.1.10:443</code>, that colon-and-number combination is telling you exactly which service on that device the connection is targeting.</p><p>Firewalls very often work by permitting or blocking traffic based on port numbers — \"open port 443 but block everything else inbound\" is an extremely common and sensible baseline rule for a server that should only serve secure web traffic. Understanding ports is therefore essential not just for troubleshooting connectivity but for reasoning about security, which you'll explore further in Module 6.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 2 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "IP Addressing, DNS, DHCP, and Ports: Module 2 Check",
+            "description": "Test your understanding of IP addressing, subnetting, DNS, DHCP, and ports.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which of these is a valid private IPv4 address range, reserved for use inside LANs?",
+                "points": 1,
+                "options": [
+                  { "text": "192.168.0.0 – 192.168.255.255", "is_correct": true },
+                  { "text": "8.8.8.0 – 8.8.8.255", "is_correct": false },
+                  { "text": "1.1.1.0 – 1.1.1.255", "is_correct": false },
+                  { "text": "203.0.113.0 – 203.0.113.255", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A network of 192.168.1.0/24 is subnetted into a /26. How many usable host addresses does each resulting subnet have?",
+                "points": 1,
+                "options": [
+                  { "text": "254", "is_correct": false },
+                  { "text": "126", "is_correct": false },
+                  { "text": "62", "is_correct": true },
+                  { "text": "30", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "NAT allows many devices with private IP addresses on a LAN to share a single public IP address when reaching the internet.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A user reports a website won't load by name, but connecting directly to its IP address works fine. What does this pattern most strongly suggest?",
+                "points": 1,
+                "options": [
+                  { "text": "A cabling fault", "is_correct": false },
+                  { "text": "A DNS resolution problem", "is_correct": true },
+                  { "text": "A faulty network card", "is_correct": false },
+                  { "text": "A DHCP lease expiration", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which settings does a DHCP server typically hand out to a device during the DORA process, besides the IP address itself?",
+                "points": 1,
+                "options": [
+                  { "text": "Subnet mask", "is_correct": true },
+                  { "text": "Default gateway", "is_correct": true },
+                  { "text": "DNS server address", "is_correct": true },
+                  { "text": "The device's MAC address", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which port number is the well-known port for encrypted HTTPS web traffic?",
+                "points": 1,
+                "options": [
+                  { "text": "21", "is_correct": false },
+                  { "text": "80", "is_correct": false },
+                  { "text": "443", "is_correct": true },
+                  { "text": "3389", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 3: Routers, Switches, Access Points, and Cabling",
+      "description": "Get hands-on with the core hardware of any network: what each device does, how they differ, and how cabling choices affect performance.",
+      "order": 3,
+      "unlock_week": 3,
+      "lessons": [
+        {
+          "title": "Routers vs Switches vs Access Points: Core Hardware Roles",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Three Devices, Three Distinct Jobs</h2><p>New networking students often lump routers, switches, and access points together as \"the box that makes internet work,\" but each has a genuinely distinct role, and confusing them leads directly to confused troubleshooting later on. A <strong>switch</strong> operates at Layer 2 (Data Link) and connects multiple devices within the same LAN, learning which device sits on which physical port by tracking MAC addresses, and forwarding frames only to the port where the destination device actually lives (rather than blasting every frame out every port, the way older hubs did). A <strong>router</strong> operates primarily at Layer 3 (Network) and connects two or more different networks together, making forwarding decisions based on IP addresses — most commonly connecting your LAN to your ISP's network (the internet) but equally applicable to connecting two office LANs together. An <strong>access point (AP)</strong> extends a wired network's reach wirelessly, translating Wi-Fi radio signals into standard Ethernet frames that get handed off to a switch or router.</p><p>In most home setups, all three functions are bundled into a single physical box your ISP calls a \"router,\" which is really a router, switch, and access point combined. In business environments, these are frequently separate, dedicated devices, which gives an organization far more control, capacity, and redundancy than a single consumer all-in-one box can offer.</p><p>A useful test question to ask about any device: does it only move traffic within one network (switch behavior), does it move traffic between different networks (router behavior), or does it convert between wired and wireless mediums (access point behavior)? Most confusion in this topic disappears once you consistently apply that test.</p>"
+            },
+            {
+              "body": "<h3>How Switches Learn and Forward Traffic</h3><p>A switch builds and maintains a <strong>MAC address table</strong> (sometimes called a CAM table) that maps each MAC address it has seen to the physical port it arrived on. When a switch powers on, this table is empty, so the first frame for any destination is <strong>flooded</strong> out every port except the one it arrived on — every connected device receives it, but only the actual intended recipient (matching the destination MAC address) processes it, and the rest silently discard it. As traffic flows and the switch observes source MAC addresses arriving on each port, its table fills in, and subsequent frames destined for those learned addresses are forwarded only to the correct single port — a much more efficient outcome that dramatically reduces unnecessary traffic compared to a hub.</p><p>Modern switches also support <strong>VLANs (Virtual LANs)</strong>, a feature that lets one physical switch behave as though it were several logically separate switches. Devices in different VLANs cannot communicate directly, even if plugged into the very same physical switch, unless a router or Layer 3 switch explicitly routes between them. VLANs are a powerful tool for segmenting traffic (for example, keeping guest Wi-Fi traffic completely isolated from the internal staff network) without needing separate physical hardware for every segment — a technique you'll apply conceptually again in Module 6's security lesson.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Cabling Fundamentals: Copper, Fiber, and Connectors",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Twisted-Pair Copper: The Everyday Standard</h2><p>The vast majority of wired LAN connections today use <strong>twisted-pair copper cabling</strong>, terminated with an <strong>RJ45 connector</strong> (the familiar clear plastic plug on the end of an Ethernet cable). Inside the cable, pairs of insulated copper wires are twisted around each other specifically to cancel out electromagnetic interference between pairs — an elegantly simple solution that keeps signals clean without needing shielding in most environments.</p><p>Cable categories, labeled Cat5e, Cat6, Cat6a, and beyond, define the maximum supported speed and distance. <strong>Cat5e</strong> supports up to 1 Gbps over 100 metres and remains extremely common in older installations. <strong>Cat6</strong> supports 1 Gbps over 100 metres and can support 10 Gbps over shorter runs (up to about 55 metres), making it the practical baseline for any new installation today. <strong>Cat6a</strong> reliably supports 10 Gbps over the full 100 metres and includes better shielding against interference, at a higher material cost. When wiring a new office, choosing Cat6 or Cat6a rather than the cheaper Cat5e is almost always worth the modest price difference, since re-running cable through walls later is far more expensive than the cable itself.</p><p>One practical limit to remember: standard Ethernet over copper is only reliable up to <strong>100 metres</strong>. Beyond that distance, signal quality degrades enough that a switch, repeater, or a switch to fiber conversion is required to extend the connection reliably.</p>"
+            },
+            {
+              "body": "<h3>Fiber Optic Cabling and When to Use It</h3><p><strong>Fiber optic cable</strong> transmits data as pulses of light through a thin strand of glass or plastic rather than as electrical signals through copper. This gives fiber two major advantages: it can carry signals over much longer distances (kilometres rather than metres) without significant signal loss, and it is completely immune to electromagnetic interference, which makes it ideal for industrial environments or for runs near heavy electrical equipment. Fiber comes in two main types: <strong>multi-mode fiber</strong>, cheaper and suited to shorter distances (up to a few hundred metres to a couple of kilometres, common between buildings on the same campus), and <strong>single-mode fiber</strong>, more expensive but capable of runs spanning tens of kilometres, typically used by ISPs and for long backbone links.</p><p>In practice, most small office and home networks will use copper cabling for every device-facing connection, reserving fiber for specific scenarios: connecting between buildings, connecting to an ISP's equipment (many modern internet connections arrive at the building as fiber before being converted to copper for the in-building network), or connecting core switches in a larger environment where 10 Gbps-plus backbone speeds are needed. As a rule for the small-office network you'll plan in Module 4: use copper Cat6 for all standard device connections, and only reach for fiber if a specific distance or interference requirement demands it.</p><p>A quick sanity check worth remembering: if a cable run in your plan exceeds 100 metres, that's your signal that copper alone won't do the job reliably.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Network Devices in Action: How Traffic Flows Through Hardware",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Tracing a Packet Through Real Hardware</h2><p>Let's connect the dots between the devices you've just learned about and a concrete scenario. A laptop on the third floor of an office wants to reach a colleague's shared folder on a file server in the server room, one floor below. The laptop's network card sends its frame to the nearest access point (if on Wi-Fi) or directly into a wall port wired back to a floor switch (if wired). That switch checks its MAC address table: is the destination on this same switch? If the file server is on a different switch (say, the server room's dedicated switch), the frame travels up through an <strong>uplink</strong> connection — often a higher-speed link — to a core or distribution switch, which then forwards it down to the correct switch, which finally delivers it to the file server's port.</p><p>Notice that in this entire journey, if the laptop and file server are on the <em>same</em> IP subnet, a router is never involved at all — everything happens at Layer 2, switch to switch. A router only enters the picture the moment traffic needs to cross between different IP subnets (for example, if the file server sits in a separate \"servers\" subnet from the general staff subnet), or when traffic needs to leave the building entirely for the internet.</p><p>This distinction — same subnet stays at Layer 2, different subnet requires Layer 3 routing — is one of the most practically useful facts in all of networking, because it tells you immediately which device to investigate first when something isn't working: a switch problem if source and destination share a subnet, a router or firewall problem if they don't.</p>"
+            },
+            {
+              "body": "<h3>Access Points and the Wireless Hop</h3><p>When a device connects over Wi-Fi rather than a cable, an access point performs a crucial translation: it receives radio frames using the 802.11 Wi-Fi standard and converts them into standard Ethernet frames before handing them to the wired switch infrastructure, and vice versa for traffic heading back to the wireless device. From the switch's perspective, traffic arriving from an access point looks just like traffic from any wired device — the AP is essentially acting as a bridge between two different physical mediums carrying the exact same logical frames.</p><p>This is why a single access point can usually serve many wireless clients while connecting back to the wired network over just one Ethernet cable: it's aggregating traffic from potentially dozens of wireless devices onto that one uplink. In larger offices, multiple access points are deployed throughout the building, all typically configured with the <strong>same SSID (network name)</strong> so devices can roam seamlessly between them as people move around, ideally coordinated by a wireless controller so channel assignments and power levels don't interfere with one another. You'll return to access point placement and Wi-Fi configuration specifically in Module 6.</p><p>For now, the key takeaway is architectural: an access point is not a replacement for a switch or router, it's an additional hop that bridges the wireless world into the same wired infrastructure everything else already relies on.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 3 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Hardware and Cabling: Module 3 Check",
+            "description": "Test your understanding of routers, switches, access points, and cabling fundamentals.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which device makes forwarding decisions primarily based on IP addresses, connecting two or more distinct networks?",
+                "points": 1,
+                "options": [
+                  { "text": "Switch", "is_correct": false },
+                  { "text": "Router", "is_correct": true },
+                  { "text": "Access point", "is_correct": false },
+                  { "text": "Hub", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "A switch forwards every frame out of every port, regardless of the destination MAC address.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the maximum reliable distance for a standard Ethernet cable run over twisted-pair copper?",
+                "points": 1,
+                "options": [
+                  { "text": "10 metres", "is_correct": false },
+                  { "text": "100 metres", "is_correct": true },
+                  { "text": "1 kilometre", "is_correct": false },
+                  { "text": "10 kilometres", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of the following are genuine advantages of fiber optic cable over twisted-pair copper?",
+                "points": 1,
+                "options": [
+                  { "text": "Longer maximum transmission distances", "is_correct": true },
+                  { "text": "Immunity to electromagnetic interference", "is_correct": true },
+                  { "text": "Lower material and installation cost in most small offices", "is_correct": false },
+                  { "text": "Compatible with standard RJ45 connectors used for copper", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Two devices are on the same IP subnet and connected to different switches within the same building. What is required to get traffic between them?",
+                "points": 1,
+                "options": [
+                  { "text": "A router must forward the traffic between subnets", "is_correct": false },
+                  { "text": "The switches must be connected, directly or via an uplink, so traffic can travel at Layer 2", "is_correct": true },
+                  { "text": "DNS must resolve both device names first", "is_correct": false },
+                  { "text": "Both devices must use static IP addresses", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 4: Setting Up a Home or Office Network End to End",
+      "description": "Apply everything so far to plan, physically build, and configure a real small network from the ground up.",
+      "order": 4,
+      "unlock_week": 4,
+      "lessons": [
+        {
+          "title": "Planning a Network: Requirements and Layout",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Start With Requirements, Not Hardware</h2><p>The single biggest mistake beginners make when setting up a network is buying hardware first and figuring out the design afterward. A proper network plan starts by answering a short list of questions: How many devices need to connect, and where are they physically located? Which devices need wired connections for reliability or speed (desktops, printers, servers) versus which can comfortably use Wi-Fi (phones, laptops, tablets)? What is the required internet bandwidth, and is there room to grow? Are there separate groups of users or devices that should be kept logically or physically separate (a guest network, a security camera system, a point-of-sale system)?</p><p>From these answers, you can sketch a simple <strong>network diagram</strong> before buying or installing anything: the ISP connection entering the building, a router/firewall at the edge, a core switch, and however many access switches and access points are needed to reach every physical location that has devices. Even a rough hand-drawn diagram at this stage saves enormous time and rework later, because it forces you to notice gaps — a floor with no planned switch, a room too far from any access point — while they're still easy and cheap to fix.</p><p>For a small office of, say, 15-20 staff across two rooms, a realistic plan might include: one router/firewall at the internet handoff, one 24-port switch in a central wiring closet, structured cabling running Cat6 to a wall port at every desk, and two access points positioned to give full Wi-Fi coverage across both rooms. This exact scenario is what you'll be asked to plan and document in this module's assignment.</p>"
+            },
+            {
+              "body": "<h3>Addressing and Segmentation Planning</h3><p>Once the physical layout is sketched, plan your IP addressing scheme before touching any device configuration screen. Decide on a private address range for the main network (for example, <code>192.168.10.0/24</code>), reserve a small block at the start of the range for devices that need static addresses (routers, switches, printers, servers — perhaps <code>.1</code> through <code>.20</code>), and let DHCP hand out the remainder to everything else. If you're planning a guest Wi-Fi network or a separate segment for security cameras, decide now whether that will be a separate VLAN with its own subnet (for example <code>192.168.20.0/24</code> for guests) — retrofitting segmentation after a flat network is already in daily use is considerably more disruptive than planning for it up front.</p><p>Document your decisions as you make them: which subnet is which, which devices hold which static addresses, and which VLAN (if any) each physical port or Wi-Fi SSID belongs to. This documentation is not busywork — it is what turns a network from something only its original installer understands into something any future technician (including a future version of you) can maintain confidently. You will produce exactly this kind of documentation as part of your end-to-end network assignment.</p><p>A good habit at this planning stage: always leave headroom. If you currently have 20 devices, plan addressing and switch port capacity for at least 30-40, since networks reliably grow faster than initial estimates.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Physical Setup: Racking, Cabling, and Powering Devices",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Getting the Physical Layer Right</h2><p>With a plan in hand, physical installation comes next, and doing it carefully pays off for years. Networking equipment — routers, switches, and patch panels — is typically mounted in a <strong>rack</strong> or wall-mounted enclosure, kept in a location with reasonable airflow and away from excessive heat or moisture, since networking gear generates heat and can fail prematurely if it overheats. Even in a small office without a dedicated server room, a simple wall-mounted cabinet in a closet or utility space keeps equipment tidy, protected, and out of the way of daily foot traffic.</p><p>Cable runs from wall ports back to the wiring closet terminate on a <strong>patch panel</strong>, a fixed panel of ports that provides a stable, labeled termination point for the building's cabling, which is then connected to the switch using short <strong>patch cables</strong>. This two-stage approach (structured cable to patch panel, then patch panel to switch via a short patch cable) means that if a switch port fails or you need to reorganize, you're only ever moving a short patch cable, never re-running cable through walls. Label everything as you go — every cable end, every patch panel port, every switch port — using a simple consistent scheme (like \"Room 3, Desk 2\"). Unlabeled cabling is one of the most common sources of wasted troubleshooting time in real offices.</p><p>Don't forget power planning: switches, routers, and access points all need reliable power, and for anything business-critical, a small <strong>UPS (Uninterruptible Power Supply)</strong> is a worthwhile investment, giving equipment enough runtime to survive a brief outage or shut down gracefully during a longer one.</p>"
+            },
+            {
+              "body": "<h3>Positioning Access Points and Testing Cable Runs</h3><p>Access point placement deserves particular care, since Wi-Fi signal quality is affected heavily by physical obstacles and distance. General guidelines: mount access points high on walls or ceilings for the best coverage, avoid placing them inside metal cabinets or right next to large metal objects (which block radio signals significantly), and space multiple access points so their coverage areas overlap slightly without using the exact same Wi-Fi channel, to minimize interference (a topic covered in depth in Module 6). For the two-room office scenario from the planning lesson, one access point centrally placed in each room, rather than one access point trying to cover both rooms from a single corner, will give far more consistent coverage.</p><p>Before considering any cable run finished, <strong>test it</strong>. A basic cable tester (inexpensive and widely available) checks continuity across all eight wires in a Cat6 cable and confirms there's no miswiring, a short, or an open circuit — problems that are surprisingly common with hand-terminated cables and that cause maddening intermittent issues if left undetected. Even if cabling was professionally installed, testing every run as part of your setup checklist takes only a few minutes per cable and eliminates an entire category of mysterious \"it works sometimes\" problems before they ever reach a user's desk.</p><p>Only once cabling is tested and equipment is racked, labeled, and powered should you move on to the logical configuration covered in the next lesson.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Configuring Routers and Switches",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>First Steps on a New Router</h2><p>Once physically connected, a router is typically configured through a web-based management interface, reached by browsing to its default gateway address (commonly something like <code>192.168.1.1</code> or <code>192.168.0.1</code>) from a device plugged directly into it. The very first action on any new router should be <strong>changing the default administrator password</strong> — default credentials for consumer and business routers alike are widely published online, and leaving them unchanged is one of the most common and easily avoidable security mistakes in networking.</p><p>From there, core configuration typically includes: confirming the <strong>WAN connection</strong> settings provided by your ISP (often automatic via DHCP from the ISP's side, sometimes requiring PPPoE credentials), setting the router's internal LAN IP address and DHCP pool range to match your addressing plan from the previous lesson, and configuring your Wi-Fi network name (SSID) and password if the router includes wireless capability. Many routers also let you configure <strong>port forwarding</strong>, which deliberately allows specific inbound traffic from the internet to reach a particular internal device and port — useful for hosting a service internally, but something that should only be enabled deliberately and narrowly, never left broadly open.</p><p>Business-grade routers and firewalls expose considerably more configuration than consumer routers, including detailed firewall rule sets, VPN configuration, and support for multiple WAN connections for redundancy — but the underlying concepts (WAN setup, LAN addressing, security basics first) remain the same across both.</p>"
+            },
+            {
+              "body": "<h3>Configuring a Switch and Basic VLANs</h3><p>Unmanaged switches (common in home use) require no configuration at all — plug in a cable, and it works. <strong>Managed switches</strong>, standard in business environments, expose a configuration interface (web-based, or a command-line interface reached over SSH or a console cable) that allows much finer control, most importantly the ability to create and assign <strong>VLANs</strong>. Configuring a VLAN typically involves creating the VLAN with an ID number and name (for example, VLAN 20, named \"Guest\"), then assigning specific switch ports to that VLAN so any device plugged into those ports becomes part of that logical network, isolated from other VLANs unless a router explicitly permits traffic between them.</p><p>A port carrying traffic for just one VLAN is called an <strong>access port</strong>; a port carrying traffic for multiple VLANs simultaneously (typically used for links between switches, or to a router that needs to see multiple VLANs) is called a <strong>trunk port</strong>, using a tagging standard called 802.1Q to mark which VLAN each frame belongs to as it crosses the trunk. Getting access versus trunk port configuration right is one of the most common early stumbling blocks for people learning switch configuration — a device plugged into a port configured as a trunk, expecting an access port, typically won't get a valid IP address at all, since it never receives properly untagged traffic.</p><p>After configuring both router and switches, always verify end to end: from a device plugged into each planned network segment, confirm it receives the expected IP address, can reach its default gateway, and can resolve DNS and reach the internet — the verification process covered fully in the next lesson.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Verifying and Documenting Your Network",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>A Verification Checklist That Actually Catches Problems</h2><p>A network isn't done when the last cable is plugged in — it's done when you've proven, methodically, that it works the way it was designed to. A solid verification pass works from the bottom of the stack upward, mirroring the OSI model you learned in Module 1: first confirm <strong>Physical layer</strong> health (link lights on at both ends of every cable, correct speed and duplex reported by the switch), then confirm <strong>addressing</strong> (every device receives an IP address in the expected range from the correct VLAN/subnet, static devices hold their configured address), then confirm <strong>local connectivity</strong> (a device can <code>ping</code> its own default gateway, proving Layer 3 works within its subnet), then confirm <strong>routing and internet access</strong> (the device can ping a known public IP address, and can resolve and reach a public website by name, proving DNS and the full path out to the internet both work).</p><p>For a multi-subnet or multi-VLAN setup, also explicitly verify that segmentation is working as intended: a device on the guest VLAN should <em>not</em> be able to reach devices on the staff VLAN, if that was the design intent. It's easy to focus only on proving things you want to work and forget to prove that things you wanted blocked are, in fact, blocked — but this second check is equally important for a network handling any kind of sensitive segmentation.</p><p>Test from multiple physical locations too — a laptop that gets a perfect result plugged directly into the wiring closet switch doesn't prove that the cable run to a third-floor office desk is equally solid. Testing from the actual end-user locations is what your assignment for this module will specifically require.</p>"
+            },
+            {
+              "body": "<h3>Documentation That Future-You Will Thank You For</h3><p>Once verified, document the network while every detail is still fresh. Good network documentation typically includes: the network diagram from the planning stage, updated to reflect what was actually built; an IP address plan showing every subnet, its purpose, and its DHCP range; a list of every statically-addressed device and why (router, switches, printers, servers); the Wi-Fi SSID(s) and which VLAN each corresponds to; and administrative credentials stored securely (never in a plain text file sitting on a shared drive — a password manager or a secured, access-controlled document is far safer).</p><p>This documentation isn't just good practice for its own sake — it's what makes future troubleshooting dramatically faster. When something breaks at 6 months or a year after installation, and it inevitably will, the difference between having accurate documentation and not having it is often the difference between a 15-minute fix and a multi-hour investigation starting from zero. Many organizations also require this kind of documentation for compliance or insurance purposes, so treat it as a first-class deliverable of the setup process, not an afterthought.</p><p>The assignment for this module asks you to produce exactly this kind of artifact: a plan, a build record, and verification evidence for a small-office network — mirroring, at a smaller scale, exactly what a professional network installation project deliverable looks like.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 4 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "End-to-End Network Setup: Module 4 Check",
+            "description": "Test your understanding of planning, physical setup, configuration, and verification of a small network.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the recommended first step when planning a new network?",
+                "points": 1,
+                "options": [
+                  { "text": "Purchase the highest-capacity routers and switches available", "is_correct": false },
+                  { "text": "Gather requirements: device counts, locations, wired vs wireless needs, and segmentation needs", "is_correct": true },
+                  { "text": "Configure VLANs before deciding on a physical layout", "is_correct": false },
+                  { "text": "Choose Wi-Fi passwords for every access point", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "The very first configuration action recommended on any new router is changing its default administrator password.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "In structured cabling, what is the purpose of a patch panel?",
+                "points": 1,
+                "options": [
+                  { "text": "It boosts Wi-Fi signal strength across floors", "is_correct": false },
+                  { "text": "It provides a stable, labeled termination point for building cabling, connected to the switch via a short patch cable", "is_correct": true },
+                  { "text": "It assigns IP addresses to devices automatically", "is_correct": false },
+                  { "text": "It encrypts traffic passing between VLANs", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which checks belong in a thorough, bottom-up network verification process?",
+                "points": 1,
+                "options": [
+                  { "text": "Confirming link lights and correct speed/duplex at the physical layer", "is_correct": true },
+                  { "text": "Confirming a device gets the expected IP address and can reach its default gateway", "is_correct": true },
+                  { "text": "Confirming DNS resolution and reachability to a public website", "is_correct": true },
+                  { "text": "Skipping segmentation checks if basic internet access already works", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A switch port connected to another switch needs to carry traffic for multiple VLANs at once. What type of port should this be configured as?",
+                "points": 1,
+                "options": [
+                  { "text": "Access port", "is_correct": false },
+                  { "text": "Trunk port", "is_correct": true },
+                  { "text": "Uplink-only port", "is_correct": false },
+                  { "text": "Mirror port", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 5: Troubleshooting Connectivity",
+      "description": "Build a systematic troubleshooting methodology and practice diagnosing real connectivity faults using ping and traceroute.",
+      "order": 5,
+      "unlock_week": 5,
+      "lessons": [
+        {
+          "title": "The Troubleshooting Mindset and Methodology",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Structured Troubleshooting Beats Guessing</h2><p>Faced with \"the network is down,\" it's tempting to start randomly checking things — restarting a router, unplugging cables, calling the ISP. A far more effective approach is a <strong>structured methodology</strong>, and the one most widely taught in IT is straightforward: gather information about the problem (what exactly isn't working, for whom, since when, and what changed recently), establish a theory of probable cause, test that theory, establish a plan of action once the cause is confirmed, implement the fix, verify full functionality afterward, and document what happened and what fixed it. Skipping straight to \"implement a fix\" without gathering information or confirming a theory is how technicians end up fixing the wrong problem, or fixing a symptom while the root cause quietly persists.</p><p>Combine this general methodology with the layer-by-layer thinking from Module 1's OSI discussion: for any connectivity complaint, work from the bottom up. Is there a physical link (cable seated, link light on)? Is there a valid IP address in the right range? Can you reach the default gateway? Can you reach a known-good destination on the internet by IP address? Can you resolve and reach that same destination by name? Each \"yes\" rules out an entire category of possible fault and narrows where the real problem must be.</p><p>This lesson's method sounds almost too obvious to need stating, and yet is one of the most reliably underused skills in real IT work — technicians who consistently apply it solve problems faster and with far fewer false starts than those relying purely on intuition or trial and error.</p>"
+            },
+            {
+              "body": "<h3>Isolating Scope: One User, One Site, or Everyone?</h3><p>An early and highly informative question in any troubleshooting session is scope: is this affecting one user, one device, one location, or everyone? A single user unable to reach a website, while colleagues at the next desk browse normally, points strongly toward something specific to that user's device, cable, or port — not a broad outage. Everyone in one office losing connectivity simultaneously, while a second branch office remains fine, points toward something local to that office's equipment or its specific internet connection, not a wider provider issue. Everyone everywhere losing access to one particular external service, while all internal systems work fine, points toward a problem with that external service or the path to it, rather than anything on the internal network at all.</p><p>Gathering this scope information costs almost nothing — a quick question to the affected user, or a glance at whether colleagues share the same symptom — but it eliminates huge swaths of possible causes immediately, which is exactly why it belongs at the very start of the process rather than being skipped in a rush to \"just start fixing something.\"</p><p>The next two lessons introduce the specific command-line tools — <code>ping</code> and <code>traceroute</code>/<code>tracert</code> — that let you actually test the theories this methodology generates, turning \"I think it's a routing problem\" into concrete, verifiable evidence.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Using ping and traceroute to Diagnose Connectivity",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 25,
+          "content_blocks": [
+            {
+              "body": "<h2>ping: The First Tool You Reach For</h2><p>The <code>ping</code> command sends a small ICMP (Internet Control Message Protocol) Echo Request packet to a destination and waits for an Echo Reply, reporting whether a response arrived and how long it took (the <strong>round-trip time</strong>, measured in milliseconds). Running <code>ping 192.168.1.1</code> tests whether your device can reach its default gateway; running <code>ping 8.8.8.8</code> tests whether it can reach a well-known public address on the internet (Google's public DNS server, chosen precisely because it's stable and reliably reachable, making it an excellent general-purpose connectivity test); running <code>ping google.com</code> adds a DNS resolution step on top of basic connectivity, since the name must first be translated to an address before the ping can even be attempted.</p><p>This gives you a simple, powerful diagnostic ladder. If <code>ping 192.168.1.1</code> fails, the problem is local — a cable, a switch port, or basic local configuration. If that succeeds but <code>ping 8.8.8.8</code> fails, the problem lies somewhere between your router and the internet — possibly your ISP connection, or a misconfigured route or firewall rule. If that succeeds but <code>ping google.com</code> fails, connectivity itself is fine, and the fault is specifically in DNS resolution — precisely the pattern flagged in Module 2. Running through these three pings in order, in under a minute, tells you which of three very different categories of problem you're dealing with.</p><p>A few important caveats: some destinations deliberately block ICMP traffic for security reasons, so a failed ping doesn't always guarantee a target is unreachable by other protocols — always corroborate with a second test, like trying to load a web page, before concluding a destination is fully down.</p>"
+            },
+            {
+              "body": "<h3>traceroute: Seeing Every Hop Along the Way</h3><p>Where <code>ping</code> tells you whether a destination is reachable, <code>traceroute</code> (called <code>tracert</code> on Windows) shows you the actual path packets take to get there, hop by hop, revealing exactly where along that path a failure or excessive delay occurs. It works by sending packets with a deliberately limited <strong>TTL (Time To Live)</strong> value, starting at 1 and increasing by one with each attempt; each router along the path that receives a packet whose TTL has expired sends back a small ICMP message identifying itself, which is how traceroute builds up a full list of every router hop between you and the destination, along with the round-trip time to each one.</p><p>Reading a traceroute output usefully means looking for the pattern of where problems begin. If hops 1 through 4 respond quickly and reliably, but hop 5 onward times out completely or shows dramatically increased latency, that strongly suggests the fault (or a deliberately non-responsive device, which is common and not automatically a problem) lies at or just after that specific hop, giving you a concrete, evidence-backed point to investigate or to report to an ISP, rather than a vague \"the internet feels slow\" complaint.</p><p>Combining <code>ping</code> and <code>traceroute</code> gives you a genuinely powerful diagnostic pair: ping quickly tells you <em>whether</em> something is reachable and roughly how healthy that path is, while traceroute tells you <em>where</em> along a multi-hop path things start going wrong when they do. Together they turn abstract network complaints into concrete, defensible evidence — exactly the skill this module's assignment will have you practice on real scenarios.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Reading Common Faults: DNS, DHCP, and Cabling Issues",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Recognizing Fault Patterns by Their Symptoms</h2><p>Experienced technicians often recognize the likely cause of a problem almost immediately, not through guesswork but because certain faults produce highly consistent, recognizable symptom patterns. A device showing an IP address in the <code>169.254.x.x</code> range (called an <strong>APIPA address</strong>, Automatic Private IP Addressing) means the device tried and failed to reach a DHCP server, and self-assigned a fallback address that can only communicate with other devices on the exact same local segment also stuck with an APIPA address — a strong signal to check the DHCP server's availability, or the physical/VLAN path between the device and that server.</p><p>A device that can ping other devices on its own subnet but can't reach its default gateway, despite the gateway address appearing correct, often points to either a misconfigured gateway address on the device itself, a router interface that's down, or a VLAN mismatch between the device's port and the router's expected VLAN. A device that can reach its gateway and the wider internet by IP address, but fails specifically on name resolution (the DNS pattern already introduced in Module 2), points to a DNS server that's unreachable, misconfigured, or slow — worth confirming with <code>nslookup</code> against a known-good DNS server like <code>8.8.8.8</code> as a comparison point.</p><p>Cabling faults tend to be the most physically obvious once you know where to look: a switch port's link light being off or flickering unusually, a cable tester revealing a miswired pin, or a connection that only works when the cable is held or bent at a particular angle (a classic symptom of a damaged or poorly-terminated connector) are all strong, concrete evidence pointing at the physical layer rather than anything logical or configuration-related.</p>"
+            },
+            {
+              "body": "<h3>Putting It All Together: A Worked Troubleshooting Walkthrough</h3><p>Consider a realistic ticket: \"A user in Room 2 says the internet is slow and sometimes drops entirely, but only for them.\" Following the methodology from the first lesson: scope first — only one user, so this is likely local to their device, cable, or port, not the wider network. Next, bottom-up checks: the link light on their wall port flickers rather than staying solid, which is already a strong clue pointing at the physical layer. A cable tester on that specific run reveals one pair with intermittent continuity — consistent with a partially damaged cable or a loose termination at the patch panel, explaining both the slowness (retransmissions due to lost frames) and the intermittent full drops (brief total loss of continuity on that pair).</p><p>Had the link light been solid and the cable tester come back clean, the investigation would have continued upward: checking whether that user's device held a valid, expected IP address (ruling in or out a DHCP or APIPA issue), then pinging the gateway, then pinging a public IP, then testing DNS — exactly the diagnostic ladder from the previous lesson, applied methodically rather than skipped.</p><p>This worked example illustrates the real value of everything in this module: not memorizing symptoms in isolation, but combining a disciplined methodology, the OSI-based bottom-up instinct, and concrete tools like ping, traceroute, and a cable tester into a repeatable process that reliably finds the actual root cause — exactly what you'll be asked to demonstrate in this module's troubleshooting assignment.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 5 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Troubleshooting Connectivity: Module 5 Check",
+            "description": "Test your understanding of troubleshooting methodology, ping, traceroute, and common fault patterns.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "A device shows an IP address of 169.254.10.5. What does this most likely indicate?",
+                "points": 1,
+                "options": [
+                  { "text": "The device successfully received an address from DHCP", "is_correct": false },
+                  { "text": "The device failed to reach a DHCP server and self-assigned an APIPA address", "is_correct": true },
+                  { "text": "The device is using a public IPv6 address", "is_correct": false },
+                  { "text": "The device is configured with a static address in a reserved range", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "traceroute shows the path packets take to a destination, hop by hop, while ping only reports whether a destination responds and how quickly.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": true },
+                  { "text": "False", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "A device can ping 192.168.1.1 (its gateway) and 8.8.8.8 successfully, but ping google.com fails. What does this pattern point to?",
+                "points": 1,
+                "options": [
+                  { "text": "A physical cabling fault", "is_correct": false },
+                  { "text": "A DNS resolution problem", "is_correct": true },
+                  { "text": "A DHCP lease failure", "is_correct": false },
+                  { "text": "A faulty default gateway", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are appropriate early steps in a structured troubleshooting methodology?",
+                "points": 1,
+                "options": [
+                  { "text": "Gather information about what isn't working, for whom, and what changed recently", "is_correct": true },
+                  { "text": "Determine whether the problem affects one user, one site, or everyone", "is_correct": true },
+                  { "text": "Immediately replace hardware before confirming a likely cause", "is_correct": false },
+                  { "text": "Establish and test a theory of probable cause before implementing a fix", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "traceroute identifies each hop along a path by manipulating which field in the packets it sends?",
+                "points": 1,
+                "options": [
+                  { "text": "The source port number", "is_correct": false },
+                  { "text": "The TTL (Time To Live) value", "is_correct": true },
+                  { "text": "The subnet mask", "is_correct": false },
+                  { "text": "The MAC address", "is_correct": false }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Week 6: Wi-Fi, Security, and Certification Readiness",
+      "description": "Configure Wi-Fi correctly, apply core network security practices, and prepare for entry-level networking certification paths.",
+      "order": 6,
+      "unlock_week": 6,
+      "lessons": [
+        {
+          "title": "Wi-Fi Fundamentals: Standards, Bands, and Channels",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Wi-Fi Standards and Frequency Bands</h2><p>Wi-Fi is governed by the <strong>802.11 family of standards</strong>, each generation bringing higher speeds and better efficiency: 802.11n (marketed as Wi-Fi 4), 802.11ac (Wi-Fi 5), 802.11ax (Wi-Fi 6 and 6E), and the newest 802.11be (Wi-Fi 7). For this course, the practical takeaway matters more than memorizing every standard: newer standards support more simultaneous devices, higher throughput, and better performance in crowded environments, so when purchasing access points for a new installation, choosing at least Wi-Fi 6 hardware is a sensible baseline for anything installed today.</p><p>Wi-Fi operates over specific radio frequency bands, primarily <strong>2.4 GHz</strong> and <strong>5 GHz</strong>, with <strong>6 GHz</strong> added by Wi-Fi 6E and 7. The 2.4 GHz band travels further and penetrates walls better, but offers lower maximum speeds and far more interference, since it's shared with many other consumer devices like microwaves, Bluetooth accessories, and older cordless phones, and has only a few non-overlapping channels available. The 5 GHz band offers substantially higher speeds and much less interference, but shorter range and weaker wall penetration, since higher-frequency signals are absorbed more readily by physical obstacles. The newer 6 GHz band offers even more clean spectrum and channels but the shortest range of all.</p><p>In practice, most modern access points broadcast both 2.4 GHz and 5 GHz (often under the same SSID, letting devices automatically pick whichever suits them, a feature called <strong>band steering</strong>), giving devices needing maximum range a fallback while letting nearby devices enjoy 5 GHz's superior speed.</p>"
+            },
+            {
+              "body": "<h3>Channels and Avoiding Interference</h3><p>Within each frequency band, Wi-Fi is further divided into numbered <strong>channels</strong>. On 2.4 GHz, only channels 1, 6, and 11 are truly non-overlapping in most regions — using any other channel risks overlapping with a neighbor's network and causing mutual interference, which is why access point configuration should generally stick to one of those three. On 5 GHz, far more non-overlapping channels are available, giving considerably more flexibility, especially useful when deploying multiple access points that need to avoid interfering with each other.</p><p>When multiple access points are deployed to cover a larger area (as planned in Module 4), assigning adjacent access points to different, non-overlapping channels is essential — two nearby APs on the same channel will contend for airtime and degrade performance for devices connected to either one, an effect called <strong>co-channel interference</strong>. Most modern access point management software can automatically select good channels for you, but understanding the underlying principle lets you diagnose situations where automatic selection isn't working well, such as a densely built environment with many neighboring networks all competing for the same limited 2.4 GHz channels.</p><p>A practical diagnostic habit: if Wi-Fi performance is poor despite a strong signal reading, consider channel congestion as a likely cause before assuming a hardware fault — a simple channel change is often all that's needed to resolve it.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Securing Your Wireless Network",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Encryption Standards: Always Choose WPA3 (or WPA2)</h2><p>Wireless security has evolved considerably over the years, and the standard in use directly determines how vulnerable a network is to eavesdropping and unauthorized access. The original <strong>WEP (Wired Equivalent Privacy)</strong> standard is thoroughly broken and can be cracked in minutes with freely available tools — it should never be used today under any circumstance, even on legacy hardware. <strong>WPA2</strong>, using AES encryption, has been the reliable baseline standard for over a decade and remains acceptable when WPA3 isn't supported by all devices needing to connect. <strong>WPA3</strong>, the current standard, improves on WPA2 with stronger encryption and better protection against offline password-guessing attacks, and should be your default choice for any new deployment where all client devices support it.</p><p>Beyond just picking the right standard, the Wi-Fi password itself matters enormously: a long, unique passphrase resists brute-force and dictionary attacks far better than a short or commonly-used one. For business environments with many staff, <strong>WPA2/WPA3-Enterprise</strong> mode is worth knowing about: rather than one shared password for everyone, each user authenticates with their own individual credentials (often tied into the organization's existing user directory), which means a single departing employee's access can be revoked individually without having to change a shared password for the entire staff.</p><p>Whatever standard is used, the router or access point's own admin password deserves equal attention — a strong Wi-Fi password protecting a network whose access point is still using its default admin login offers only partial protection at best.</p>"
+            },
+            {
+              "body": "<h3>Guest Networks and SSID Hygiene</h3><p>A <strong>guest Wi-Fi network</strong>, kept on its own separate SSID and VLAN (revisiting the VLAN concept from Module 3), is one of the most impactful and easy-to-implement security measures available to any office or home network. Guests, visitors, and IoT devices of uncertain trustworthiness (smart bulbs, cameras, and similar consumer devices have a poor collective security track record) should never share the same network segment as staff computers, servers, or sensitive business systems. Most modern access points and routers support creating a guest SSID with a single toggle, automatically isolating guest traffic onto its own VLAN and preventing it from reaching the main internal network — exactly the segmentation scenario introduced conceptually back in Module 4's planning lesson.</p><p>A commonly debated practice is <strong>SSID hiding</strong> (disabling the broadcast of a network's name), which is worth understanding but not over-relying on: it provides only very mild obscurity, since the SSID is still visible in plain text within the wireless management frames devices exchange even on a \"hidden\" network, and tools built to see it are freely available. Genuine security comes from strong encryption (WPA2/WPA3) and strong passwords, not from hiding the network's name — treat SSID hiding as, at best, a very minor additional layer, never a substitute for the fundamentals.</p><p>Finally, keep access point and router firmware updated. Manufacturers regularly patch newly discovered vulnerabilities, and an unpatched device is vulnerable regardless of how well everything else is configured — a simple, recurring maintenance habit that pays for itself many times over.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Basic Network Security: Firewalls, VLANs, and Best Practices",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 20,
+          "content_blocks": [
+            {
+              "body": "<h2>Firewalls: The Network's Gatekeeper</h2><p>A <strong>firewall</strong> inspects traffic passing through it and permits or blocks it based on a configured set of rules, typically matching on source and destination IP address, port number, and direction of travel (inbound versus outbound). Firewalls can be dedicated hardware appliances, a function built into a router, or software running on an individual device (like Windows Defender Firewall or a Linux <code>iptables</code>/<code>nftables</code> configuration). Regardless of form, the underlying principle is the same: define what traffic is legitimately expected, and block everything else by default.</p><p>The most important firewall design principle to internalize is <strong>default-deny</strong>: configure the firewall to block all traffic except what has been explicitly permitted, rather than trying to enumerate and block every specific bad thing (an approach that will always be incomplete, since new threats emerge constantly). For a small office, a sensible baseline firewall policy might permit outbound web browsing (ports 80/443) and email from internal devices, permit specific inbound access only to services genuinely meant to be reached from outside (such as a web server on port 443, if one exists), and deny all other inbound connection attempts from the internet by default.</p><p>Firewalls also commonly enforce the boundaries between VLANs discussed in earlier modules — even though VLANs already isolate traffic at Layer 2, a firewall (or a Layer 3 switch with equivalent capability) is what actually decides, with fine-grained rules, exactly which limited traffic is allowed to cross between VLANs when some controlled communication is genuinely needed.</p>"
+            },
+            {
+              "body": "<h3>Practical Security Habits for Any Small Network</h3><p>Beyond firewalls and encryption, a handful of consistent habits meaningfully reduce risk on any small network. Keep an accurate inventory of every device connected to the network — an unidentified device on your network is a red flag worth investigating immediately, and you can't investigate what you don't know exists. Apply the <strong>principle of least privilege</strong> broadly: give every user, device, and service only the access it genuinely needs, nothing more — a printer doesn't need internet access, and a guest network doesn't need to reach internal file servers.</p><p>Keep firmware and software updated across routers, switches, access points, and end-user devices, since unpatched vulnerabilities are one of the most common ways real networks get compromised. Change default credentials on every piece of equipment immediately upon installation, a point worth repeating from earlier in this module because it remains one of the single most common and consequential oversights in real-world networks. Finally, maintain backups of device configurations (most routers and managed switches support exporting a configuration file) so that a failed device can be replaced and reconfigured quickly, rather than requiring the entire setup to be rebuilt from memory.</p><p>None of these practices require advanced expertise or expensive tools — they are disciplined basics, consistently applied, and they address the overwhelming majority of real-world security incidents affecting small networks far more effectively than any single sophisticated technology could on its own.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Preparing for Entry-Level Networking Certifications",
+          "type": "text",
+          "is_preview": false,
+          "estimated_minutes": 15,
+          "content_blocks": [
+            {
+              "body": "<h2>Where This Course Fits in a Certification Path</h2><p>Everything covered across these six weeks — the OSI and TCP/IP models, IP addressing and subnetting, DNS and DHCP, core hardware, cabling, systematic troubleshooting with ping and traceroute, and foundational Wi-Fi and security concepts — maps closely onto the topics covered by widely recognized entry-level networking certifications, most notably <strong>CompTIA Network+</strong>, as well as the networking-adjacent portions of <strong>CompTIA A+</strong> and introductory vendor certifications like Cisco's entry-level tracks. This course does not guarantee any certification outcome, and further focused study using official exam objectives and practice exams is still required before sitting a real exam — but you are finishing this course with a genuinely solid conceptual foundation underneath that further study, rather than starting from zero.</p><p>A practical next step many students take is downloading the official exam objectives document for whichever certification interests them (these are published freely by the certifying body) and treating it as a checklist, mapping each objective back to concepts you've now learned, and specifically targeting focused study time at any objectives that feel unfamiliar or shaky. This targeted-gap approach is generally far more time-efficient than re-studying everything from the beginning, since you're no longer a true beginner to the subject.</p><p>Hands-on practice matters enormously for certification exams that include performance-based questions (simulated configuration tasks, not just multiple choice). The setup, configuration, and troubleshooting work you did in Modules 4 and 5 — actually configuring routers and switches, actually running ping and traceroute against real problems — is exactly the kind of practical familiarity that separates confident, well-prepared candidates from those who only memorized definitions.</p>"
+            },
+            {
+              "body": "<h3>Building a Sustainable Study Habit</h3><p>Certification preparation rewards consistency far more than intensity. Spending 30-45 focused minutes daily reviewing objectives, practicing subnetting calculations, or working through practice questions will, over a few weeks, comfortably outperform sporadic multi-hour cramming sessions — a pattern well-documented across skill-based learning of all kinds, not just networking. Setting up a small home lab, even using just a couple of inexpensive used switches and routers (or free network simulation software), gives you a low-stakes environment to practice configuration tasks repeatedly until they feel automatic rather than something you have to look up each time.</p><p>Beyond certification exams specifically, the skills built across this course — methodical troubleshooting, careful planning and documentation, and comfort with the core hardware and protocols underlying essentially every network in existence — form a genuinely transferable foundation for a wide range of IT roles: help desk and technical support, junior network administration, systems administration, and even entry points into cybersecurity, since a real understanding of how networks function is a prerequisite for understanding how they can be attacked and defended.</p><p>Whatever path you pursue next, the habit of asking \"what layer is this at, and what would I check first?\" that you've built across these six weeks will keep serving you well beyond any single exam or certification.</p>"
+            }
+          ]
+        },
+        {
+          "title": "Module 6 Check",
+          "type": "quiz",
+          "estimated_minutes": 10,
+          "quiz": {
+            "title": "Wi-Fi, Security, and Certification Readiness: Module 6 Check",
+            "description": "Test your understanding of Wi-Fi fundamentals, wireless and network security, and certification preparation.",
+            "time_limit_minutes": 10,
+            "passing_score_percentage": 70,
+            "max_attempts": 3,
+            "shuffle_questions": true,
+            "questions": [
+              {
+                "type": "multiple_choice",
+                "prompt": "Which non-overlapping channels should generally be used on the 2.4 GHz Wi-Fi band to avoid mutual interference?",
+                "points": 1,
+                "options": [
+                  { "text": "1, 6, and 11", "is_correct": true },
+                  { "text": "2, 5, and 9", "is_correct": false },
+                  { "text": "Any channel works equally well", "is_correct": false },
+                  { "text": "3, 7, and 13 only", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "WEP remains an acceptable wireless encryption standard for legacy devices that don't support anything newer.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "What is the core principle behind a well-configured firewall policy?",
+                "points": 1,
+                "options": [
+                  { "text": "Block a list of known-bad IP addresses and allow everything else", "is_correct": false },
+                  { "text": "Default-deny: block all traffic except what is explicitly permitted", "is_correct": true },
+                  { "text": "Allow all outbound and inbound traffic by default for simplicity", "is_correct": false },
+                  { "text": "Only apply rules to wireless traffic, not wired traffic", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_select",
+                "prompt": "Which of these are genuinely effective, low-cost security practices for a small network?",
+                "points": 1,
+                "options": [
+                  { "text": "Placing guest devices and IoT devices on a separate VLAN from staff systems", "is_correct": true },
+                  { "text": "Changing default administrator credentials on all equipment immediately", "is_correct": true },
+                  { "text": "Keeping router and access point firmware up to date", "is_correct": true },
+                  { "text": "Relying on SSID hiding as the primary wireless security control", "is_correct": false }
+                ]
+              },
+              {
+                "type": "multiple_choice",
+                "prompt": "Which entry-level certification most closely aligns with the topics covered across this course's six modules?",
+                "points": 1,
+                "options": [
+                  { "text": "CompTIA Network+", "is_correct": true },
+                  { "text": "A senior cloud architecture certification", "is_correct": false },
+                  { "text": "An advanced penetration testing certification", "is_correct": false },
+                  { "text": "A database administration certification", "is_correct": false }
+                ]
+              },
+              {
+                "type": "true_false",
+                "prompt": "Completing this course guarantees that a student will pass an official certification exam without any further study.",
+                "points": 1,
+                "options": [
+                  { "text": "True", "is_correct": false },
+                  { "text": "False", "is_correct": true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "project",
+      "title": "Build a Small-Office Network",
+      "description": "Plan, physically assemble (or simulate), configure, and verify a small-office network for a fictional 15-20 person business spanning two rooms, applying the planning, hardware, cabling, and configuration concepts from Modules 3 and 4.",
+      "instructions": "Working from the scenario of a 15-20 person office spread across two rooms, produce a complete network build package: (1) a requirements summary listing device counts, wired vs wireless needs, and any segmentation needs (e.g. a guest network); (2) a network diagram showing the ISP handoff, router/firewall, core switch, access switches, and access point placement; (3) an IP addressing plan showing your chosen subnet(s), CIDR notation, DHCP range, and any statically-assigned devices; (4) a configuration record describing the key settings you applied (or would apply) on the router, switches, and access points, including any VLANs; (5) a verification log showing bottom-up checks (link status, IP addressing, gateway reachability, DNS resolution, internet reachability) performed from at least two different physical locations in your design. You may complete this using real hardware, a home lab, or a network simulation tool (such as Cisco Packet Tracer or a similar free simulator) — the deliverable is the documentation package, not a specific tool.",
+      "requirements": "Requirements summary lists device counts, wired/wireless needs, and segmentation needs\nNetwork diagram clearly shows router, switch(es), access point(s), and cabling paths\nIP addressing plan uses correct CIDR notation and a sensible DHCP range\nAt least one VLAN or subnet is used to separate a guest/sensitive segment from the main network\nConfiguration record documents router, switch, and access point settings actually applied\nVerification log demonstrates bottom-up checks from at least two physical locations\nDocumentation is clear enough that another technician could maintain the network from it alone",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 240
+    },
+    {
+      "kind": "project",
+      "title": "Diagnose and Fix: A Network Troubleshooting Walkthrough",
+      "description": "Apply the structured troubleshooting methodology, ping, and traceroute skills from Module 5 to diagnose and resolve three realistic connectivity fault scenarios, documenting your reasoning at each step.",
+      "instructions": "You are given three realistic trouble tickets (provided by your instructor or cohort facilitator, or drawn from your own home/office network if real faults are available): one presenting as a physical/cabling symptom, one presenting as an addressing/DHCP symptom, and one presenting as a DNS symptom. For each ticket, write up your diagnostic walkthrough following the methodology from Module 5: state the scope of the problem (one user, one site, or everyone), state your working theory of probable cause, describe the specific test you ran to confirm or rule out that theory (including actual ping/traceroute/nslookup command output where applicable), state the fix you applied, and describe how you verified the fix worked end to end. Conclude with a short reflection on which OSI/TCP-IP layer each fault turned out to be at, and why recognizing that layer early would speed up future diagnosis of similar issues.",
+      "requirements": "Each of the three tickets includes a clearly stated scope assessment\nEach ticket states an explicit theory of probable cause before any fix is attempted\nEach ticket includes real or realistic command output (ping, traceroute/tracert, or nslookup) supporting the diagnosis\nEach ticket states the fix applied and how it was verified\nA closing reflection correctly identifies the OSI/TCP-IP layer associated with each of the three fault types\nWriting is clear enough for another technician to follow the same reasoning independently",
+      "max_score": 100,
+      "difficulty": "beginner",
+      "estimated_minutes": 180
+    }
+  ]
+}

@@ -7,6 +7,10 @@ use App\Domain\Assignments\Events\AssignmentReviewed;
 use App\Domain\Assignments\Events\AssignmentSubmitted;
 use App\Domain\Certificates\Events\CertificateIssued;
 use App\Domain\Certificates\Listeners\QueueCertificateGeneration;
+use App\Domain\Cohorts\Events\CohortEnrollmentCreated;
+use App\Domain\Cohorts\Events\CohortPaidTierUnlocked;
+use App\Domain\Cohorts\Events\CohortRecordingAvailable;
+use App\Domain\Cohorts\Events\CohortReferralFlagged;
 use App\Domain\Learning\Events\CourseCompleted;
 use App\Domain\Learning\Events\LessonCompleted;
 use App\Domain\Learning\Listeners\UpdateCourseProgress;
@@ -15,6 +19,10 @@ use App\Domain\Messaging\Events\MessageSent;
 use App\Domain\Notifications\Listeners\SendAssignmentReviewedNotification;
 use App\Domain\Notifications\Listeners\SendAssignmentSubmittedNotification;
 use App\Domain\Notifications\Listeners\SendCertificateIssuedNotification;
+use App\Domain\Notifications\Listeners\SendCohortPaidTierUnlockedNotification;
+use App\Domain\Notifications\Listeners\SendCohortRecordingAvailableNotification;
+use App\Domain\Notifications\Listeners\SendCohortReferralNotification;
+use App\Domain\Notifications\Listeners\SendCohortSignupConfirmation;
 use App\Domain\Notifications\Listeners\SendCourseCompletedNotification;
 use App\Domain\Notifications\Listeners\SendMentorAssignedNotification;
 use App\Domain\Notifications\Listeners\SendNewMessageNotification;
@@ -76,6 +84,18 @@ class EventServiceProvider extends ServiceProvider
         ],
         SubscriptionCancelled::class => [
             SendSubscriptionCancelledNotification::class,
+        ],
+        CohortEnrollmentCreated::class => [
+            SendCohortSignupConfirmation::class,
+        ],
+        CohortPaidTierUnlocked::class => [
+            SendCohortPaidTierUnlockedNotification::class,
+        ],
+        CohortRecordingAvailable::class => [
+            SendCohortRecordingAvailableNotification::class,
+        ],
+        CohortReferralFlagged::class => [
+            SendCohortReferralNotification::class,
         ],
     ];
 }
