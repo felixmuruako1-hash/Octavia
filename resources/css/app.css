@@ -170,116 +170,114 @@
  */
 :root,
 [data-theme='dark'] {
-    --octavia-surface: #031427;
-    --octavia-surface-dim: #031427;
-    --octavia-surface-bright: #2a3a4f;
-    --octavia-surface-container-lowest: #000f21;
-    --octavia-surface-container-low: #0b1c30;
-    --octavia-surface-container: #102034;
-    --octavia-surface-container-high: #1b2b3f;
-    --octavia-surface-container-highest: #26364a;
-    --octavia-on-surface: #d3e4fe;
-    --octavia-on-surface-variant: #ccc3d8;
-    --octavia-inverse-surface: #d3e4fe;
-    --octavia-inverse-on-surface: #213145;
-    --octavia-outline: #958da1;
-    --octavia-outline-variant: #4a4455;
-    --octavia-surface-tint: #d2bbff;
-    --octavia-primary: #d2bbff;
-    --octavia-on-primary: #3f008e;
-    --octavia-primary-container: #7c3aed;
-    --octavia-on-primary-container: #ede0ff;
-    --octavia-inverse-primary: #732ee4;
-    --octavia-secondary: #bec6e0;
-    --octavia-on-secondary: #283044;
-    --octavia-secondary-container: #3f465c;
-    --octavia-on-secondary-container: #adb4ce;
-    --octavia-tertiary: #c4c7c9;
-    --octavia-on-tertiary: #2d3133;
-    --octavia-tertiary-container: #646769;
-    --octavia-on-tertiary-container: #e4e6e8;
+    --octavia-surface: #071510;
+    --octavia-surface-dim: #071510;
+    --octavia-surface-bright: #2c4536;
+    --octavia-surface-container-lowest: #020b07;
+    --octavia-surface-container-low: #101f17;
+    --octavia-surface-container: #15261c;
+    --octavia-surface-container-high: #203122;
+    --octavia-surface-container-highest: #2b3c2d;
+    --octavia-on-surface: #dde8dd;
+    --octavia-on-surface-variant: #c0d0c2;
+    --octavia-inverse-surface: #dde8dd;
+    --octavia-inverse-on-surface: #203122;
+    --octavia-outline: #8a9c8d;
+    --octavia-outline-variant: #3d4f40;
+    --octavia-surface-tint: #7fdb9e;
+    --octavia-primary: #7fdb9e;
+    --octavia-on-primary: #00391b;
+    --octavia-primary-container: #1f7a45;
+    --octavia-on-primary-container: #c3f2cf;
+    --octavia-inverse-primary: #1a8f4c;
+    --octavia-secondary: #b7ccbb;
+    --octavia-on-secondary: #253526;
+    --octavia-secondary-container: #3a4c3c;
+    --octavia-on-secondary-container: #d3e5d5;
+    --octavia-tertiary: #a4d0c8;
+    --octavia-on-tertiary: #08372f;
+    --octavia-tertiary-container: #1f4f46;
+    --octavia-on-tertiary-container: #c0ece3;
     --octavia-error: #ffb4ab;
     --octavia-on-error: #690005;
     --octavia-error-container: #93000a;
     --octavia-on-error-container: #ffdad6;
-    --octavia-primary-fixed: #eaddff;
-    --octavia-primary-fixed-dim: #d2bbff;
-    --octavia-on-primary-fixed: #25005a;
-    --octavia-on-primary-fixed-variant: #5a00c6;
-    --octavia-secondary-fixed: #dae2fd;
-    --octavia-secondary-fixed-dim: #bec6e0;
-    --octavia-on-secondary-fixed: #131b2e;
-    --octavia-on-secondary-fixed-variant: #3f465c;
-    --octavia-tertiary-fixed: #e0e3e5;
-    --octavia-tertiary-fixed-dim: #c4c7c9;
-    --octavia-on-tertiary-fixed: #191c1e;
-    --octavia-on-tertiary-fixed-variant: #444749;
-    --octavia-background: #031427;
-    --octavia-on-background: #d3e4fe;
-    --octavia-surface-variant: #26364a;
+    --octavia-primary-fixed: #c3f2cf;
+    --octavia-primary-fixed-dim: #7fdb9e;
+    --octavia-on-primary-fixed: #00210f;
+    --octavia-on-primary-fixed-variant: #0c5b30;
+    --octavia-secondary-fixed: #d3e5d5;
+    --octavia-secondary-fixed-dim: #b7ccbb;
+    --octavia-on-secondary-fixed: #101f13;
+    --octavia-on-secondary-fixed-variant: #3a4c3c;
+    --octavia-tertiary-fixed: #c0ece3;
+    --octavia-tertiary-fixed-dim: #a4d0c8;
+    --octavia-on-tertiary-fixed: #002019;
+    --octavia-on-tertiary-fixed-variant: #1f4f46;
+    --octavia-background: #071510;
+    --octavia-on-background: #dde8dd;
+    --octavia-surface-variant: #2b3c2d;
 
-    --octavia-glass-bg: rgba(16, 32, 52, 0.6);
+    --octavia-glass-bg: rgba(15, 31, 23, 0.6);
 }
 
 /*
- * Light palette — same brand hues (Electric Violet primary, Deep Slate
- * neutrals) re-tuned for contrast on light surfaces per designs/DESIGN.md
- * ("Slate becomes the primary text color, Off-White becomes the
- * background"). The primary-fixed/secondary-fixed/tertiary-fixed family is
- * intentionally identical to the dark palette above — "fixed" roles are
- * meant to stay constant across themes (e.g. brand chips that must not
- * invert).
+ * Light palette — Confident Green primary, White/near-white neutrals, per
+ * the green-and-white brand direction. The primary-fixed/secondary-fixed/
+ * tertiary-fixed family is intentionally identical to the dark palette
+ * above — "fixed" roles are meant to stay constant across themes (e.g.
+ * brand chips that must not invert).
  */
 [data-theme='light'] {
-    --octavia-surface: #f4f0fb;
-    --octavia-surface-dim: #e2dcee;
-    --octavia-surface-bright: #f4f0fb;
+    --octavia-surface: #ffffff;
+    --octavia-surface-dim: #dde8dd;
+    --octavia-surface-bright: #ffffff;
     --octavia-surface-container-lowest: #ffffff;
-    --octavia-surface-container-low: #f0ebf8;
-    --octavia-surface-container: #eae2f5;
-    --octavia-surface-container-high: #e3d8f0;
-    --octavia-surface-container-highest: #dccdea;
-    --octavia-on-surface: #1a1b23;
-    --octavia-on-surface-variant: #48454e;
-    --octavia-inverse-surface: #2f2d38;
-    --octavia-inverse-on-surface: #f2eff7;
-    --octavia-outline: #79737f;
-    --octavia-outline-variant: #c9bcdd;
-    --octavia-surface-tint: #6b3fd6;
-    --octavia-primary: #6b3fd6;
+    --octavia-surface-container-low: #f3f8f3;
+    --octavia-surface-container: #edf5ed;
+    --octavia-surface-container-high: #e7f0e7;
+    --octavia-surface-container-highest: #dce8dc;
+    --octavia-on-surface: #14201a;
+    --octavia-on-surface-variant: #3d4a3f;
+    --octavia-inverse-surface: #29372c;
+    --octavia-inverse-on-surface: #f0faf1;
+    --octavia-outline: #6c7a6e;
+    --octavia-outline-variant: #bccbbe;
+    --octavia-surface-tint: #1a8f4c;
+    --octavia-primary: #1a8f4c;
     --octavia-on-primary: #ffffff;
-    --octavia-primary-container: #ede0ff;
-    --octavia-on-primary-container: #26005e;
-    --octavia-inverse-primary: #d2bbff;
-    --octavia-secondary: #5c5c72;
+    --octavia-primary-container: #c3f2cf;
+    --octavia-on-primary-container: #00210f;
+    --octavia-inverse-primary: #7fdb9e;
+    --octavia-secondary: #4c6350;
     --octavia-on-secondary: #ffffff;
-    --octavia-secondary-container: #e1e0f9;
-    --octavia-on-secondary-container: #191a2c;
-    --octavia-tertiary: #6b5778;
+    --octavia-secondary-container: #cee9d1;
+    --octavia-on-secondary-container: #0a1f0f;
+    --octavia-tertiary: #3d6a60;
     --octavia-on-tertiary: #ffffff;
-    --octavia-tertiary-container: #f2daff;
-    --octavia-on-tertiary-container: #271430;
+    --octavia-tertiary-container: #bfece1;
+    --octavia-on-tertiary-container: #00201a;
     --octavia-error: #ba1a1a;
     --octavia-on-error: #ffffff;
     --octavia-error-container: #ffdad6;
     --octavia-on-error-container: #410002;
-    --octavia-primary-fixed: #eaddff;
-    --octavia-primary-fixed-dim: #d2bbff;
-    --octavia-on-primary-fixed: #25005a;
-    --octavia-on-primary-fixed-variant: #5a00c6;
-    --octavia-secondary-fixed: #dae2fd;
-    --octavia-secondary-fixed-dim: #bec6e0;
-    --octavia-on-secondary-fixed: #131b2e;
-    --octavia-on-secondary-fixed-variant: #3f465c;
-    --octavia-tertiary-fixed: #e0e3e5;
-    --octavia-tertiary-fixed-dim: #c4c7c9;
-    --octavia-on-tertiary-fixed: #191c1e;
-    --octavia-on-tertiary-fixed-variant: #444749;
-    --octavia-background: #f4f0fb;
-    --octavia-on-background: #1a1b23;
-    --octavia-surface-variant: #e3d8f0;
+    --octavia-primary-fixed: #c3f2cf;
+    --octavia-primary-fixed-dim: #7fdb9e;
+    --octavia-on-primary-fixed: #00210f;
+    --octavia-on-primary-fixed-variant: #0c5b30;
+    --octavia-secondary-fixed: #d3e5d5;
+    --octavia-secondary-fixed-dim: #b7ccbb;
+    --octavia-on-secondary-fixed: #101f13;
+    --octavia-on-secondary-fixed-variant: #3a4c3c;
+    --octavia-tertiary-fixed: #c0ece3;
+    --octavia-tertiary-fixed-dim: #a4d0c8;
+    --octavia-on-tertiary-fixed: #002019;
+    --octavia-on-tertiary-fixed-variant: #1f4f46;
+    --octavia-background: #ffffff;
+    --octavia-on-background: #14201a;
+    --octavia-surface-variant: #dce8dc;
 
-    --octavia-glass-bg: rgba(255, 255, 255, 0.55);
+    --octavia-glass-bg: rgba(255, 255, 255, 0.6);
 }
 
 @layer base {
@@ -301,23 +299,23 @@
     }
 
     .glow-btn {
-        box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        box-shadow: 0 0 20px rgba(127, 219, 158, 0.4);
         transition: box-shadow 0.3s ease, transform 0.2s ease;
     }
     .glow-btn:hover {
-        box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+        box-shadow: 0 0 30px rgba(127, 219, 158, 0.6);
         transform: translateY(-2px);
     }
 
     [data-theme='light'] .glow-btn {
-        box-shadow: 0 0 16px rgba(107, 63, 214, 0.25);
+        box-shadow: 0 0 16px rgba(26, 143, 76, 0.25);
     }
     [data-theme='light'] .glow-btn:hover {
-        box-shadow: 0 0 24px rgba(107, 63, 214, 0.35);
+        box-shadow: 0 0 24px rgba(26, 143, 76, 0.35);
     }
 
     .step-glow {
-        box-shadow: 0 0 15px rgba(210, 187, 255, 0.3);
+        box-shadow: 0 0 15px rgba(195, 242, 207, 0.3);
     }
 
     [x-cloak] {

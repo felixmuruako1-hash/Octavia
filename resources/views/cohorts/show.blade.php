@@ -51,7 +51,7 @@
                         Hands-on, project-based courses in software, hardware, marketing, AI content, security and IT. Pick your track. Build real skills. Leave with work you can show.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 mt-4">
-                        <a href="{{ route('cohorts.signup.create', $cohort) }}" class="bg-[#7c3aed] text-white font-label-caps text-label-caps px-8 py-3 rounded-lg glow-btn text-center">
+                        <a href="{{ route('cohorts.signup.create', $cohort) }}" class="bg-primary text-on-primary font-label-caps text-label-caps px-8 py-3 rounded-lg glow-btn text-center">
                             Start Free — Weeks 1 &amp; 2
                         </a>
                         <a href="#tracks" class="border border-white/25 text-white hover:border-primary-fixed-dim hover:text-primary-fixed-dim font-label-caps text-label-caps px-8 py-3 rounded-lg transition-colors duration-200 bg-black/30 backdrop-blur-md text-center">

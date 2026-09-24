@@ -58,7 +58,7 @@
                         Octavia is where serious learners develop deep expertise through focused micro-courses, deliberate practice, mentorship from senior engineers, and real-world experience — not another pile of videos to half-watch.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 mt-4">
-                        <a href="{{ auth()->check() ? route('courses.index') : route('register') }}" class="bg-[#7c3aed] text-white font-label-caps text-label-caps px-8 py-3 rounded-lg glow-btn text-center">
+                        <a href="{{ auth()->check() ? route('courses.index') : route('register') }}" class="bg-primary text-on-primary font-label-caps text-label-caps px-8 py-3 rounded-lg glow-btn text-center">
                             Begin Your Journey
                         </a>
                         <a href="#pathways" class="border border-white/25 text-white hover:border-primary-fixed-dim hover:text-primary-fixed-dim font-label-caps text-label-caps px-8 py-3 rounded-lg transition-colors duration-200 bg-black/30 backdrop-blur-md text-center">
