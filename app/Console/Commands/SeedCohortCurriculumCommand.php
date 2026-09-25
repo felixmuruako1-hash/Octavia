@@ -11,11 +11,11 @@ use App\Support\Enums\UserRole;
 use Illuminate\Console\Command;
 
 /**
- * One-time (but safe to re-run) setup for Cohort 1: imports the 10 track
- * courses plus the shared Cohort Career Toolkit course from
- * database/cohort-curriculum/*.json through the same CourseImportService
+ * One-time (but safe to re-run) setup for Cohort 1: imports the track
+ * courses (see TRACK_PRICING) plus the shared Cohort Career Toolkit course
+ * from database/cohort-curriculum/*.json through the same CourseImportService
  * every admin-uploaded course import goes through, then creates the Cohort
- * row, attaches the 10 track courses with their per-track price, and seeds
+ * row, attaches the track courses with their per-track price, and seeds
  * a placeholder weekly live class for each week of each track.
  */
 class SeedCohortCurriculumCommand extends Command
@@ -41,6 +41,8 @@ class SeedCohortCurriculumCommand extends Command
         'cyber-shield.json' => 5_500_000,
         'network-navigator.json' => 4_000_000,
         'it-support-pro.json' => 3_000_000,
+        'ui-ux-design.json' => 4_000_000,
+        'graphic-design.json' => 3_500_000,
     ];
 
     private const TOOLKIT_FILENAME = 'cohort-career-toolkit.json';

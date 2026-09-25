@@ -77,7 +77,7 @@
                                 <span>{{ strtoupper($cohort->title) }} &bull; APPLICATIONS OPEN &bull; REMOTE</span>
                             </div>
                             <h1 class="text-ck-display-hero text-on-surface">
-                                Ten Skills. One Cohort. <span class="text-primary block mt-1">Real Careers.</span>
+                                {{ $cohort->courses->count() }} Skills. One Cohort. <span class="text-primary block mt-1">Real Careers.</span>
                             </h1>
                             <p class="text-ck-body-lg text-on-surface-variant max-w-xl">
                                 Hands-on, project-based courses in software, hardware, marketing, AI content, security and IT. Pick your track. Build real skills. Leave with work you can show.
@@ -244,7 +244,7 @@
                     <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16 space-y-3">
                         <span class="text-ck-label-md text-primary uppercase tracking-widest">Specialized Curriculum</span>
                         <h2 class="text-ck-headline-lg text-on-surface">Pick Your Track</h2>
-                        <p class="text-ck-body-md text-on-surface-variant">Ten practical paths across software development, board-level hardware, cybersecurity, and algorithmic growth channels.</p>
+                        <p class="text-ck-body-md text-on-surface-variant">{{ $cohort->courses->count() }} practical paths across software development, design, board-level hardware, cybersecurity, and algorithmic growth channels.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

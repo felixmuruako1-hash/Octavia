@@ -1,0 +1,637 @@
+{
+    "course": {
+        "title": "Graphic Design: Brand Identity, Layout & Visual Content",
+        "subtitle": "A 6-week, beginner-friendly path from design fundamentals to a real brand identity and client-ready portfolio.",
+        "description": "Graphic Design takes you from zero design training to producing professional, client-ready visual work in six weeks. You will learn the core principles every visual design decision is built on, choose and pair typography and color like a professional, and design a complete brand identity from a logo through a full style guide. You will build real layouts for print and digital — flyers, social content, ad creatives — work with photography and simple illustration, and finish with a portfolio and a practiced way of presenting concepts and handling client feedback. By the end you will have a full brand identity kit and a social media content pack you designed yourself, ready to show a client or employer.",
+        "category": "Cohort Programs",
+        "level": "beginner",
+        "status": "published",
+        "is_free": false,
+        "price_cents": 0,
+        "currency": "NGN",
+        "excluded_from_subscription": true,
+        "is_cohort_exclusive": true,
+        "estimated_minutes": 690,
+        "tags": ["graphic-design", "branding", "typography", "design", "cohort"],
+        "prerequisites": []
+    },
+    "modules": [
+        {
+            "title": "Week 1: Design Fundamentals & Your Toolkit",
+            "description": "The elements and principles every visual design decision is built on, and getting comfortable in the tools you'll use all course.",
+            "order": 1,
+            "unlock_week": 1,
+            "lessons": [
+                {
+                    "title": "The Elements of Design: What You're Actually Arranging",
+                    "type": "text",
+                    "is_preview": true,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Six Building Blocks, Every Time</h2><p>Every piece of graphic design, no matter how complex, is built from the same six raw elements: <strong>line</strong> (a path connecting points — used for division, direction, or texture), <strong>shape</strong> (an enclosed area — geometric shapes read as ordered and modern, organic shapes read as natural and friendly), <strong>color</strong> (covered in depth in Week 2), <strong>texture</strong> (real or implied surface quality, which adds depth without needing 3D rendering), <strong>space</strong> (the area around and between elements — including negative space, which is not \"empty\" but an active design choice), and <strong>form</strong> (the 3D or implied-3D quality of an element, via shadow, gradient, or perspective). Naming these explicitly matters because it gives you a vocabulary to critique your own work precisely: instead of a vague \"something feels off,\" you can identify \"there's too little space around this text\" or \"these two shapes are competing rather than working together.\"</p><p>Spend this lesson's practice time doing a simple exercise: find three professional designs you admire (posters, app screens, packaging — anything) and, for each, name which of the six elements is doing the most work to make it effective. This trains you to see design analytically rather than just reacting to \"I like it\" or \"I don't,\" which is the foundation every later week builds on.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Principles of Design: How the Elements Get Arranged Well",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Balance, Contrast, Hierarchy, Alignment, Repetition, Proximity</h2><p>If elements are the raw material, principles are the rules for arranging them well. <strong>Balance</strong> distributes visual weight so a composition doesn't feel like it's tipping over — symmetrical balance feels formal and stable, asymmetrical balance (more common in modern design) feels dynamic but still requires the weights on each side to roughly equal out. <strong>Contrast</strong> makes important elements stand out through difference in size, color, or weight — without contrast, everything competes equally and nothing reads as most important. <strong>Hierarchy</strong> is contrast applied deliberately to guide the eye in order: biggest/boldest first, down to smallest/quietest last, matching the actual order of importance in your content.</p><p><strong>Alignment</strong> connects elements invisibly along shared edges, which is one of the fastest ways to make amateur work look professional — nothing should be placed arbitrarily; every element should align to something. <strong>Repetition</strong> reuses a color, shape, or type treatment across a design to build consistency and, across multiple pieces, brand recognition. <strong>Proximity</strong> groups related items close together and separates unrelated ones, so structure is visible at a glance before anyone reads a single word. Together, these six principles are what separate a design that merely contains good elements from one that actually functions.</p>"
+                        },
+                        {
+                            "body": "<h3>A Fast Self-Critique Checklist</h3><p>Before calling any design finished, run it against these questions: Is there one clear focal point? Does everything align to something? Are related items grouped, and unrelated items separated? Is there enough contrast that the most important element is obviously most important? This four-question pass catches a large share of beginner mistakes in under a minute, and it's worth making an automatic habit rather than an occasional check.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Setting Up Your Toolkit: Figma, Canva, and When to Use Each",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>You Don't Need Expensive Software to Start</h2><p>This course uses Figma as the primary tool throughout (free, browser-based, and increasingly the industry standard for both product and graphic design work), with Canva as a secondary tool worth knowing for fast social content and templated work in a real freelance or agency setting. Create a free Figma account and spend this lesson getting comfortable with the basics you'll use constantly: frames (your canvas, sized to whatever you're designing — a business card, an Instagram post, an A4 flyer), the shape and pen tools, text tools and font loading, layers and grouping, and exporting at the correct size and format for the medium (PNG/JPG for digital, PDF at print resolution for anything physically printed).</p><p>A critical habit to build immediately: always design at final output size and resolution, not a rough approximation you'll scale later. A design created at the wrong dimensions or resolution and then stretched to fit will look visibly soft or pixelated once printed or displayed at full size — always check the actual required dimensions for the medium (a specific print size in inches/mm at 300 DPI, or a specific pixel size for a given social platform) before you start, not after.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 1 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 1 Check",
+                        "description": "Elements and principles of design, and toolkit basics.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these are among the six basic elements of design?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Line", "is_correct": true },
+                                    { "text": "Space", "is_correct": true },
+                                    { "text": "Hierarchy", "is_correct": false },
+                                    { "text": "Texture", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which design principle is most directly responsible for making amateur layouts look more professional simply by connecting elements along shared edges?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Repetition", "is_correct": false },
+                                    { "text": "Alignment", "is_correct": true },
+                                    { "text": "Texture", "is_correct": false },
+                                    { "text": "Form", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Negative space should be thought of as empty, unused area rather than an active design choice.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "It's fine to design at a rough, smaller size and scale up later for final print or digital output.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 2: Typography & Color",
+            "description": "Choose and pair fonts like a professional, and build a cohesive, purposeful color palette.",
+            "order": 2,
+            "unlock_week": 2,
+            "lessons": [
+                {
+                    "title": "Choosing and Pairing Fonts",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Serif, Sans-Serif, Display, Script: What Each One Says</h2><p>Every typeface carries a personality before a single word is read. <strong>Serif</strong> fonts (with small decorative strokes at letter ends) read as traditional, trustworthy, editorial — common for law firms, publishers, and heritage brands. <strong>Sans-serif</strong> fonts (clean, no strokes) read as modern, clean, neutral — the dominant choice for tech, startups, and most digital interfaces. <strong>Display</strong> fonts are decorative and attention-grabbing, meant for large headlines only, never body text, where their personality becomes exhausting and often illegible at small sizes. <strong>Script</strong> fonts imitate handwriting and suit elegant, personal, or celebratory contexts (invitations, boutique brands) — and, like display fonts, should be used sparingly and never for long text.</p><p>The safest, most professional pairing rule for a beginner: choose one font for headlines and one different font for body text, from two different categories (e.g., a bold sans-serif display font paired with a clean serif or sans-serif body font), and never pair two decorative or two similar-looking fonts together, which reads as an unintentional clash rather than an intentional contrast. When in doubt, a well-chosen single font family used across multiple weights (light, regular, bold) is safer and more cohesive than two competing typefaces chosen without a clear reason.</p>"
+                        },
+                        {
+                            "body": "<h3>Kerning, Tracking, and Leading — the Details That Separate Amateur From Professional</h3><p>Kerning is the space between two specific letters, tracking is the uniform spacing across a whole word or line, and leading is the vertical space between lines. Default settings work fine most of the time, but large headline type often needs slightly tighter tracking (letters pulled closer) to avoid looking loose and disconnected, while all-caps text usually benefits from slightly wider tracking for legibility. Leading for body text should generally sit around 1.4-1.6x the font size, the same guidance covered in UI/UX typography — this holds true for print and social graphics just as much as interfaces. Getting these details right is subtle, but their absence is one of the fastest tells of inexperienced type work to a trained eye.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Color Theory and Psychology",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>The Color Wheel, in Practical Terms</h2><p>You don't need to memorize color theory academically to use it — three relationships cover most real design decisions. <strong>Complementary</strong> colors (opposite each other on the color wheel, like blue and orange) create high contrast and energy, useful for a single bold accent against a neutral design, but overwhelming if used in equal amounts across a whole piece. <strong>Analogous</strong> colors (neighbors on the wheel, like blue, teal, and green) create a harmonious, cohesive feeling with built-in variety, and are a safe, professional-looking default for most brand palettes. <strong>Monochromatic</strong> palettes (variations in lightness/saturation of a single hue) feel clean and sophisticated and are nearly impossible to get visibly \"wrong,\" making them a reliable choice when you're unsure.</p><p>Color also carries learned cultural and psychological association, and it's worth designing with these deliberately rather than by accident: blue commonly reads as trustworthy and calm (common in finance and tech); green reads as growth, health, or money; red reads as urgent, energetic, or appetite-stimulating (common in food and sale/urgency contexts); yellow reads as optimistic and attention-grabbing but can feel cheap if overused; black and dark neutrals read as premium and sophisticated. These associations aren't universal laws, but ignoring them entirely — using red for a calming wellness brand, for instance — creates real friction between what a design says visually and what it's trying to communicate.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Building a Working Palette",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>60-30-10: A Simple Ratio That Reliably Works</h2><p>A classic, dependable rule for building any palette: 60% a dominant neutral or primary color (usually your background), 30% a secondary color, and 10% an accent color used sparingly for emphasis and calls to action. This ratio is a strong starting point precisely because it prevents the most common beginner mistake — using every brand color in roughly equal amounts, which produces a busy, uncertain-feeling result rather than one clear, confident visual identity.</p><p>Limit any single design or brand system to 3-5 colors total including neutrals (a near-black, a mid-gray, and a near-white typically cover most needs) — more than that becomes genuinely difficult to keep consistent across multiple pieces, and consistency is what makes a set of designs read as one coherent brand rather than several unrelated ones. Test your palette in actual grayscale (a quick way to check if contrast and hierarchy hold up even without color doing the work) — if your design falls apart in grayscale, color alone won't fully rescue it.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 2 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 2 Check",
+                        "description": "Font pairing, color relationships, and building a palette.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the safest professional font pairing approach for a beginner?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Two decorative display fonts together for maximum personality", "is_correct": false },
+                                    { "text": "One headline font and one different body font from a different category, or one family across multiple weights", "is_correct": true },
+                                    { "text": "As many fonts as possible to show range", "is_correct": false },
+                                    { "text": "Script fonts for all body text", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which color relationship creates the highest contrast and energy, best used as a small accent rather than in equal amounts?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Monochromatic", "is_correct": false },
+                                    { "text": "Analogous", "is_correct": false },
+                                    { "text": "Complementary", "is_correct": true },
+                                    { "text": "Achromatic", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "The 60-30-10 rule suggests using your accent color for roughly 10% of a design, reserved for emphasis.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Using every brand color in roughly equal amounts throughout a design usually produces a more confident, cohesive result.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 3: Branding & Logo Design",
+            "description": "Design a real brand identity: a logo, a rationale you can defend, and a compact style guide.",
+            "order": 3,
+            "unlock_week": 3,
+            "lessons": [
+                {
+                    "title": "What a Brand Identity Actually Is",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Logo Is One Piece of a Bigger System</h2><p>Beginners often treat \"branding\" and \"designing a logo\" as the same task — they aren't. A brand identity is the whole visual system a business uses to be instantly recognizable and to communicate what it stands for: the logo, yes, but also the color palette, typography, imagery style, and the tone those elements collectively create. A strong identity lets someone recognize a brand from a color and a typeface alone, without the logo even being visible — that's the actual measure of success, not \"is the logo pretty.\"</p><p>Before designing anything, define the brand's personality in a few adjectives (e.g. \"trustworthy, modern, approachable\" vs. \"bold, energetic, disruptive\") and identify 2-3 direct competitors or reference brands, specifically to design deliberately away from them where useful — a new brand that looks identical to its biggest competitor has done itself no favors, however nice the individual design looks in isolation.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Logo Design Process",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Sketch Many, Refine Few</h2><p>Professional logo design starts on paper or in quick rough digital sketches, not directly in Figma with polished curves — the goal of this stage is volume and range of concepts, not quality, since early polish tends to make a designer emotionally attach to a mediocre first idea instead of exploring further. Aim for at least 15-20 rough thumbnail sketches before selecting your 3 strongest directions to develop digitally. Logos generally fall into a few types: a <strong>wordmark</strong> (the business name stylized, like Coca-Cola), a <strong>lettermark</strong> (initials, like IBM), a <strong>pictorial mark</strong> (a recognizable icon, like Apple's apple), an <strong>abstract mark</strong> (a geometric symbol with no literal meaning, like Nike's swoosh), or a <strong>combination mark</strong> (icon plus wordmark together, the most common and flexible choice for a new brand since it works as a full lockup or as icon-only once recognition is established).</p><p>For a new or small brand with no existing recognition, a combination mark is usually the safest choice, since a purely abstract or pictorial mark on its own requires significant time and marketing spend before it's recognizable without the name attached.</p>"
+                        },
+                        {
+                            "body": "<h3>Testing a Logo Properly Before Calling It Finished</h3><p>A logo needs to work across conditions a single polished mockup never reveals. Test yours: at very small size (a 32px favicon or social profile picture — does it stay legible, or turn to mud?); in pure black and single-color versions (does it still work without relying on color, since it will genuinely need to appear in black-and-white contexts like a fax, a stamp, or certain print processes?); and on both light and dark backgrounds. A logo that only works at one specific size, in full color, on white, isn't actually finished — it's finished once it holds up across all of these.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Building a Compact Brand Style Guide",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>One Page That Keeps Every Future Design Consistent</h2><p>A style guide's job is simple: let anyone (including future-you, six months later) apply the brand correctly without having to guess. A compact, genuinely useful style guide — even one page — covers: the logo in its primary form plus any approved variations (icon-only, single-color, reversed-for-dark-background), minimum clear space around the logo and a minimum size below which it shouldn't be used, the color palette with exact values (hex codes at minimum, ideally also RGB/CMYK for anything print-bound), the typography system (which fonts, which weights, for which purposes), and 2-3 example applications (a business card, a social post, a letterhead) showing the system actually in use, not just listed in isolation.</p><p>Resist the urge to make this document exhaustive on a first pass — a concise one-page guide that's actually followed is more valuable than an ambitious 20-page one that never gets referenced again after week one. You can always expand it later as real applications reveal gaps.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 3 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 3 Check",
+                        "description": "Brand identity, logo types and process, and style guides.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "A brand identity and a logo are the same thing.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which logo type is usually the safest choice for a new brand with no existing recognition?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "A purely abstract mark with no wordmark", "is_correct": false },
+                                    { "text": "A combination mark (icon plus wordmark)", "is_correct": true },
+                                    { "text": "A pictorial mark with the name removed entirely", "is_correct": false },
+                                    { "text": "No logo at all until the brand is well known", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which conditions should a finished logo be tested against?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Very small size (e.g. a favicon)", "is_correct": true },
+                                    { "text": "Single-color / black-and-white version", "is_correct": true },
+                                    { "text": "Only on a white background at large size", "is_correct": false },
+                                    { "text": "Both light and dark backgrounds", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A concise one-page style guide that's actually used is generally more valuable than an exhaustive guide no one references.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 4: Layout for Print & Digital",
+            "description": "Grid systems, and designing real flyers, posters, social graphics, and digital ad creatives.",
+            "order": 4,
+            "unlock_week": 4,
+            "lessons": [
+                {
+                    "title": "Grid Systems for Layout",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Grid Is Structure You Choose to Follow, Not a Limitation</h2><p>A layout grid — columns and margins that every element aligns to — is what lets a design with multiple elements (a flyer with a headline, image, and body text, or a multi-slide social carousel) feel organized rather than scattered. A simple starting approach: divide your canvas into a consistent column count (commonly 3-4 for a flyer or single social post, more for denser layouts), with consistent margins on all sides and a consistent gutter between columns, then align every text block and image edge to those column and margin lines rather than placing things by eye.</p><p>Margins matter more than beginners expect — content that runs too close to the edge of a canvas feels cramped and unfinished, particularly on anything meant for print, where a small, consistent bleed and safe margin also protect against content being cut off during trimming. A reasonable default minimum margin for most social and flyer work is around 5-8% of the canvas's shorter dimension on every side.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Designing Flyers and Posters",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>One Message, Read in Three Seconds</h2><p>A flyer or poster is usually seen for a few seconds, often from a distance, competing with other visual noise — so it needs one unmistakably clear message, not everything the client wants to say. Apply a strict information hierarchy: the single most important thing (usually what the event/offer is, or the headline benefit) should be the largest and most prominent element by far, followed by a supporting line, then practical details (date, location, price, contact), with your logo and any required legal/fine print smallest and placed consistently, often bottom-aligned.</p><p>Resist the common client-driven mistake of trying to fit every piece of information at equal visual weight — when everything is emphasized, nothing actually stands out, and the whole point of the piece is lost. If a client's content genuinely doesn't fit legibly at your chosen size, that's a sign to negotiate cutting content, not to shrink everything past readability.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Social Media Graphics and Digital Ad Creatives",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Designing for the Exact Platform, Not a Generic Square</h2><p>Every platform and placement has real dimension requirements, and getting them wrong causes your work to be cropped or squeezed in ways you never intended once it's live — always design at the platform's actual current recommended size (these change periodically, so check current specs rather than relying on memory) rather than one generic square repurposed everywhere. Beyond dimensions, design with real platform context in mind: social posts are viewed at small size on a phone screen, often muted with captions relied on for context if video, and scrolled past in under a second, so text needs to be large and legible even as a thumbnail, and the first frame or crop needs to work as a standalone still.</p><p>For digital ad creatives specifically, keep total text coverage restrained (many platforms historically limit or penalize ads with excessive text overlay on the image itself, and even where not strictly enforced, image-led creative with minimal text consistently performs better than text-heavy ads), and always design a clear, single call-to-action element, since an ad's whole purpose is prompting one specific next action, not just building general awareness.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 4 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 4 Check",
+                        "description": "Grids, flyer hierarchy, and social/digital creative.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "Content that runs very close to the edge of a print canvas is generally a safe, professional choice.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What happens when every element on a flyer is given equal visual emphasis?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "The design becomes more balanced and effective", "is_correct": false },
+                                    { "text": "Nothing actually stands out, and the core message gets lost", "is_correct": true },
+                                    { "text": "It automatically becomes easier to read from a distance", "is_correct": false },
+                                    { "text": "It has no real effect on how the piece reads", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "It's fine to design one generic square graphic and reuse it unchanged across every social platform and placement.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Digital ad creatives generally perform best when:",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Covered edge-to-edge in as much text as possible", "is_correct": false },
+                                    { "text": "Image-led with minimal text and one clear call-to-action", "is_correct": true },
+                                    { "text": "Using as many colors as possible for maximum attention", "is_correct": false },
+                                    { "text": "Designed without any clear next action for the viewer", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 5: Photography, Imagery & Simple Illustration",
+            "description": "Edit and select photography responsibly, use stock and AI imagery ethically, and create simple icons and illustration elements.",
+            "order": 5,
+            "unlock_week": 5,
+            "lessons": [
+                {
+                    "title": "Selecting and Editing Photography",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Good Photo Choice Does Half the Work Before You Edit Anything</h2><p>The single biggest photography mistake in beginner design work isn't poor editing — it's poor selection. Choose images with genuine compositional quality (real subject focus, reasonable lighting, no awkward cropping) and, critically, enough negative space or a simple enough background that you can legibly place text or UI elements over them without a cluttered scene fighting for attention. An image with a lot happening in every corner rarely works well as a background for overlaid content, however striking it looks on its own.</p><p>Basic, non-destructive edits go a long way: adjusting exposure and contrast so an image isn't flat or overly dark, correcting white balance if colors look unnaturally warm or cool, and cropping to the composition and aspect ratio your layout actually needs rather than forcing a layout to fit an uncropped image. Keep a consistent editing style (similar contrast, warmth, and crop logic) across a whole project or brand — inconsistent photo treatment is one of the fastest ways a set of otherwise-good images reads as unprofessional together.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Using Stock and AI-Generated Imagery Ethically",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>License Terms Aren't Optional Reading</h2><p>Before using any stock photo, icon set, or font you didn't create yourself, check its actual license — \"free\" doesn't always mean free for commercial client work, and some licenses require attribution, forbid resale, or restrict use in certain contexts (e.g. a logo). Use reputable sources with clear commercial licensing, and keep a simple record of where each asset came from and under what license for any client project, since you may genuinely be asked to prove this later.</p><p>AI-generated imagery has become a real, usable part of a designer's toolkit, but use it deliberately rather than by default: it's genuinely useful for mood boards, rough concept exploration, or background textures, but disclose its use to clients where relevant, double-check generated images for the artifacts AI tools still commonly produce (distorted hands, nonsensical text, repeated patterns), and never present AI-generated work as original photography or illustration without being honest about how it was made — this is a trust and professionalism issue that follows you well beyond any single project.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Simple Icon and Illustration Basics",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>You Don't Need to Be an Illustrator to Add Custom Graphic Elements</h2><p>Custom, simple line icons or basic geometric illustration elements make a design feel more original and less like a generic template — and you can build these with the same shape, line, and pen tools already covered in Week 1, without needing traditional illustration skill. Build icons on a consistent grid (commonly 24x24px, matching common interface icon conventions) with a consistent stroke width throughout a set, so a group of icons used together reads as one cohesive family rather than mismatched pieces pulled from different sources.</p><p>For simple illustration elements (abstract shapes, patterns, decorative accents), consistency again matters more than complexity: a set of simple circles, lines, and geometric shapes used deliberately and repeatedly throughout a brand's materials reads as a considered illustration system, while one complex illustration attempted once, inconsistently, often reads as an isolated experiment rather than part of the brand. Start simple and consistent before attempting anything elaborate.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 5 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 5 Check",
+                        "description": "Photo selection/editing, licensing and AI imagery ethics, and simple icon systems.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "An image with a lot of visual detail in every corner is usually a strong choice as a background for overlaid text.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Any image labeled \"free\" online can always be used safely in paid client work without checking its license.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is a responsible practice when using AI-generated imagery in client work?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Present it as original photography without mentioning how it was made", "is_correct": false },
+                                    { "text": "Use it deliberately, disclose its use where relevant, and check for common AI artifacts", "is_correct": true },
+                                    { "text": "Avoid checking the output at all since AI tools are always accurate", "is_correct": false },
+                                    { "text": "Only use it for final, client-facing deliverables, never for concept exploration", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A set of custom icons should generally share a consistent grid size and stroke width so they read as one cohesive family.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 6: Client Work & Portfolio",
+            "description": "Present concepts, handle feedback and revisions professionally, export correctly, and build a client-ready portfolio.",
+            "order": 6,
+            "unlock_week": 6,
+            "lessons": [
+                {
+                    "title": "Presenting Concepts to a Client",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Present Reasoning, Not Just Options</h2><p>When presenting design concepts, resist simply showing a client 3-4 options and asking \"which do you like?\" — without context, clients tend to react on personal taste alone, often gravitating toward the least effective option for reasons unrelated to the actual brief. Instead, present each concept with a short rationale connecting it back to the original brief and goals (\"this direction uses a bold, high-contrast palette because we agreed the brand needed to feel energetic and stand out on a crowded shelf\") — this reframes the conversation from \"do I personally like this\" to \"does this achieve what we agreed we needed,\" which produces far more useful, actionable feedback.</p><p>Limit initial concepts to 2-3 genuinely distinct directions rather than many small variations of one idea — too many similar options overwhelms a client's ability to give clear feedback and often produces a request to \"combine elements of all of them,\" which rarely produces a coherent result.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Handling Feedback and Revisions Professionally",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Vague Feedback Is a Normal Part of the Job, Not a Crisis</h2><p>Clients frequently give feedback in vague, non-design language (\"make it pop,\" \"I just don't love it,\" \"can it feel more premium\") — this is completely normal, not a sign of a difficult client, and your job is to translate it into concrete design questions rather than getting frustrated by the vagueness. \"Make it pop\" usually translates to a request for more contrast or a more prominent focal point; \"more premium\" often means simplifying (removing clutter), using more negative space, or shifting toward a more restrained, sophisticated color and type choice. Ask clarifying questions directly (\"when you say more premium, could you point to a brand or example that feels that way to you?\") rather than guessing repeatedly and burning revision rounds.</p><p>Set clear revision-round expectations before starting any real client project (e.g. \"this includes two rounds of revisions\") — this protects your time and sets a professional tone from the outset, and it's far easier to agree upfront than to renegotiate mid-project once scope has already started drifting.</p>"
+                        },
+                        {
+                            "body": "<h3>When to Push Back, Professionally</h3><p>Occasionally client feedback will actively work against the original goals (a request that undermines legibility, brand consistency, or the agreed strategy) — a professional designer doesn't simply comply silently, nor does it help to refuse outright. State your concern clearly and briefly, tied to the original brief or a design principle (\"I want to flag that this text size may drop below a comfortable reading size at the intended print size — happy to proceed if you'd still like to try it, but wanted to note the risk\"), then respect the client's final decision once you've raised it. This protects your professional judgment on record without becoming difficult to work with.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Exporting Correctly and Building Your Portfolio",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Export Settings That Prevent the Most Common Client Complaints</h2><p>Getting export settings wrong is one of the most avoidable ways to look unprofessional after otherwise good design work. For digital use, export as PNG (for anything needing transparency or sharp edges/text) or high-quality JPG (for photo-heavy content where file size matters more), at the exact pixel dimensions the destination requires. For anything printed, export as a print-ready PDF at 300 DPI in CMYK color mode (not RGB, which shifts color unpredictably on a printing press) with bleed and crop marks included if your print vendor requires them — always confirm the specific vendor's requirements before final export, since they vary. Always view your export at 100% before sending it anywhere; catching a soft or incorrectly cropped export yourself costs a minute, while a client catching it costs your credibility.</p>"
+                        },
+                        {
+                            "body": "<h3>Assembling a Portfolio That Gets You Hired</h3><p>Apply the same case-study discipline covered in the UI/UX track: for each of your two projects this course (a full brand identity, and a social content pack), don't just display final assets — briefly explain the brief or problem, your key decisions, and why. A portfolio of only finished visuals, with zero context, asks a viewer to guess at your process; a portfolio with even brief reasoning attached demonstrates the actual thinking clients and employers are hiring for. Curate ruthlessly — 4-6 genuinely strong, well-presented projects consistently outperform a portfolio padded with 15 mediocre ones, since quality and consistency, not volume, are what a reviewer actually judges.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 6 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 6 Check",
+                        "description": "Presenting concepts, handling feedback, export settings, and portfolios.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "Presenting design concepts with a rationale tied to the brief tends to produce more useful client feedback than presenting options with no context.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What should a designer do with vague feedback like \"make it pop\"?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Ignore it since it isn't specific enough to act on", "is_correct": false },
+                                    { "text": "Translate it into a concrete design question or ask a clarifying question", "is_correct": true },
+                                    { "text": "Assume it means adding as many colors as possible", "is_correct": false },
+                                    { "text": "End the client relationship", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "For a print-ready PDF, which color mode should generally be used instead of RGB?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "CMYK", "is_correct": true },
+                                    { "text": "HSL", "is_correct": false },
+                                    { "text": "Grayscale", "is_correct": false },
+                                    { "text": "Indexed color", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A portfolio with 15 mediocre projects generally outperforms one with 4-6 strong, well-presented ones.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "assignments": [
+        {
+            "kind": "project",
+            "title": "Design a Complete Brand Identity Kit",
+            "description": "Design a full brand identity for a real or realistic business: brand personality direction, logo (with variations), color palette, typography system, and a one-page style guide.",
+            "instructions": "Choose a real or realistic business (yours, a friend's, or a fictional but specific one with a clear industry and audience). Define its brand personality in 3-5 adjectives and identify 2 reference/competitor brands. Sketch at least 15 rough logo concepts before selecting and digitizing your top 3, then refine one into a final logo with a primary version, a single-color version, and an icon-only version if applicable. Build a color palette using the 60-30-10 approach with documented hex values, and a typography system with a headline and body font. Assemble everything into a one-page style guide including at least 2 example applications (e.g. a business card and a social profile).",
+            "requirements": "- Documented brand personality (3-5 adjectives) and 2 reference brands\n- Evidence of the sketching/exploration process (at least 3 developed logo directions before a final choice)\n- Final logo with primary, single-color, and (if applicable) icon-only versions, tested at small size\n- A documented color palette (hex values) using the 60-30-10 approach\n- A documented type system (headline + body fonts, weights, and basic sizes)\n- A one-page style guide including at least 2 real example applications\n- Files exported correctly at appropriate resolution/format",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 420
+        },
+        {
+            "kind": "project",
+            "title": "Create a Social Media Content Pack",
+            "description": "Design a cohesive set of 6 social media graphics for the same brand from your identity project, applying your grid, color, and type system consistently across formats.",
+            "instructions": "Using the brand identity you built in the first project, design a cohesive pack of 6 social graphics: at least 2 square feed posts, 2 story/vertical formats, and 1 carousel of at least 3 connected slides (counted as one item), covering a realistic mix of content (a promotional post, an informational/educational post, and a quote or testimonial-style post). Apply your established grid, color palette, and typography consistently across every piece so the set is immediately recognizable as one brand's content, not six unrelated designs. Export each at the correct current dimensions for its intended platform and format.",
+            "requirements": "- 6 total graphics covering square, vertical/story, and a connected carousel format\n- Consistent use of the established brand color palette and typography across every piece\n- At least one promotional, one informational, and one testimonial/quote-style post\n- Correct export dimensions for each platform/format\n- A short written note (2-3 sentences per piece) explaining the intent of each post",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 300
+        }
+    ]
+}

@@ -92,6 +92,20 @@ class CohortTrackCopy
                 'build' => ['A simulated helpdesk with real tickets', 'A documented troubleshooting portfolio'],
                 'outcome' => 'Work as an IT support officer or manage IT for a small business.',
             ],
+            [
+                'category' => 'DESIGN',
+                'icon' => '<path d="M4 4l7.07 17 2.51-7.39L21 11.07z" stroke-linecap="round" stroke-linejoin="round"/>',
+                'learn' => ['User research: interviews, personas, problem statements', 'Information architecture, user flows and low-fidelity wireframing', 'Typography, color, grids and visual hierarchy', 'Interactive prototyping and usability testing in Figma'],
+                'build' => ['A from-scratch mobile app case study', 'A redesign of a real website or app'],
+                'outcome' => 'Design and prototype real interfaces, then test and defend your decisions with a case study.',
+            ],
+            [
+                'category' => 'CREATIVE',
+                'icon' => '<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.9-.5-1.4 0-1.1.9-2 2-2h2.5c2.5 0 4.5-2 4.5-4.5C22 6 17.5 2 12 2z"/><circle cx="6.5" cy="11.5" r="1.5"/><circle cx="9.5" cy="7.5" r="1.5"/><circle cx="14.5" cy="7.5" r="1.5"/><circle cx="17.5" cy="11.5" r="1.5"/>',
+                'learn' => ['Elements and principles of design, typography and color theory', 'Logo design process and building a brand style guide', 'Layout and grids for flyers, posters and social graphics', 'Working with photography, stock/AI imagery, and simple icons'],
+                'build' => ['A complete brand identity kit', 'A social media content pack'],
+                'outcome' => 'Design a full brand identity and real client-ready visual content, portfolio-ready.',
+            ],
         ];
     }
 }

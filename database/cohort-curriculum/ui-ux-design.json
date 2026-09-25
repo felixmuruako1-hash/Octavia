@@ -1,0 +1,653 @@
+{
+    "course": {
+        "title": "UI/UX Design: Research, Wireframes & Interfaces People Can Use",
+        "subtitle": "A 6-week, beginner-friendly path from user research to a polished, testable prototype.",
+        "description": "UI/UX Design takes you from zero to a confident, hireable junior product designer in six weeks. You will learn how to talk to real users and turn what they tell you into a clear problem statement, structure an app or website before you draw a single screen, and design interfaces with real typographic and visual hierarchy rather than guesswork. You will build interactive prototypes in Figma, run a real usability test, and package everything into a case study you can show a client or an employer. By the end you will have a redesigned real-world app or website, a from-scratch mobile app case study, and a portfolio-ready presentation of both.",
+        "category": "Cohort Programs",
+        "level": "beginner",
+        "status": "published",
+        "is_free": false,
+        "price_cents": 0,
+        "currency": "NGN",
+        "excluded_from_subscription": true,
+        "is_cohort_exclusive": true,
+        "estimated_minutes": 720,
+        "tags": ["ui-ux", "design", "figma", "product-design", "cohort"],
+        "prerequisites": []
+    },
+    "modules": [
+        {
+            "title": "Week 1: What UI/UX Actually Is & How to Start With Users",
+            "description": "Understand the difference between UX and UI, run your first user interview, and turn what you learn into a clear problem statement.",
+            "order": 1,
+            "unlock_week": 1,
+            "lessons": [
+                {
+                    "title": "UX vs. UI: Two Different Jobs That Work Together",
+                    "type": "text",
+                    "is_preview": true,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Two Questions, Not One</h2><p>\"UI/UX\" gets said as one phrase so often that beginners assume it's one skill. It isn't. User Experience (UX) design answers the question <strong>\"does this thing work, and does it make sense?\"</strong> — the research, the flow from screen to screen, the information architecture, whether a first-time user can complete a task without help. User Interface (UI) design answers a different question: <strong>\"does this thing look and feel right?\"</strong> — the typography, color, spacing, and visual polish that make an already-working flow feel trustworthy and pleasant to use. A beautifully designed screen that leads users down a confusing flow is bad UX with good UI. A perfectly logical flow rendered in inconsistent, ugly screens is good UX with bad UI. You need both, in that order — you cannot polish a screen's visuals until you know the flow it belongs to is actually correct.</p><p>This course follows that order deliberately: weeks 1-2 are almost entirely UX (research, structure, flow), weeks 3-4 shift into UI (typography, color, visual design, prototyping), and weeks 5-6 bring both together into testing, iteration, and a real case study. If a week feels like it's \"only\" about writing notes or drawing boxes with no color, that's intentional — skipping straight to pretty screens is the single most common mistake beginner designers make, and it produces work that looks good in a portfolio but falls apart the moment a real user tries to use it.</p>"
+                        },
+                        {
+                            "body": "<h3>What a Product Designer Actually Does Day to Day</h3><p>In a real job or client engagement, a product/UI/UX designer rarely starts by opening a design tool. A typical project starts with a business or user problem (\"new users sign up but don't come back after day one\"), moves through research to understand why, then to structuring a solution (what screens, what flow), then to visual design, then to testing that solution with real people, then to handing finished designs to developers with enough detail that they can build it accurately. Each of those stages is a distinct, learnable skill, and this course gives you hands-on practice in every one of them across two real projects: a from-scratch mobile app case study, and a redesign of an existing real website or app.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Talking to Users: Interviews Without Leading Questions",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why Most Beginner Interviews Fail</h2><p>The single most common research mistake is asking questions that already contain the answer you were hoping for: \"Would you like a faster way to check out?\" almost forces a yes, and that yes tells you nothing useful. Good user interviews ask about <strong>past behavior</strong>, not hypothetical future preference, because people are reliably bad at predicting what they'd actually do and reliably accurate about what they've actually done. Instead of \"would you use a budgeting app?\", ask \"walk me through the last time you tried to keep track of your spending — what did you actually do, step by step?\" The second question surfaces real friction, real workarounds, and real emotion; the first just collects polite agreement.</p><p>A simple, repeatable interview structure works for almost any project: open with context (\"tell me about the last time you [did the relevant task]\"), follow with specifics (\"what did you use, what worked, what didn't\"), and close with a direct pain-point question (\"what's the most frustrating part of that whole process\"). Ask one question at a time, then stay quiet — beginners often fill silence with another question before the person has finished thinking, and the best insights usually come in the extra ten seconds after someone appears to be done talking.</p>"
+                        },
+                        {
+                            "body": "<h3>Turning Five Messy Conversations Into One Clear Insight</h3><p>You don't need dozens of interviews to find real signal — five to seven conversations with people who actually fit your target user is usually enough to see a pattern repeat. After each interview, write down three things immediately while they're fresh: the single biggest frustration mentioned, any workaround or tool the person already uses, and one exact quote in their own words. Once you have several interviews done, look across all of them for what repeats — a pain point only one person mentioned is an anecdote; a pain point three or more people independently raise, in their own words, is a real signal worth designing around.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Personas and Problem Statements: Turning Research Into Direction",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Persona Is a Decision Tool, Not a Poster</h2><p>A persona is often taught as a fictional character with a name, a photo, and a list of hobbies — and beginners spend hours decorating one that never actually influences a single design decision. Treat a persona instead as a compressed summary of your real research, built to answer one question fast whenever you're stuck: \"would this feature help the actual person we're designing for?\" A useful persona needs only four things: a short behavioral description grounded in what real interviewees told you (not invented backstory), their primary goal related to your product, their biggest current frustration, and one direct quote from research that captures their frustration in their own words.</p><p>The most important discipline is refusing to invent details you don't actually have evidence for. If none of your interviewees mentioned income level, leave it out — adding it anyway just gives you false confidence in decisions that aren't actually grounded in research. A persona built from five honest interviews, even a rough one, is far more useful than a polished-looking persona built from assumptions.</p>"
+                        },
+                        {
+                            "body": "<h3>Writing a Problem Statement You Can Actually Design Against</h3><p>Once you've done research, write a single problem statement using this structure: <strong>[type of user] needs [a way to do something] because [the insight/reason from research], but currently [what's broken about how they do it today]</strong>. For example: \"First-time budgeting-app users need a way to see where their money went last month without manually categorizing every transaction, because they abandon apps that feel like extra bookkeeping work, but currently every low-cost app in the market requires manual categorization before it shows anything useful.\" This single sentence becomes your north star for the rest of the project — every screen and flow decision in weeks 2-6 should be able to trace back to solving exactly this problem, and if a feature idea doesn't clearly serve it, that's a sign to cut it rather than add it.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 1 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 1 Check",
+                        "description": "UX vs UI, interview technique, and problem statements.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Which question is most likely to produce useful research signal?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "\"Would you like a faster checkout?\"", "is_correct": false },
+                                    { "text": "\"Walk me through the last time you checked out online — what happened, step by step?\"", "is_correct": true },
+                                    { "text": "\"Do you think this feature is a good idea?\"", "is_correct": false },
+                                    { "text": "\"Would you use this if we built it?\"", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "UI design should generally come before UX research and structure in a project.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these belong in a research-grounded persona?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "A behavioral description based on real interview findings", "is_correct": true },
+                                    { "text": "A direct quote from an actual interviewee", "is_correct": true },
+                                    { "text": "An invented backstory detail no interviewee mentioned", "is_correct": false },
+                                    { "text": "The user's primary goal related to the product", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A pain point mentioned by only one out of seven interviewees should usually be treated as a strong, confirmed signal.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 2: Information Architecture & Wireframing",
+            "description": "Map user flows and sitemaps, then design low-fidelity wireframes in Figma before any visual design begins.",
+            "order": 2,
+            "unlock_week": 2,
+            "lessons": [
+                {
+                    "title": "User Flows and Sitemaps: Designing the Skeleton First",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Sitemap Answers \"What Exists\"; a User Flow Answers \"What Happens\"</h2><p>Before drawing a single screen, map the structure of your product two ways. A <strong>sitemap</strong> is a simple tree diagram showing every screen or page and how they nest under each other — home, then under it profile/settings/search, and under settings, notifications/privacy/account. It answers \"what exists and how is it organized,\" and it's the first thing that reveals a bloated or confusing structure, long before any visual design masks the problem. A <strong>user flow</strong> is a different diagram: a sequence of steps and decision points a specific user takes to complete one specific task, from a defined starting point to a defined end goal — e.g., \"new user signs up → verifies email → is prompted to add first expense → sees empty-state dashboard.\" Draw a flow for every core task your problem statement implies, using simple boxes for screens/steps and diamonds for decision points (\"did verification succeed? yes/no\").</p><p>The value of doing this before wireframing is that flow problems are far cheaper to fix as boxes and arrows than as drawn screens — if a flow requires seven steps to complete a task your research says people want to do quickly, that's a structural problem no amount of visual polish later will fix. Simplify the flow itself first.</p>"
+                        },
+                        {
+                            "body": "<h3>Naming Screens So You Don't Get Lost Later</h3><p>As you map, give every screen a short, consistent name (\"Onboarding — Step 2 of 3,\" \"Dashboard — Empty State,\" \"Dashboard — Populated\") and keep a running list. This sounds trivial but matters enormously once a project reaches 15-20 screens — without consistent naming, both you and anyone reviewing your work (a mentor, a client, a developer) waste real time just figuring out what a given frame is supposed to represent. Treat this naming discipline as part of the actual design work, not administrative overhead to skip.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Low-Fidelity Wireframing: Designing Structure, Not Decoration",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Why Ugly Wireframes Are a Feature, Not a Bug</h2><p>A low-fidelity wireframe is deliberately plain: grayscale boxes, placeholder text, no real color or imagery, minimal typography variation. This is intentional, not a limitation of skill — plain wireframes keep a reviewer's feedback focused on layout, hierarchy, and content structure, rather than getting distracted by (or falsely reassured by) polished visuals that haven't actually been validated yet. Beginners who jump straight to high-fidelity, full-color screens often get feedback like \"I love the blue!\" instead of the far more useful \"I don't understand what this button does\" — because good-looking visuals mask structural problems from both the designer and the reviewer.</p><p>At the wireframe stage, focus entirely on: what's the single most important element on this screen (it should be visually largest/most prominent even in grayscale), what's the primary action the user should take, and is there a clear, obvious path to it. Use real content wherever possible instead of \"Lorem ipsum\" — a wireframe with a realistic 40-character headline reveals text-wrapping and hierarchy problems that a placeholder block of gray never will.</p>"
+                        },
+                        {
+                            "body": "<h3>Setting Up and Working in Figma</h3><p>Figma is the industry-standard tool for this work and the one this course uses throughout — create a free account, and for each project set up a single Figma file with clearly named pages (\"Research,\" \"Wireframes,\" \"UI Design,\" \"Prototype\"). Learn the frame tool (creating an artboard sized to a real device, e.g. 375x812 for a typical mobile screen), basic auto-layout (which keeps elements spaced consistently as content changes — a skill that saves enormous rework time later), and components (reusable elements like a button, so editing one instance updates every copy at once). Spend this lesson's practice time simply rebuilding one real app's home screen as a plain grayscale wireframe, to build tool fluency before your own project's structure is on the line.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Design Heuristics: Ten Rules That Catch Most Usability Problems",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Nielsen's Heuristics, in Practical Terms</h2><p>Jakob Nielsen's ten usability heuristics are the closest thing UX design has to a checklist, and running your own wireframes against them catches a large share of common problems before you ever test with a real user. The ones that matter most at the wireframe stage: <strong>visibility of system status</strong> (does the user always know what's happening — is there a loading state, a confirmation after an action?); <strong>match between system and the real world</strong> (does your language match how your actual users talk, not internal jargon?); <strong>user control and freedom</strong> (is there always an obvious way to undo, cancel, or go back?); <strong>consistency and standards</strong> (does a \"back\" pattern work the same way on every screen?); <strong>error prevention</strong> (can your flow stop a mistake before it happens, e.g. confirming a destructive action, rather than only showing an error after?); and <strong>recognition rather than recall</strong> (are options visible, rather than requiring the user to remember something from an earlier screen?).</p><p>Go through your own wireframes screen by screen and check each one against these six specifically — it's normal to find two or three real problems even in work you thought was finished, and catching them here costs minutes; catching them after full visual design costs hours of rework.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 2 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 2 Check",
+                        "description": "Sitemaps, user flows, wireframing discipline, and usability heuristics.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What does a user flow diagram primarily show that a sitemap doesn't?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "How screens nest under each other", "is_correct": false },
+                                    { "text": "The sequence of steps and decisions a user takes to complete one task", "is_correct": true },
+                                    { "text": "The exact colors used on each screen", "is_correct": false },
+                                    { "text": "Which fonts are used site-wide", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Low-fidelity wireframes are kept plain and colorless specifically to keep feedback focused on structure rather than visual polish.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which of these are among Nielsen's usability heuristics?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Visibility of system status", "is_correct": true },
+                                    { "text": "Consistency and standards", "is_correct": true },
+                                    { "text": "Always use the brand's primary color for every button", "is_correct": false },
+                                    { "text": "User control and freedom (an obvious way to undo or go back)", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Wireframes should generally use realistic content rather than generic placeholder text wherever possible.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 3: Visual Design Fundamentals",
+            "description": "Typography, color theory, layout and grids, and visual hierarchy — the skills that turn a correct wireframe into a professional interface.",
+            "order": 3,
+            "unlock_week": 3,
+            "lessons": [
+                {
+                    "title": "Typography: Choosing, Pairing, and Sizing Type",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Type Scale, Not a Font Collection</h2><p>Beginner interfaces often look unprofessional for one specific reason: too many font sizes used inconsistently, with no clear system. Fix this by defining a small, fixed type scale before designing any screen — typically 5-7 sizes covering your largest heading down to your smallest caption/label text, each with a defined weight and line-height, and then using only those sizes everywhere. A workable starting scale: 32px/bold for page titles, 24px/semibold for section headers, 18px/semibold for card titles, 16px/regular for body text, 14px/regular for secondary text, 12px/medium-uppercase for labels/captions. Committing to a fixed scale, rather than picking sizes freely per screen, is what makes a whole app feel like one cohesive product rather than a set of unrelated screens.</p><p>For font pairing, the safest professional approach for a beginner is to use one typeface family for everything, varying only weight and size — this alone produces a more cohesive result than most two-font pairings attempted without training. If you do want two fonts, pair a distinct display/heading face with a highly legible, neutral body face (never two decorative or two similar-looking fonts together, which reads as an unintentional mismatch rather than a deliberate choice).</p>"
+                        },
+                        {
+                            "body": "<h3>Line Length, Line Height, and Legibility</h3><p>Body text becomes hard to read when a line is too long (the eye loses its place tracking back to the start of the next line) or line-height is too tight (lines visually merge together). Keep body text lines to roughly 50-75 characters wide, and set line-height around 1.4-1.6x the font size for comfortable reading — most beginner designs use line-height far too close to 1x, which looks cramped even when every other choice is correct. These are small, easy adjustments that meaningfully change how professional a screen feels.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Color Theory and Building a Usable Palette",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Palette Needs Roles, Not Just Pretty Colors</h2><p>Picking colors that look nice together is only half the job — a usable interface palette assigns each color a specific <strong>role</strong>: a primary/brand color (used sparingly, for the most important actions — a primary button, active states), a neutral scale of 5-8 grays (for text, backgrounds, borders — this does most of the actual work on any screen), and semantic colors for success/error/warning states (typically green/red/amber, kept consistent regardless of brand color, since users expect these specific associations). A common beginner mistake is using the brand color everywhere — every button, every icon, every heading — which dilutes it so much it no longer signals \"this is the important action here.\" Reserve your primary color for genuinely primary actions; let neutrals carry everything else.</p><p>For contrast, don't rely on judgment alone — use a contrast checker to confirm text meets WCAG AA minimum contrast (4.5:1 for normal body text, 3:1 for large text) against its background. This isn't just an accessibility nicety; low-contrast text is one of the most common reasons real usability tests fail, especially for older users or anyone viewing a screen in bright light.</p>"
+                        },
+                        {
+                            "body": "<h3>Dark Mode Is a Palette Decision, Not a Filter</h3><p>If your project supports a dark theme, resist simply inverting your light palette — pure black backgrounds with pure white text actually reduce readability for many users due to excessive contrast and a visual effect called \"halation.\" Use a dark charcoal or near-black (not pure black) as your dark background, slightly desaturate colors that felt too vibrant against a dark ground, and re-check contrast ratios independently for the dark palette rather than assuming the light-mode ratios still hold.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Layout, Grids, and Visual Hierarchy",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>An 8-Point Grid Keeps Everything Aligned Without Guessing</h2><p>Professional interfaces rarely use arbitrary spacing values (7px here, 13px there) — instead they build every margin, padding, and gap from a base unit, most commonly 8px (so 8, 16, 24, 32, 40...). This single discipline is one of the fastest ways to make a beginner's work look meaningfully more polished, because consistent spacing reads as intentional even before a viewer consciously notices why. Set up Figma's spacing/grid tools to snap to this base unit, and audit any spacing value that doesn't fit it.</p><p>Column grids (typically 4 columns on mobile, 8-12 on desktop, with a consistent gutter) keep content aligned horizontally the same way the 8-point grid keeps it aligned vertically. Design against a real grid from the start rather than eyeballing alignment — misaligned elements are one of the most common things that make an otherwise decent design read as amateur on close inspection.</p>"
+                        },
+                        {
+                            "body": "<h3>Building Hierarchy So the Eye Knows Where to Go First</h3><p>Visual hierarchy is the deliberate use of size, weight, color, and spacing to guide a viewer's eye to the most important thing on a screen first, then the next most important, in order. Every screen should have one clear focal point — usually the primary action or the single most important piece of information — made obviously larger, bolder, or more colorful than everything competing for attention around it. A common beginner failure is giving too many elements equal visual weight, which forces the user to consciously figure out what matters instead of instantly perceiving it; when reviewing your own screen, ask \"if someone glanced at this for one second, what would they see first?\" and make sure the answer is the thing that actually matters most.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 3 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 3 Check",
+                        "description": "Typography, color roles, contrast, grids, and hierarchy.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "A fixed, small type scale used consistently produces a more professional result than picking font sizes freely per screen.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Why is it a mistake to use a brand's primary color on every button and heading in an interface?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "It's more expensive to design", "is_correct": false },
+                                    { "text": "It dilutes the color's ability to signal which action is actually the important one", "is_correct": true },
+                                    { "text": "Figma doesn't allow reusing one color often", "is_correct": false },
+                                    { "text": "Developers cannot implement repeated colors", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is the WCAG AA minimum contrast ratio typically required for normal body text?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "1.5:1", "is_correct": false },
+                                    { "text": "3:1", "is_correct": false },
+                                    { "text": "4.5:1", "is_correct": true },
+                                    { "text": "10:1", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "A dark theme should ideally be built as its own palette with contrast re-checked, rather than a simple inversion of the light palette.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 4: Prototyping & Interaction Design",
+            "description": "Turn static screens into a clickable Figma prototype, design real micro-interactions, and design accessibly from the start.",
+            "order": 4,
+            "unlock_week": 4,
+            "lessons": [
+                {
+                    "title": "Building an Interactive Prototype in Figma",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>From Static Screens to Something People Can Actually Click Through</h2><p>A prototype connects your finished screens with interactions — tapping a button navigates to the next screen, filling a form and submitting shows a success state — so it can be tested and understood the way a real product would be, rather than reviewed as a series of disconnected images. In Figma's prototype mode, connect frames with interactions (on-click/on-tap navigate to another frame), choose a transition (a simple \"instant\" or \"smart animate\" for most cases — avoid overusing elaborate transitions, which can make a prototype feel slower and gimmicky rather than realistic), and build out every path your core user flow requires, including realistic error and empty states, not only the ideal \"happy path\" where everything goes right.</p><p>Testing your own prototype end-to-end before sharing it with anyone else is essential — click through every flow yourself, in presentation mode, exactly as a real user would, and you will reliably catch broken links, missing screens, and confusing dead ends that are invisible while you're still in edit mode looking at everything as separate frames.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Micro-interactions and States: Designing the Small Moments",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Every Interactive Element Needs More Than One State</h2><p>Beginners often design a button, a text field, or a card exactly once and consider it finished — but every interactive element genuinely needs multiple states designed deliberately: default, hover (for desktop/web), pressed/active, disabled, and, for inputs, focused and error states. Skipping these isn't a shortcut, it's an unfinished design — a form that doesn't visually show which field currently has focus, or doesn't clearly show an error and what to do about it, will confuse real users in a way your static screens never revealed. Design these states with the same attention as the primary screen, and keep them consistent across every similar element in the product (all buttons share the same hover/pressed treatment, not a different one on every screen).</p><p>Loading and empty states deserve equal attention. A screen that will sometimes have zero content (a new user's dashboard, a search with no results) needs its own deliberately designed empty state — ideally one that explains what's missing and gives the user a clear next action — rather than defaulting to a blank white screen that reads as a bug.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Designing Accessibly From the Start",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Accessibility Is a Design Decision, Not a Developer Afterthought</h2><p>Designing accessibly means real people with a wide range of vision, motor, and cognitive ability can actually use what you design, and most of the highest-impact practices cost you nothing extra once they're habits. Beyond the color contrast covered in Week 3: never communicate information through color alone (an error state should also use an icon and text, not just a red border, for users with color blindness); keep tappable targets on mobile at least 44x44px, since smaller targets are genuinely hard to hit accurately for many users, not just an edge case; and write meaningful button and link labels (\"Download invoice\" rather than a bare \"Click here\"), since screen-reader users navigating by a list of links or buttons rely entirely on the label text making sense out of context.</p><p>Building these habits now, in a learning project, is far easier than retrofitting them later — treat every screen's final review as including an explicit accessibility pass alongside the visual and usability review, not a separate, optional step.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 4 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 4 Check",
+                        "description": "Prototyping, interaction states, and accessible design.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "A prototype should only cover the ideal \"happy path\" where nothing goes wrong.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_select",
+                                "prompt": "Which states should a typical form input be designed for?",
+                                "points": 2,
+                                "options": [
+                                    { "text": "Default", "is_correct": true },
+                                    { "text": "Focused", "is_correct": true },
+                                    { "text": "Error", "is_correct": true },
+                                    { "text": "Only the default state is necessary", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "Why should an error never be communicated using color alone (e.g. only a red border)?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Red is considered an unlucky color in some cultures", "is_correct": false },
+                                    { "text": "Users with color blindness may not perceive the color difference at all", "is_correct": true },
+                                    { "text": "It makes the file size larger", "is_correct": false },
+                                    { "text": "Figma doesn't support red borders", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What is a reasonable minimum size for a tappable target on mobile?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "20x20px", "is_correct": false },
+                                    { "text": "44x44px", "is_correct": true },
+                                    { "text": "100x100px", "is_correct": false },
+                                    { "text": "There is no meaningful minimum", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 5: Usability Testing & Design Systems",
+            "description": "Run a real usability test, act on the findings, and build a small reusable component library.",
+            "order": 5,
+            "unlock_week": 5,
+            "lessons": [
+                {
+                    "title": "Running a Usability Test With Real People",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Five Testers Is Enough to Find Most of the Real Problems</h2><p>You don't need a large sample to run a genuinely useful usability test — research consistently shows that around five test participants reveal the large majority of usability problems in a given flow, since most serious issues are ones almost everyone stumbles on, not rare edge cases only a tenth participant would hit. Recruit five people who reasonably resemble your target persona (friends, cohort peers, or people in relevant online communities all work for a learning project), and give each one 2-3 realistic tasks to attempt in your prototype (\"you just signed up — try to log your first expense\") rather than showing them around yourself.</p><p>The single most important interviewer discipline is staying silent while someone works through a task — resist the urge to explain, hint, or rescue them the moment they hesitate, because that hesitation is exactly the signal you're testing for. Ask them to think out loud (\"tell me what you're looking at and what you're expecting to happen\"), take notes on where they pause, misclick, or express confusion, and save your questions for after the task is complete.</p>"
+                        },
+                        {
+                            "body": "<h3>Turning Session Notes Into Prioritized Fixes</h3><p>After all five sessions, list every distinct problem observed, then sort by two factors: how many of the five participants hit it, and how severe the consequence was (a confusing but ultimately completable task is lower severity than a dead end that stops the task entirely). Fix issues that are both frequent and severe first — these are almost always worth fixing even against a tight timeline. A single person struggling with something minor is worth noting for later, not necessarily redesigning immediately; don't let one loud opinion outweigh a pattern across the group.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Iterating: Turning Findings Into a Better Second Version",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Redesign the Flow, Not Just the Screen</h2><p>When a usability finding points to a real problem, resist the instinct to patch it with a small visual tweak (a bigger button, a brighter color) if the underlying issue is structural — if three out of five testers missed an important action entirely, the fix is more often about hierarchy, placement, or removing a competing distraction than about making the existing element marginally larger. Go back to the actual flow or wireframe level for structural problems, and reserve small visual adjustments for genuinely small, cosmetic findings.</p><p>Document what changed and why in a short before/after note for each major fix — this habit does double duty: it forces you to confirm you actually understand the root cause rather than guessing, and it becomes valuable case-study material later, since being able to show \"here's what testing revealed, here's what I changed, here's why\" is exactly the kind of process evidence that separates a strong portfolio piece from screens with no story behind them.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Building a Small Design System",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Components: Design Once, Reuse Everywhere</h2><p>A design system, at the scale of a single project, is simply a set of reusable components (buttons, input fields, cards, navigation bars) built once in Figma and then placed as instances everywhere they're needed — so updating the master component instantly updates every copy across every screen. Building this discipline now, even on a small learner project, is exactly how real product teams work, and it's what lets a project stay consistent as it grows past a handful of screens.</p><p>Build a small component library covering: your button (with its documented states from Week 4), a text input, a card pattern, and your navigation element, each following the type scale and color roles from Week 3. Organize them on a dedicated \"Components\" page in your Figma file so they're easy to find and reuse — this single habit is one of the clearest signals of a design-mature workflow when a mentor, client, or employer opens your file.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 5 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 5 Check",
+                        "description": "Usability testing, iteration, and design systems.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "Around five test participants are usually enough to surface most major usability problems in a flow.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What should an interviewer do when a test participant hesitates or seems confused mid-task?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Immediately explain what they should do next", "is_correct": false },
+                                    { "text": "Stay quiet and let them work through it, taking notes", "is_correct": true },
+                                    { "text": "End the session early", "is_correct": false },
+                                    { "text": "Switch to a different task right away", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "A finding that is both frequent (hit by most testers) and severe (blocks task completion) should generally be:",
+                                "points": 1,
+                                "options": [
+                                    { "text": "Ignored unless a client specifically asks about it", "is_correct": false },
+                                    { "text": "Fixed first, ahead of lower-frequency or lower-severity issues", "is_correct": true },
+                                    { "text": "Fixed only with a color change", "is_correct": false },
+                                    { "text": "Left for a future version", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Reusable Figma components let you update one master element and have every instance across the file update automatically.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Week 6: Developer Handoff, Case Studies & Portfolio",
+            "description": "Prepare specs for developers, write a real case study for each project, and present your work like a professional.",
+            "order": 6,
+            "unlock_week": 6,
+            "lessons": [
+                {
+                    "title": "Developer Handoff: Specs, Redlines, and Working Together",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 18,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Finished Design Isn't Finished Until a Developer Can Build It Without Guessing</h2><p>Handoff is the step where a design becomes buildable, and it's frequently rushed by beginners who treat the last prototype screen as the finish line. In Figma, use Dev Mode (or, at minimum, organized, clearly named layers and components) so a developer can inspect exact spacing, colors, font sizes, and asset exports directly from the file rather than guessing from a screenshot. Every screen should have consistent, predictable naming for layers and components — a developer working through dozens of screens relies on that consistency to move quickly and avoid mistakes.</p><p>Write a short handoff note for any behavior that isn't obvious from the static screens alone: what happens on error, what the loading state looks like, any animation or transition timing that matters, and edge cases (what does the UI do with a very long name, or zero items in a list). This is exactly the kind of detail that prevents the most common and frustrating cause of design-vs-built mismatches: not a disagreement about aesthetics, but a genuine gap in information the designer had and the developer didn't.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Writing a Case Study That Actually Gets You Hired",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 20,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>Show the Thinking, Not Just the Final Screens</h2><p>A portfolio full of polished final screens with no explanation tells a hiring manager or client nothing about how you think — and thinking, not final pixels, is what they're actually evaluating a junior designer on. A strong case study follows a simple structure: the problem (grounded in real or realistic research, per Week 1), the process (a few key research findings, your sitemap or user flow, a couple of wireframe iterations — showing that you didn't jump straight to final visuals), the solution (your final key screens, explained in terms of the decisions behind them, not just displayed), and the outcome (what you learned from testing, what you'd do with more time, and — for the redesign project — a clear before/after comparison against the original).</p><p>Keep it honest and specific rather than inflated: naming a real limitation (\"with more time I would test the onboarding flow with users unfamiliar with budgeting apps specifically\") reads as more credible and senior than claiming a project was flawless, and it's exactly the kind of self-awareness interviewers listen for.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Presenting Your Work With Confidence",
+                    "type": "text",
+                    "is_preview": false,
+                    "estimated_minutes": 16,
+                    "content_blocks": [
+                        {
+                            "body": "<h2>A Design Walkthrough Has a Narrative Arc, Not a Screen-by-Screen Tour</h2><p>Whether presenting to a client, in a portfolio review, or in an interview, resist the instinct to click through every screen in the order you built them. Instead, tell the story in the same order as your case study: what was the problem, what did you learn, what did you decide and why, what happened when real people tested it, what's the result. This narrative structure keeps a listener engaged and, just as importantly, demonstrates process and judgment rather than only taste — which is what separates designers who get hired from those whose portfolios simply look nice.</p><p>Practice a 3-5 minute version of this walkthrough out loud for each project before you need to give it live, the same way you'd rehearse an interview answer — a well-rehearsed, concise walkthrough that clearly explains your reasoning consistently lands better than an unrehearsed one that either rushes past the interesting decisions or rambles through every minor detail.</p>"
+                        }
+                    ]
+                },
+                {
+                    "title": "Week 6 Check",
+                    "type": "quiz",
+                    "is_preview": false,
+                    "estimated_minutes": 10,
+                    "quiz": {
+                        "title": "Week 6 Check",
+                        "description": "Developer handoff, case studies, and presenting your work.",
+                        "time_limit_minutes": 10,
+                        "passing_score_percentage": 70,
+                        "max_attempts": 3,
+                        "shuffle_questions": true,
+                        "questions": [
+                            {
+                                "type": "true_false",
+                                "prompt": "Consistent, predictable layer and component naming matters for a smooth developer handoff.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": true },
+                                    { "text": "False", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "What does a strong case study primarily demonstrate to a hiring manager?",
+                                "points": 1,
+                                "options": [
+                                    { "text": "That every screen looks visually appealing", "is_correct": false },
+                                    { "text": "The designer's process and reasoning, not just the final visuals", "is_correct": true },
+                                    { "text": "That the designer never made a mistake", "is_correct": false },
+                                    { "text": "How many tools the designer knows", "is_correct": false }
+                                ]
+                            },
+                            {
+                                "type": "true_false",
+                                "prompt": "Naming a real limitation or next step in a case study generally reads as less credible than claiming the project was flawless.",
+                                "points": 1,
+                                "options": [
+                                    { "text": "True", "is_correct": false },
+                                    { "text": "False", "is_correct": true }
+                                ]
+                            },
+                            {
+                                "type": "multiple_choice",
+                                "prompt": "A design presentation should generally be structured around:",
+                                "points": 1,
+                                "options": [
+                                    { "text": "A screen-by-screen tour in the order the screens were built", "is_correct": false },
+                                    { "text": "The narrative arc: problem, process, decisions, testing, outcome", "is_correct": true },
+                                    { "text": "Only the final high-fidelity screens with no context", "is_correct": false },
+                                    { "text": "A list of every tool and plugin used", "is_correct": false }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "assignments": [
+        {
+            "kind": "project",
+            "title": "Mobile App Case Study, From Research to Prototype",
+            "description": "Design a complete mobile app case study from scratch: real (or realistic) user research, a problem statement, information architecture, wireframes, final UI screens, and a clickable Figma prototype.",
+            "instructions": "Choose a real problem you can realistically research (even a small one — e.g. a task among friends/family, or a genuine gap in an app you use). Conduct or simulate at least 5 short user interviews and document your findings. Write one problem statement using the Week 1 structure. Build a sitemap and at least one core user flow diagram. Design low-fidelity wireframes for at least 8 screens covering your core flow. Design final high-fidelity UI for those 8+ screens using a defined type scale, color palette with roles, and 8-point grid spacing. Build a clickable Figma prototype connecting all screens along the core flow, including at least one error/empty state. Submit your Figma file link (with edit access removed, view access enabled) plus a one-page written summary of your problem statement and key decisions.",
+            "requirements": "- At least 5 documented user interview findings (real or clearly simulated)\n- One problem statement following the Week 1 structure\n- A sitemap and at least one full user flow diagram\n- Low-fidelity wireframes for at least 8 screens\n- Final UI screens using a consistent, documented type scale and color system\n- A clickable prototype covering the full core flow, including one error or empty state\n- At least 3 reusable components (button, input, card, or similar) used consistently\n- Figma file shared with view access and organized into clearly named pages",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 480
+        },
+        {
+            "kind": "project",
+            "title": "Redesign an Existing Real Website or App",
+            "description": "Pick a real website or app with a genuine usability problem, and redesign one core flow through the full process: research, wireframes, UI, prototype, and a documented before/after case study.",
+            "instructions": "Choose a real, existing website or app (not one you built) that has at least one flow with a real usability problem you can identify and justify. Write a short problem statement explaining what's wrong and for whom. Sketch the existing flow as-is, then design an improved wireframe and final UI for that same flow addressing the problem. Run a short usability test (even 2-3 people) comparing the original flow to your redesign, and document what you learned. Build a before/after case study slide or document showing the original screens, your redesigned screens, and the specific changes you made and why.",
+            "requirements": "- A clearly stated problem with the original flow, grounded in specific usability reasoning (not just personal taste)\n- Wireframes and final UI for your redesigned flow, following the same type/color/grid discipline as the rest of the course\n- Evidence of at least a small usability comparison between original and redesign (even informal)\n- A documented before/after case study explaining the specific changes and the reasoning behind each one\n- Figma file shared with view access, plus the written case study",
+            "max_score": 100,
+            "difficulty": "beginner",
+            "estimated_minutes": 300
+        }
+    ]
+}
