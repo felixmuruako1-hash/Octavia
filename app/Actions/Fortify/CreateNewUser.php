@@ -32,12 +32,19 @@ class CreateNewUser implements CreatesNewUsers
                 'max:255',
                 Rule::unique(User::class),
             ],
+            // Nullable here deliberately: plain Fortify registration never
+            // sends this field. Flows that need a phone number (cohort
+            // signup) enforce their own 'required' rule before this action
+            // is ever called, so create() always gets a value in practice
+            // for those, without this shared action diverging per-caller.
+            'phone' => ['nullable', 'string', 'max:30'],
             'password' => $this->passwordRules(),
         ])->validate();
 
         $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
+            'phone' => $input['phone'] ?? null,
             'password' => Hash::make($input['password']),
         ]);
 

@@ -137,10 +137,21 @@
                         </fieldset>
 
                         @auth
-                            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex items-center gap-3">
-                                <span class="material-symbols-outlined text-primary text-[22px]">check_circle</span>
-                                <p class="text-ck-body-sm text-on-surface-variant">Signing up as <strong class="text-on-surface">{{ auth()->user()->email }}</strong>.</p>
-                            </div>
+                            <fieldset class="space-y-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+                                <legend class="text-ck-label-sm text-on-surface-variant uppercase tracking-wider px-1">Your details</legend>
+
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[22px]">check_circle</span>
+                                    <p class="text-ck-body-sm text-on-surface-variant">Signing up as <strong class="text-on-surface">{{ auth()->user()->email }}</strong>.</p>
+                                </div>
+
+                                <div>
+                                    <x-label for="phone" value="Phone number" />
+                                    <x-input id="phone" type="tel" name="phone" :value="old('phone', auth()->user()->phone)" required autocomplete="tel" placeholder="e.g. 08012345678" />
+                                    <x-input-error :messages="$errors->get('phone')" />
+                                    <p class="text-ck-body-sm text-on-surface-variant mt-1.5">Used for live class reminders and session logistics.</p>
+                                </div>
+                            </fieldset>
                         @else
                             <fieldset class="space-y-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
                                 <legend class="text-ck-label-sm text-on-surface-variant uppercase tracking-wider px-1">Create your account</legend>
@@ -155,6 +166,13 @@
                                     <x-label for="email" value="Email" />
                                     <x-input id="email" type="email" name="email" :value="old('email')" required autocomplete="username" />
                                     <x-input-error :messages="$errors->get('email')" />
+                                </div>
+
+                                <div>
+                                    <x-label for="phone" value="Phone number" />
+                                    <x-input id="phone" type="tel" name="phone" :value="old('phone')" required autocomplete="tel" placeholder="e.g. 08012345678" />
+                                    <x-input-error :messages="$errors->get('phone')" />
+                                    <p class="text-ck-body-sm text-on-surface-variant mt-1.5">Used for live class reminders and session logistics.</p>
                                 </div>
 
                                 <div>

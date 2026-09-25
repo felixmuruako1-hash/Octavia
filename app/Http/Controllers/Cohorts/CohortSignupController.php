@@ -40,14 +40,21 @@ class CohortSignupController extends Controller
 
         $courseIds = $cohort->courses()->pluck('courses.id')->all();
 
+        // Required here regardless of guest/authenticated: session
+        // logistics (live class reminders) need a phone number on file for
+        // every cohort enrollee, not just new accounts, so an
+        // already-authenticated user without one on their profile still
+        // has to supply it to enroll.
         $validated = $request->validate([
             'course_id' => ['required', Rule::in($courseIds)],
+            'phone' => ['required', 'string', 'max:30'],
         ]);
 
         if (Auth::check()) {
             $user = $request->user();
+            $user->forceFill(['phone' => $validated['phone']])->save();
         } else {
-            $user = $createsNewUsers->create($request->only('name', 'email', 'password', 'password_confirmation'));
+            $user = $createsNewUsers->create($request->only('name', 'email', 'phone', 'password', 'password_confirmation'));
 
             Auth::login($user);
             $request->session()->regenerate();

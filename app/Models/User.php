@@ -47,6 +47,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'password',
         'avatar_path',
         'bio',
