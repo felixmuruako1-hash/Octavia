@@ -96,6 +96,8 @@
             @endforeach
         </nav>
 
+        <x-whatsapp-chat />
+
         @livewireScripts
         {{ $scripts ?? '' }}
     </body>

@@ -158,5 +158,7 @@
                 </div>
             </div>
         </footer>
+
+        <x-whatsapp-chat />
     </body>
 </html>
