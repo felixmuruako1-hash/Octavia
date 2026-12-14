@@ -188,7 +188,34 @@ jobs:
       # (deploy.sh) via `command=`, so this connection can't run anything else
       # even if the key material here ever leaked.
       - name: Trigger deploy over SSH
+        env:
+          VPS_DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
-          install -m 600 /dev/null ~/deploy_key
-          printf '%s\n' "${{ secrets.VPS_DEPLOY_KEY }}" > ~/deploy_key
-          ssh -i ~/deploy_key -o StrictHostKeyChecking=accept-new "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}"
+          if [ -z "$VPS_DEPLOY_KEY" ]; then
+            echo "::error::Missing required secret: VPS_DEPLOY_KEY"
+            exit 1
+          fi
+
+          if [ -z "$VPS_USER" ]; then
+            echo "::error::Missing required secret: VPS_USER"
+            exit 1
+          fi
+
+          if [ -z "$VPS_HOST" ]; then
+            echo "::error::Missing required secret: VPS_HOST"
+            exit 1
+          fi
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          install -m 600 /dev/null "$HOME/.ssh/octavia_deploy_key"
+          printf '%s\n' "$VPS_DEPLOY_KEY" > "$HOME/.ssh/octavia_deploy_key"
+          chmod 600 "$HOME/.ssh/octavia_deploy_key"
+
+          destination="${VPS_USER}@${VPS_HOST}"
+          ssh -T -i "$HOME/.ssh/octavia_deploy_key" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=accept-new \
+            "$destination"
