@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /srv/octavia
+cd /var/www/octavia
 
 git fetch origin main
 git reset --hard origin/main
