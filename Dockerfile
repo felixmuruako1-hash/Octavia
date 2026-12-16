@@ -60,8 +60,8 @@ RUN apk add --no-cache \
 WORKDIR /var/www/html
 
 COPY --from=vendor /app/vendor/ vendor/
-COPY --from=frontend /app/public/build/ public/build/
 COPY . .
+COPY --from=frontend /app/public/build/ public/build/
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-octavia.ini
