@@ -210,12 +210,13 @@ jobs:
 
           mkdir -p "$HOME/.ssh"
           chmod 700 "$HOME/.ssh"
-          install -m 600 /dev/null "$HOME/.ssh/octavia_deploy_key"
-          printf '%s\n' "$VPS_DEPLOY_KEY" > "$HOME/.ssh/octavia_deploy_key"
-          chmod 600 "$HOME/.ssh/octavia_deploy_key"
+          key_file=$(mktemp "$HOME/.ssh/octavia_deploy_key.XXXXXX")
+          chmod 600 "$key_file"
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s\n' "$VPS_DEPLOY_KEY" > "$key_file"
 
           destination="${VPS_USER}@${VPS_HOST}"
-          ssh -T -i "$HOME/.ssh/octavia_deploy_key" \
+          ssh -T -i "$key_file" \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=accept-new \
             "$destination"
